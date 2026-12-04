@@ -23,7 +23,7 @@
     const [s,y,b] = await Promise.all([KIND.seiyu.file, KIND.yugai.file, "data/bottles.json"].map(u => fetch(u + "?v=" + Date.now().toString().slice(0,-5)).then(r => r.json())));
     state.data.seiyu = s; state.data.yugai = y; state.bottles = b;
     const latest = [s[0]?.date, y[0]?.date].filter(Boolean).sort().pop();
-    if (latest) $("#updated").textContent = `毎朝更新・最終更新 ${short(latest)}`;
+    if (latest && $("#updated")) $("#updated").textContent = `毎朝更新・最終更新 ${short(latest)}`;
     const h = location.hash.replace("#","");
     if (h === "yugai") state.kind = "yugai";
     renderAll(false);
@@ -187,7 +187,7 @@
     renderFilters();
     const list = state.data[state.kind].filter(matches);
     $("#count").textContent = `${list.length}件`;
-    { const all = state.data[state.kind], f = all[all.length-1].date.split("-").map(Number); $("#range").textContent = `${f[0]}年${f[1]}月${f[2]}日〜`; }
+    { const all = state.data[state.kind], f = all[all.length-1].date.split("-").map(Number); const r = $("#range"); if (r) r.textContent = `${f[0]}年${f[1]}月${f[2]}日〜`; }
     const act = $("#active");
     if (state.filter) { act.hidden = false; act.innerHTML = `しぼりこみ中：<button aria-label="解除">${esc(state.filter.v)} ×</button>`; act.querySelector("button").onclick = () => { state.filter = null; renderLibrary(true); }; }
     else act.hidden = true;

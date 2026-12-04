@@ -39,7 +39,7 @@ a{color:inherit}
 h1{font-size:1.05rem;margin:0;line-height:1.2;font-weight:800;letter-spacing:.01em}
 .sub{margin:1px 0 0;font-size:.72rem;color:var(--muted)}
 .tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:720px;margin:0 auto;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:4px;order:3;flex-basis:100%}
-.tabs button{position:relative;z-index:1;border:0;background:none;padding:11px 8px;border-radius:999px;font-weight:700;font-size:clamp(.76rem,3.4vw,.95rem);white-space:nowrap;color:var(--muted);transition:color .3s;text-align:center}
+.tabs button{position:relative;z-index:1;border:0;background:none;padding:11px 8px;border-radius:999px;font-weight:700;font-size:clamp(.72rem,3.3vw,.95rem);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em;color:var(--muted);transition:color .3s;text-align:center}
 .tabs button[aria-selected="true"]{color:#fff}
 .tab-pill{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:var(--grad);box-shadow:0 8px 24px -8px var(--g2);transition:transform .55s var(--spring),width .55s var(--spring)}
 
@@ -259,3 +259,4 @@ body[data-kind="seiyu"] .foot{color:#8a8699}
   .sheet-scroll{max-height:100%;height:100%;padding:58px 14px 40px}
   .sheet-scroll .m-img{border-width:4px}
 }
+@media(max-width:360px){.tabs button{padding:10px 2px;font-size:.68rem}}
