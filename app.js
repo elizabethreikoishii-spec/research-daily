@@ -1,0 +1,250 @@
+(() => {
+  const CAT_COLOR = {
+    "菌・ウイルス":"#2e8b57","子ども・妊娠":"#c47a1e","肝臓・腎臓":"#8a5a3a","からだ全般":"#3c7a6a",
+    "おなか":"#9a8222","ホルモン":"#7a52a8","肌":"#c47a3c","脳・記憶":"#4a5ab2","心臓・血管":"#b83a4a",
+    "がん細胞":"#7a5a9a","免疫・炎症":"#c8820f","呼吸":"#2a7ab2","安全性":"#4a7a5a","こころ・気分":"#c25278",
+    "女性のからだ":"#b04a7a","ねむり":"#5a4ab2","痛み":"#c24438"
+  };
+  const STUDY = {"人":"人で調べた研究","動物":"動物で調べた研究","試験管":"細胞・試験管で調べた研究","まとめ":"研究をまとめた論文"};
+  const KIND = {
+    seiyu:{file:"data/seiyu.json", item:"oils", itemLabel:"オイル別", catLabel:"効果別", hero:"今日の精油レポート"},
+    yugai:{file:"data/yugai.json", item:"ingredients", itemLabel:"成分別", catLabel:"影響別", hero:"今日の有害性レポート"}
+  };
+  const GROUP_ORDER = ["PFAS(有機フッ素)","ビスフェノール","フタル酸・可塑剤","プラスチック粒子","食品・添加物","くすり","化粧品・日用品","その他"];
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const fmtDate = d => { const [y,m,dd] = d.split("-").map(Number); const w="日月火水木金土"[new Date(y,m-1,dd).getDay()]; return `${y}年${m}月${dd}日（${w}）`; };
+  const short = d => { const [,m,dd] = d.split("-").map(Number); return `${m}/${dd}`; };
+
+  const state = { kind:"seiyu", view:"date", filter:null, q:"", data:{}, bottles:{} };
+  let io;
+
+  const load = async () => {
+    const [s,y,b] = await Promise.all([KIND.seiyu.file, KIND.yugai.file, "data/bottles.json"].map(u => fetch(u + "?v=" + Date.now().toString().slice(0,-5)).then(r => r.json())));
+    state.data.seiyu = s; state.data.yugai = y; state.bottles = b;
+    const latest = [s[0]?.date, y[0]?.date].filter(Boolean).sort().pop();
+    if (latest) $("#updated").textContent = `最終更新 ${fmtDate(latest)}・毎朝ひとつずつ増えていく研究ライブラリ`;
+    const h = location.hash.replace("#","");
+    if (h === "yugai") state.kind = "yugai";
+    renderAll(false);
+  };
+
+  const items = e => e[KIND[state.kind].item] || [];
+  const titleOf = e => e.title || `${items(e).join("・")} ×「${e.topic}」`;
+
+  const bottleHTML = (name, big) => {
+    const src = state.bottles[name];
+    if (src) return `<img src="${src}" alt="" loading="lazy">`;
+    let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) % 360;
+    return `<div class="gen-bottle" style="--lab:hsl(${h} 45% 62%)"><i></i></div>`;
+  };
+
+  /* ---------- hero ---------- */
+  const renderHero = () => {
+    const list = state.data[state.kind];
+    const hero = list[0];
+    if (!hero) { $("#hero").innerHTML = ""; return; }
+    const sameDay = list.filter(e => e.date === hero.date && e !== hero);
+    $("#hero").innerHTML = `
+      <div>
+        <div class="hero-label"><span class="dot"></span>${KIND[state.kind].hero}</div>
+        <div class="flip" id="flip" tabindex="0" aria-label="タップで要約を表示">
+          <div class="flip-inner">
+            <div class="face front"><img src="${hero.image}" alt="${esc(titleOf(hero))}"></div>
+            <div class="face back">
+              <h3>ひとことで言うと</h3>
+              <p>${esc(hero.summary || "わかりやすい要約はただいま準備中です。カードの「わかったこと」を見てね。")}</p>
+              <p class="hint">もう一度タップでカードに戻る</p>
+            </div>
+          </div>
+        </div>
+        <div class="tap-hint"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 2v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>カードをタップするとくるっと裏返るよ</div>
+      </div>
+      <div class="hero-body">${bodyHTML(hero, true)}</div>`;
+    const flip = $("#flip");
+    const toggle = () => flip.classList.toggle("flipped");
+    flip.addEventListener("click", toggle);
+    flip.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+    bindBody($("#hero"));
+    const sd = $("#sameday");
+    if (sameDay.length) {
+      sd.hidden = false;
+      $("#strip").innerHTML = sameDay.map(tileHTML).join("");
+      observe($("#strip"));
+    } else sd.hidden = true;
+  };
+
+  const bodyHTML = (e, isHero) => {
+    const cat = e.category ? `<span class="chip cat" style="background:${CAT_COLOR[e.category]||"#888"}">${esc(e.category)}</span>` : "";
+    const its = items(e).map(n => state.kind === "seiyu"
+      ? `<button class="chip js-item" data-v="${esc(n)}">${state.bottles[n] ? `<img src="${state.bottles[n]}" alt="">` : ""}${esc(n)}</button>`
+      : `<button class="chip js-item" data-v="${esc(n)}">${esc(n)}</button>`).join("");
+    const st = e.study ? `<span class="chip">${esc(STUDY[e.study]||e.study)}</span>` : "";
+    const sum = e.summary
+      ? `<div class="box"><h3>要約</h3><p>${esc(e.summary)}</p></div>`
+      : `<div class="box"><h3>要約</h3><p class="pending">わかりやすい要約は順番に追加しています。まずはカードの内容をチェックしてね。</p></div>`;
+    const det = e.detail
+      ? `<div class="box"><button class="more" aria-expanded="false">もう少し詳しく<i>▾</i></button><div class="collapse"><div><p>${esc(e.detail)}</p></div></div></div>` : "";
+    const link = e.doi ? `<a class="btn" href="https://doi.org/${esc(e.doi)}" target="_blank" rel="noopener">論文を読む<span aria-hidden="true">↗</span></a>` : "";
+    return `
+      <div class="date-big">${fmtDate(e.date)}${isHero ? " の日報" : ""}</div>
+      <h2 class="hero-title" ${isHero ? "" : 'id="mTitle"'}>${esc(titleOf(e))}</h2>
+      <div class="meta">${cat}${its}${st}</div>
+      ${sum}${det}
+      ${link}
+      ${e.cite ? `<p class="cite">${esc(e.cite)}${e.doi ? `<br>doi: ${esc(e.doi)}` : ""}</p>` : ""}`;
+  };
+
+  const bindBody = root => {
+    root.querySelectorAll(".more").forEach(b => b.addEventListener("click", () => {
+      const open = b.getAttribute("aria-expanded") !== "true";
+      b.setAttribute("aria-expanded", open);
+      b.nextElementSibling.classList.toggle("open", open);
+    }));
+    root.querySelectorAll(".js-item").forEach(b => b.addEventListener("click", ev => {
+      ev.stopPropagation();
+      closeModal(true);
+      setView("item"); state.filter = {type:"item", v:b.dataset.v}; renderLibrary();
+      document.querySelector(".library").scrollIntoView({behavior:"smooth"});
+    }));
+  };
+
+  /* ---------- library ---------- */
+  const tileHTML = e => {
+    const color = CAT_COLOR[e.category] || "#999";
+    return `<button class="tile" data-id="${e.id}" aria-label="${esc(titleOf(e))}">
+      <div class="t-img"><img src="${e.image}" alt="" loading="lazy" decoding="async"></div>
+      <div class="t-cap"><span class="c" style="background:${color}"></span>${esc(items(e).slice(0,2).join("・"))}｜${esc(e.topic)}</div>
+    </button>`;
+  };
+
+  const matches = e => {
+    const f = state.filter;
+    if (f) {
+      if (f.type === "item" && !items(e).includes(f.v)) return false;
+      if (f.type === "cat" && e.category !== f.v) return false;
+      if (f.type === "group" && !(e.groups||[]).includes(f.v)) return false;
+    }
+    if (state.q) {
+      const hay = [e.topic, e.category, e.summary, e.detail, e.title, e.cite, e.search, ...items(e), ...(e.groups||[])].join(" ").toLowerCase();
+      if (!state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w))) return false;
+    }
+    return true;
+  };
+
+  const renderFilters = () => {
+    const list = state.data[state.kind];
+    const el = $("#filters");
+    if (state.view === "item") {
+      const count = {};
+      list.forEach(e => items(e).forEach(n => count[n] = (count[n]||0) + 1));
+      const names = Object.keys(count).sort((a,b) => count[b]-count[a]);
+      if (state.kind === "seiyu") {
+        el.innerHTML = `<div class="bottles">${names.map(n => `
+          <button class="bottle ${state.filter?.v===n?"on":""}" data-type="item" data-v="${esc(n)}">
+            <div class="b-img">${bottleHTML(n)}</div><span>${esc(n)}</span><small>${count[n]}件</small></button>`).join("")}</div>`;
+      } else {
+        const gc = {};
+        list.forEach(e => (e.groups||[]).forEach(g => gc[g]=(gc[g]||0)+1));
+        el.innerHTML = `<div class="group-title">成分のグループ</div><div class="chips">${GROUP_ORDER.filter(g=>gc[g]).map(g =>
+          `<button class="chip ${state.filter?.v===g?"on":""}" data-type="group" data-v="${esc(g)}">${esc(g)} <b>${gc[g]}</b></button>`).join("")}</div>
+          <div class="group-title">成分</div><div class="chips">${names.filter(n=>count[n]>=2).map(n =>
+          `<button class="chip ${state.filter?.v===n?"on":""}" data-type="item" data-v="${esc(n)}">${esc(n)} <b>${count[n]}</b></button>`).join("")}</div>`;
+      }
+    } else if (state.view === "cat") {
+      const count = {};
+      list.forEach(e => e.category && (count[e.category]=(count[e.category]||0)+1));
+      el.innerHTML = `<div class="chips">${Object.keys(count).sort((a,b)=>count[b]-count[a]).map(c =>
+        `<button class="chip ${state.filter?.v===c?"on":""}" data-type="cat" data-v="${esc(c)}" style="${state.filter?.v===c?`background:${CAT_COLOR[c]};border-color:${CAT_COLOR[c]}`:`border-color:${CAT_COLOR[c]}55;color:${CAT_COLOR[c]}`}">${esc(c)} <b>${count[c]}</b></button>`).join("")}</div>`;
+    } else el.innerHTML = "";
+    el.querySelectorAll("[data-type]").forEach(b => b.addEventListener("click", () => {
+      const same = state.filter && state.filter.v === b.dataset.v;
+      state.filter = same ? null : {type:b.dataset.type, v:b.dataset.v};
+      renderLibrary(true);
+    }));
+  };
+
+  const renderLibrary = (keepScroll) => {
+    renderFilters();
+    const list = state.data[state.kind].filter(matches);
+    $("#count").textContent = `${list.length}件`;
+    const act = $("#active");
+    if (state.filter) { act.hidden = false; act.innerHTML = `しぼりこみ中：<button aria-label="解除">${esc(state.filter.v)} ×</button>`; act.querySelector("button").onclick = () => { state.filter = null; renderLibrary(true); }; }
+    else act.hidden = true;
+    $("#empty").hidden = list.length > 0;
+    const groups = [];
+    list.forEach(e => { const g = groups[groups.length-1]; if (g && g.date === e.date) g.items.push(e); else groups.push({date:e.date, items:[e]}); });
+    $("#grid").innerHTML = groups.map(g => `<div class="day"><h3>${fmtDate(g.date)}<span style="color:var(--muted);font-weight:500;font-size:.8rem">${g.items.length}件</span></h3><div class="tiles">${g.items.map(tileHTML).join("")}</div></div>`).join("");
+    observe($("#grid"));
+  };
+
+  const observe = root => {
+    if (!io) io = new IntersectionObserver(ents => ents.forEach(en => {
+      if (en.isIntersecting) { const t = en.target; const i = [...t.parentNode.children].indexOf(t); t.style.transitionDelay = (i % 8) * 45 + "ms"; t.classList.add("in"); io.unobserve(t); }
+    }), {rootMargin:"0px 0px -30px 0px"});
+    root.querySelectorAll(".tile:not(.in)").forEach(t => io.observe(t));
+    root.querySelectorAll(".tile").forEach(t => t.onclick = () => openModal(t.dataset.id, t));
+  };
+
+  /* ---------- modal (FLIP + flip) ---------- */
+  let lastTile = null;
+  const openModal = (id, tile) => {
+    const e = state.data[state.kind].find(x => x.id === id); if (!e) return;
+    lastTile = tile;
+    $("#sheet").innerHTML = `<div class="m-img"><img src="${e.image}" alt="${esc(titleOf(e))}"></div><div>${bodyHTML(e, false)}</div>`;
+    bindBody($("#sheet"));
+    const m = $("#modal"); m.hidden = false; document.body.style.overflow = "hidden";
+    requestAnimationFrame(() => {
+      m.classList.add("show");
+      const sheet = m.querySelector(".sheet");
+      const from = tile.querySelector(".t-img").getBoundingClientRect(), to = sheet.getBoundingClientRect();
+      const dx = (from.left + from.width/2) - (to.left + to.width/2), dy = (from.top + from.height/2) - (to.top + to.height/2);
+      const s = Math.max(from.width / to.width, .15);
+      sheet.animate([
+        {transform:`translate(${dx}px,${dy}px) scale(${s}) rotateY(-90deg)`, opacity:.3, borderRadius:"40px"},
+        {transform:"translate(0,0) scale(1.03) rotateY(8deg)", opacity:1, offset:.7},
+        {transform:"none", opacity:1, borderRadius:"26px"}
+      ], {duration:700, easing:"cubic-bezier(.22,1,.36,1)"});
+      m.querySelector(".close").focus({preventScroll:true});
+    });
+  };
+  const closeModal = (instant) => {
+    const m = $("#modal"); if (m.hidden) return;
+    const sheet = m.querySelector(".sheet");
+    m.classList.remove("show");
+    const done = () => { m.hidden = true; document.body.style.overflow = ""; lastTile?.focus({preventScroll:true}); };
+    if (instant) return done();
+    sheet.animate([{transform:"none",opacity:1},{transform:"scale(.6) rotate(-6deg) translateY(60px)",opacity:0}], {duration:320, easing:"cubic-bezier(.55,0,.8,.2)"}).onfinish = done;
+  };
+  document.addEventListener("click", ev => { if (ev.target.closest("[data-close]")) closeModal(); });
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape") closeModal(); });
+
+  /* ---------- tabs / seg ---------- */
+  const movePill = (pill, btn) => { pill.style.width = btn.offsetWidth + "px"; pill.style.transform = `translateX(${btn.offsetLeft - 4}px)`; };
+  const setView = v => {
+    state.view = v; state.filter = null;
+    document.querySelectorAll("#seg button").forEach(b => b.classList.toggle("on", b.dataset.view === v));
+    movePill($(".seg-pill"), document.querySelector(`#seg button[data-view="${v}"]`));
+  };
+  const renderAll = (animate) => {
+    document.body.dataset.kind = state.kind;
+    document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.kind === state.kind));
+    movePill($(".tab-pill"), document.querySelector(`.tabs button[data-kind="${state.kind}"]`));
+    $("#segItem").textContent = KIND[state.kind].itemLabel; $("#segCat").textContent = KIND[state.kind].catLabel;
+    setView(state.view);
+    $("#q").placeholder = state.kind === "seiyu" ? "キーワードでさがす（例：睡眠、ラベンダー）" : "キーワードでさがす（例：PFAS、妊娠）";
+    const go = () => { renderHero(); renderLibrary(); if (animate) ["#hero",".library"].forEach(s => { const el=$(s); el.classList.remove("swap-out"); el.classList.add("swap-in"); setTimeout(()=>el.classList.remove("swap-in"),700); }); };
+    if (animate) { ["#hero",".library"].forEach(s => $(s).classList.add("swap-out")); setTimeout(go, 300); } else go();
+  };
+  document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
+    if (b.dataset.kind === state.kind) return;
+    state.kind = b.dataset.kind; state.filter = null; state.q = ""; $("#q").value = "";
+    history.replaceState(null, "", "#" + state.kind);
+    renderAll(true);
+  }));
+  document.querySelectorAll("#seg button").forEach(b => b.addEventListener("click", () => { setView(b.dataset.view); renderLibrary(); }));
+  let t; $("#q").addEventListener("input", e => { clearTimeout(t); t = setTimeout(() => { state.q = e.target.value.trim(); renderLibrary(); }, 180); });
+  addEventListener("resize", () => { movePill($(".tab-pill"), document.querySelector(`.tabs button[aria-selected="true"]`)); movePill($(".seg-pill"), document.querySelector("#seg button.on")); });
+
+  load().catch(err => { $("#hero").innerHTML = `<p>読み込みに失敗しました。ページを再読み込みしてね。</p>`; console.error(err); });
+})();

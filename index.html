@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>毎日の最新研究ライブラリ</title>
+<meta name="description" content="精油と身の回りの成分（有害性）の最新論文を、毎日1枚のカードでわかりやすく。">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-kind="seiyu">
+<div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<header class="top">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 40 40"><path d="M20 4c6 8 11 13 11 20a11 11 0 0 1-22 0c0-7 5-12 11-20z" fill="currentColor"/><circle cx="16" cy="25" r="3" fill="#fff" opacity=".7"/></svg>
+    </div>
+    <div>
+      <h1>毎日の最新研究</h1>
+      <p class="sub" id="updated">毎朝ひとつずつ増えていく研究ライブラリ</p>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <span class="tab-pill" aria-hidden="true"></span>
+    <button role="tab" data-kind="seiyu" aria-selected="true">精油の研究</button>
+    <button role="tab" data-kind="yugai" aria-selected="false">有害性の研究</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="hero" aria-label="今日のカード"></section>
+  <section class="sameday" id="sameday" hidden>
+    <h2 class="sec-title"><span>この日のほかの論文</span></h2>
+    <div class="strip" id="strip"></div>
+  </section>
+
+  <section class="library" aria-label="これまでの論文">
+    <h2 class="sec-title"><span>これまでの論文</span><em id="count"></em></h2>
+    <div class="controls">
+      <div class="seg" role="tablist" id="seg">
+        <span class="seg-pill" aria-hidden="true"></span>
+        <button data-view="date" class="on">日付順</button>
+        <button data-view="item" id="segItem">オイル別</button>
+        <button data-view="cat" id="segCat">効果別</button>
+      </div>
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <input type="search" id="q" placeholder="キーワードでさがす（例：睡眠、PFAS）">
+      </label>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div id="active" class="active-filter" hidden></div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>見つかりませんでした。別のことばで探してみてね。</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>ここで紹介しているのは研究論文の内容です。病気の診断や治療の代わりにはなりません。体調のことは医師に相談してください。</p>
+  <p>試験管や動物での結果は、人で同じことが起きるとは限りません。各カードの「ここに注意」もあわせて読んでね。</p>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-bg" data-close></div>
+  <article class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="close" data-close aria-label="閉じる">×</button>
+    <div class="sheet-scroll" id="sheet"></div>
+  </article>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
