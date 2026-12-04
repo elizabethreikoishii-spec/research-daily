@@ -1,5 +1,177 @@
 [
  {
+  "id": "66caf2eed3",
+  "date": "2026-12-05",
+  "file": "2026-12-05_01_超加工食品_妊婦.png",
+  "image": "cards/yugai/66caf2eed3.webp",
+  "topic": "妊婦",
+  "category": "子ども・妊娠",
+  "study": "人",
+  "doi": "10.1021/EHP.6c00624",
+  "cite": "Environ Health Perspect (2026) Degree of Food Processing in the Diet is Associated with Higher EDC Biomarker Concentrations",
+  "title": "加工の多い食事の妊婦ほど、ホルモンを乱す物質が体に多かった",
+  "summary": "アメリカの妊婦559人の食事と、血液・尿の中の物質を調べた研究。食事の加工の度合いが上がるほど、フタル酸エステルの一種（DiNP）が14.9%、PFASの一種（PFOA）が6.6%多い傾向があった。",
+  "detail": "スナック菓子やインスタント食品のような「超加工食品」は、作る途中や包装から、ホルモンの働きを乱す物質（内分泌かく乱物質）が入りこむことがあると考えられています。\n\nこの研究では、アメリカの妊婦559人について、ふだんの食事がどれくらい加工されたものかを調べ、血液と尿の中の物質の量と比べました。\n\nその結果、食事の加工の度合いが上がるほど、プラスチックを柔らかくするフタル酸エステルの一種「DiNP」が14.9%多く、有機フッ素化合物（PFAS）の一つ「PFOA」も6.6%多い傾向がありました。研究者は、こうした物質を減らす方法の一つとして超加工食品を減らすことを挙げています。\n\n※関連を見た研究で、超加工食品がこれらの物質を増やす原因だとまでは言えません。",
+  "search": "身の回りの成分 研究レポート zee - ee) 2026年12月4日に登録された論文 超加工食品・フタル醒エステル EH as 加工の多い食事の妊婦ほど、 ホルモンを乱す物質が体に多かった の 人で調べた研究 米国の妊婦559人の食事と、血と尿の中の物質を調べた わかったこと 見・ ルレ/全 。吉工の度合いが上がるほど、DiNPが多かった フタル酸(DiNP)の差 @ PFASの1つ(PFOA)も6.6%多かった @ 普者は超加工食品を減らすことを挙げている ここに注意 関連を見た研究で、原因とまでは言えない (.人で画べた ) ( 559人 ) ( アメリカ ) ( 青み ) Environ Health Perspect (2026) Degree of Food Processing in the Diet is Associated with Higher EDC Biomarker Concentrations doi.org/10.1021/EHP.6c00624",
+  "ingredients": [
+   "超加工食品",
+   "フタル酸エステル",
+   "PFAS"
+  ],
+  "groups": [
+   "食品・添加物",
+   "フタル酸・可塑剤",
+   "PFAS(有機フッ素)"
+  ]
+ },
+ {
+  "id": "bb91e133c7",
+  "date": "2026-12-05",
+  "file": "2026-12-05_02_PFAS_コレステロール.png",
+  "image": "cards/yugai/bb91e133c7.webp",
+  "topic": "コレステロール",
+  "category": "心臓・血管",
+  "study": "まとめ",
+  "doi": "10.1021/EHP.6c00903",
+  "cite": "Environ Health Perspect (2026) Internal Exposure to Legacy PFAS and Changes in Blood Lipoprotein Profiles",
+  "title": "",
+  "summary": "",
+  "detail": "",
+  "search": "身の回りの成分 研究レポート Cz 2026年12月4日に登録された論文 PFAS 89本の研究をまとめると、 PFASが多い人ほどコレステロールが高め © たくさんの研究をまとめた研究 一般の人の血のPFASと脂質の関連を、研究89本でまとめた わかったこと PoAo PW 。?往類のPFASどれも、悪玉・総コレステロールと関連 PRE © PFNAがいちばん強く関連していた © PFOSは年を追って関連が強まっていた ここに注意 関連を見た研究のまとめで、原因とまでは言えない (49min) ( 研究89本 ) ( 一豚の人 ) (sina ) Environ Health Perspect (2026) Internal Exposure to Legacy PFAS and Changes in Blood Lipoprotein Profiles doi.org/10.1021/EHP.6c00903",
+  "ingredients": [
+   "PFAS"
+  ],
+  "groups": [
+   "PFAS(有機フッ素)"
+  ]
+ },
+ {
+  "id": "addadc789e",
+  "date": "2026-12-05",
+  "file": "2026-12-05_03_PFAS_更年期のほてり.png",
+  "image": "cards/yugai/addadc789e.webp",
+  "topic": "更年期のほてり",
+  "category": "女性のからだ",
+  "study": "人",
+  "doi": "10.1021/EHP.6c00592",
+  "cite": "Environ Health Perspect (2026) PFAS Are Associated with Increased Vasomotor Symptom Prevalence among Midlife Women",
+  "title": "",
+  "summary": "",
+  "detail": "",
+  "search": "身の回りの成分 研究レポート 女性のからだ 2026年12月4日に登録された論文 PFAS 血のPFASが多い中年の女性ほど、 ほてり・寝汗が起きやすかった e 人で調べた研究 米国の4556歳の女性1,400人を十数年追いかけた わかったこと 用オイ4 |-証 PFAS中くらいの組は、少ない組の1.27倍だった 新しく起きる見込み @ PFOAが2倍ごとに、起きる見込みが1.11倍 @ 多い組では1.14倍だった ここに注意 関連を見た研究で、原因とまでは言えない。関連は小さめ (Atte) ( 1.400人 ) ( アメリカ ) ( 下済み ) Environ Health Perspect (2026) PFAS Are Associated with Increased Vasomotor Symptom Prevalence among Midlife Women doi.org/10.1021/EHP.6c00592",
+  "ingredients": [
+   "PFAS"
+  ],
+  "groups": [
+   "PFAS(有機フッ素)"
+  ]
+ },
+ {
+  "id": "06293d18fd",
+  "date": "2026-12-05",
+  "file": "2026-12-05_04_PFAS_肝臓がん.png",
+  "image": "cards/yugai/06293d18fd.webp",
+  "topic": "肝臓がん",
+  "category": "肝臓・腎臓",
+  "study": "人",
+  "doi": "10.1021/EHP.6c00546",
+  "cite": "Environ Health Perspect (2026) PFAS, Hepatic Lipid Metabolism Genes, and Hepatocellular Carcinoma",
+  "title": "",
+  "summary": "",
+  "detail": "",
+  "search": "身の回りの成分 研究レポート Cc 2026年12月4日に登録された論文 PFAS がんの前の血のPFASが多い人ほど、 肝臓がんになった人が多かった の 人で調べた研究 肝臓がんの223人と、ならなかった223人の血を比べた わかったこと 1.3516 Dp SE eM © 脂肪時になりやすい体質の人では1.47倍 © 短いタイプのPFASでも関連が見られた ここに注意 関連を見た研究で原因とまでは言えない。人数は少なめ (.人で画べた ) (446) ( アメリカ ) (amnaa ) Environ Health Perspect (2026) PFAS, Hepatic Lipid Metabolism Genes, and Hepatocellular Carcinoma doi.org/10.1021/EHP.6c00546",
+  "ingredients": [
+   "PFAS"
+  ],
+  "groups": [
+   "PFAS(有機フッ素)"
+  ]
+ },
+ {
+  "id": "e1795d99c5",
+  "date": "2026-12-05",
+  "file": "2026-12-05_07_マイクロプラスチック_精液.png",
+  "image": "cards/yugai/e1795d99c5.webp",
+  "topic": "精液",
+  "category": "からだ全般",
+  "study": "人",
+  "doi": "10.1016/j.envpol.2026.129668",
+  "cite": "Environ Pollut (2026) Microplastics in Human Semen: A Biomonitoring Study among Malaysian Men",
+  "title": "",
+  "summary": "",
+  "detail": "",
+  "search": "身の回りの成分 研究レポート からだ金融 2026年12月4日に登録された論文 マイクロプラスチック マレーシアの男性115人、 全員の精液からプラスチックの燈 の 人で調べた研究 不妊外来に来た男性115人の精液の粒と精液の状態を調べた わかったこと 1 1 5/1 1 5 @ 多かったのはポリプロピレンとペットボトルの素材 見つかった人数 @ 粒の量と精液の状態の関連は見られなかつた @ 則らし方で説明できた割合はごく小さかった ここに注意 1つの外来の集計。とても小さい粒は測れていない (Act) (1154) ( マレーシァ ) (aaa) Environ Pollut (2026) Microplastics in Human Semen: A Biomonitoring Study among Malaysian Men doi.org/10.1016/j.envpol.2026. 129668",
+  "ingredients": [
+   "マイクロプラスチック"
+  ],
+  "groups": [
+   "プラスチック粒子"
+  ]
+ },
+ {
+  "id": "7aca2c3c12",
+  "date": "2026-12-05",
+  "file": "2026-12-05_08_アスパルテーム_心臓.png",
+  "image": "cards/yugai/7aca2c3c12.webp",
+  "topic": "心臓",
+  "category": "心臓・血管",
+  "study": "動物",
+  "doi": "10.1007/s10735-026-11055-z",
+  "cite": "J Mol Histol (2026) Astaxanthin attenuates aspartame-induced cardiac injury in rats",
+  "title": "",
+  "summary": "",
+  "detail": "",
+  "search": "身の回りの成分 研究レポート Cz 2026年12月4日に登録された論文 アスパルテーム ラットに28日間アスパルテーム、 心騰の組織に傷みが見られた ⑨ 動物で調べた研究 メスのラット24匹に28日間与え、心臓と大動脈を調べた わかったこと アイに1 = 還記 ・※生と細昭が死ぬしくみの目印が増えていた 与えた期間 @ 血の中の心臓の目印も上がつていた @ 広く使われている甘味料についての研究 ここに注意 ラットでの結果で、人で確かめたものではない。叱数も少ない ( 生物で調べた ) (Sy h2am) ( 28昌間 ) (mma ) J Mol Histol (2026) Astaxanthin attenuates aspartame-induced cardiac injury in rats doi.org/10.1007/s10735-026-11055-z",
+  "ingredients": [
+   "アスパルテーム"
+  ],
+  "groups": [
+   "食品・添加物"
+  ]
+ },
+ {
+  "id": "1721913226",
+  "date": "2026-12-05",
+  "file": "2026-12-05_09_ナノプラスチック_記憶.png",
+  "image": "cards/yugai/1721913226.webp",
+  "topic": "記憶",
+  "category": "脳・記憶",
+  "study": "動物",
+  "doi": "10.1002/alz71965_001875",
+  "cite": "Alzheimers Dement (2026) Abstract Supplement: Basic Science and Pathogenesis",
+  "title": "",
+  "summary": "",
+  "detail": "",
+  "search": "身の回りの成分 研究レポート 2026年12月4日に登録された論文 マイクロ・ナノプラスチック マウスに2か月食べさせると、 記憶と行動の成績が落ちた ⑨ 動物で調べた研究 ぶふつうのマウスと認知症のマウスに2か月食べさせた わかったこと アオ = eo RAE CHAP TH MOMMIC Ratt PTY) © 人のiPS細胞の神経でも負担が見られた 認知症のマウスでは楼化が早く進んだ ここに注意 マウスと細胞での結果で、人で確かめたものではない。学会の要旨 ( 動物と細乳で調べた ) ( 2か月 ) (学会の要中 ) ( 区雪の記載なし ) Alzheimers Dement (2026) Abstract Supplement: Basic Science and Pathogenesis doi.org/10.1002/alz71965_001875",
+  "ingredients": [
+   "ナノプラスチック"
+  ],
+  "groups": [
+   "プラスチック粒子"
+  ]
+ },
+ {
+  "id": "0905666c1f",
+  "date": "2026-12-05",
+  "file": "2026-12-05_10_ビスフェノールS_インスリン.png",
+  "image": "cards/yugai/0905666c1f.webp",
+  "topic": "インスリン",
+  "category": "ホルモン",
+  "study": "",
+  "doi": "10.1007/s11356-026-38421-4",
+  "cite": "Environ Sci Pollut Res (2026) Effects of bisphenol S on L6 muscle cell insulin sensitivity",
+  "title": "",
+  "summary": "",
+  "detail": "",
+  "search": "身の回りの成分 研究レポート 2026年12月4日に登録された論文 ビスフェノールS a— | @ @ BPAの代わりの物貨でも、 筋肉の細胞でインスリンが効きにくく @ $0 - REE THAR ラットの筋肉の細胞に7日間あて、インスリンの効きを見た わかったこと 『4 = | 請 eshesome tmnt unanes ot 細胞にあてた期間 @ 糖の運び屋が表に出る動きも弱まった @ BPAの心配から置きまかえられた物質 ここに注意 細胞での結果で、人で確かめたものではない ( 細箇で調べた ) ( ラットの邊内の細胞 ) ( 7日間 ) (ama, ) Environ Sci Pollut Res (2026) Effects of bisphenol S on L6 muscle cell insulin sensitivity doi.org/10.1007/s11356-026-38421-4 ホルモン",
+  "ingredients": [
+   "ビスフェノールS"
+  ],
+  "groups": [
+   "ビスフェノール"
+  ]
+ },
+ {
   "id": "659f792f4d",
   "date": "2026-12-04",
   "file": "2026-12-04_01_マイクロプラスチック_流産.png",
