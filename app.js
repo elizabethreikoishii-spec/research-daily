@@ -23,7 +23,7 @@
     const [s,y,b] = await Promise.all([KIND.seiyu.file, KIND.yugai.file, "data/bottles.json"].map(u => fetch(u + "?v=" + Date.now().toString().slice(0,-5)).then(r => r.json())));
     state.data.seiyu = s; state.data.yugai = y; state.bottles = b;
     const latest = [s[0]?.date, y[0]?.date].filter(Boolean).sort().pop();
-    if (latest) $("#updated").textContent = `最終更新 ${fmtDate(latest)}・毎朝ひとつずつ増えていく研究ライブラリ`;
+    if (latest) $("#updated").textContent = `毎朝更新・最終更新 ${short(latest)}`;
     const h = location.hash.replace("#","");
     if (h === "yugai") state.kind = "yugai";
     renderAll(false);
@@ -39,8 +39,24 @@
     return `<div class="gen-bottle" style="--lab:hsl(${h} 45% 62%)"><i></i></div>`;
   };
 
+  const renderStats = () => {
+    const list = state.data[state.kind]; if (!list.length) return;
+    const latest = list[0].date, today = list.filter(e => e.date === latest).length;
+    const kinds = new Set(list.flatMap(items)).size;
+    const [,m,d] = latest.split("-").map(Number);
+    $("#todayBadge").textContent = `${m}月${d}日の論文を${today}本追加しました`;
+    const tgt = [["論文の数", list.length, `+${today} 今日`], [state.kind==="seiyu"?"オイルの種類":"成分の種類", kinds, ""], ["解説つき", list.filter(e=>e.summary).length, "毎日ふえます"]];
+    $("#stats").innerHTML = tgt.map(([l,v,e]) => `<div class="stat"><small>${l}</small><strong data-to="${v}">0</strong>${e?`<em>${e}</em>`:""}</div>`).join("");
+    $("#stats").querySelectorAll("strong").forEach(el => {
+      const to = +el.dataset.to, t0 = performance.now();
+      const step = t => { const p = Math.min(1,(t-t0)/1100); el.textContent = Math.round(to*(1-Math.pow(1-p,3))); if (p<1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  };
+
   /* ---------- hero ---------- */
   const renderHero = () => {
+    renderStats();
     const list = state.data[state.kind];
     const hero = list[0];
     if (!hero) { $("#hero").innerHTML = ""; return; }
@@ -227,7 +243,7 @@
     movePill($(".seg-pill"), document.querySelector(`#seg button[data-view="${v}"]`));
   };
   const renderAll = (animate) => {
-    document.body.dataset.kind = state.kind;
+    document.body.dataset.kind = state.kind; document.querySelector("meta[name=theme-color]").content = state.kind==="seiyu"?"#ffffff":"#08070d";
     document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.kind === state.kind));
     movePill($(".tab-pill"), document.querySelector(`.tabs button[data-kind="${state.kind}"]`));
     $("#segItem").textContent = KIND[state.kind].itemLabel; $("#segCat").textContent = KIND[state.kind].catLabel;

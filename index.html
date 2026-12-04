@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>毎日の最新研究ライブラリ</title>
 <meta name="description" content="精油と身の回りの成分（有害性）の最新論文を、毎日1枚のカードでわかりやすく。">
-<meta name="theme-color" content="#fbf8f1">
+<meta name="theme-color" content="#08070d">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-kind="seiyu">
-<div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span></div><div class="grain" aria-hidden="true"></div>
 
 <header class="top">
   <div class="brand">
@@ -21,7 +21,7 @@
       <svg viewBox="0 0 40 40"><path d="M20 4c6 8 11 13 11 20a11 11 0 0 1-22 0c0-7 5-12 11-20z" fill="currentColor"/><circle cx="16" cy="25" r="3" fill="#fff" opacity=".7"/></svg>
     </div>
     <div>
-      <h1>毎日の最新研究</h1>
+      <h1>Daily Research</h1>
       <p class="sub" id="updated">毎朝ひとつずつ増えていく研究ライブラリ</p>
     </div>
   </div>
@@ -33,6 +33,14 @@
 </header>
 
 <main>
+  <section class="intro">
+    <div class="intro-text">
+      <span class="badge"><b>毎日更新</b><span id="todayBadge">今日の論文を追加しました</span></span>
+      <h2 class="display">論文を、<br>毎朝ひとつ。<br><span class="grad">わかりやすく。</span></h2>
+      <p class="lead">精油と、身の回りの成分の最新研究。世界の論文を1枚のカードにまとめて、毎朝ここに届けます。</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </section>
   <section class="hero" id="hero" aria-label="今日のカード"></section>
   <section class="sameday" id="sameday" hidden>
     <h2 class="sec-title"><span>この日のほかの論文</span></h2>
