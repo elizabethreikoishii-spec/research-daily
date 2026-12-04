@@ -205,7 +205,7 @@
   const openModal = (id, tile) => {
     const e = state.data[state.kind].find(x => x.id === id); if (!e) return;
     lastTile = tile;
-    $("#sheet").innerHTML = `<div class="m-img"><img class="zoomable" data-full="${e.full||e.image}" src="${e.image}" alt="${esc(titleOf(e))}"></div><div>${bodyHTML(e, false)}</div>`;
+    $("#sheet").innerHTML = `<div class="m-img"><img class="zoomable" data-full="${e.full||e.image}" src="${e.full||e.image}" alt="${esc(titleOf(e))}"><button class="zoom-btn zoomable" data-full="${e.full||e.image}" alt="${esc(titleOf(e))}" aria-label="画像を大きく見る"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>拡大・保存</button></div><div>${bodyHTML(e, false)}</div>`;
     bindBody($("#sheet"));
     const m = $("#modal"); m.hidden = false; document.body.style.overflow = "hidden";
     requestAnimationFrame(() => {
