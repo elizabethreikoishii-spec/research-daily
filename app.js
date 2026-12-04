@@ -54,6 +54,10 @@
     });
   };
 
+  const sinceText = list => {
+    const first = list[list.length-1].date, [y,m,d] = first.split("-").map(Number);
+    return `${y}年${m}月${d}日から毎朝記録中・これまで<b>${list.length}本</b>の論文`;
+  };
   /* ---------- hero ---------- */
   const renderHero = () => {
     renderStats();
@@ -64,6 +68,7 @@
     $("#hero").innerHTML = `
       <div>
         <div class="hero-label"><span class="dot"></span><span class="grad">TODAY'S REPORT</span></div>
+        <p class="since">${sinceText(list)}</p>
         <div class="flip" id="flip">
           <div class="flip-inner">
             <div class="face front"><img src="${hero.image}" alt="${esc(titleOf(hero))}"><button class="zoom-btn zoomable" data-full="${hero.full||hero.image}" aria-label="画像を大きく見る" alt="${esc(titleOf(hero))}"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>拡大</button></div>
@@ -182,6 +187,7 @@
     renderFilters();
     const list = state.data[state.kind].filter(matches);
     $("#count").textContent = `${list.length}件`;
+    { const all = state.data[state.kind], f = all[all.length-1].date.split("-").map(Number); $("#range").textContent = `${f[0]}年${f[1]}月${f[2]}日〜`; }
     const act = $("#active");
     if (state.filter) { act.hidden = false; act.innerHTML = `しぼりこみ中：<button aria-label="解除">${esc(state.filter.v)} ×</button>`; act.querySelector("button").onclick = () => { state.filter = null; renderLibrary(true); }; }
     else act.hidden = true;
