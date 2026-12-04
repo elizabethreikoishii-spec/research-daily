@@ -64,10 +64,11 @@ main{max-width:1160px;margin:0 auto;padding:0 20px 40px}
 .stat em{font-style:normal;font-size:.72rem;color:#5fe3a1;font-weight:600}
 
 /* ===== hero ===== */
-.hero{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}
+.hero{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}
 @media(min-width:880px){.hero{grid-template-columns:minmax(0,440px) minmax(0,1fr)}}
-.hero-label{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff;font-size:.85rem;margin-bottom:12px}
-.hero-label .dot{width:8px;height:8px;border-radius:50%;background:var(--g3);box-shadow:0 0 0 0 var(--g3);animation:ping 1.8s infinite}
+.hero-label{display:flex;align-items:center;gap:12px;font-family:Inter,sans-serif;font-weight:800;font-size:clamp(1.9rem,6.2vw,2.7rem);line-height:1.1;letter-spacing:-.01em;margin:6px 0 18px}
+.hero-label .grad{padding-bottom:.08em}
+.hero-label .dot{flex:0 0 auto;width:12px;height:12px;border-radius:50%;background:var(--g3);box-shadow:0 0 0 0 var(--g3);animation:ping 1.8s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
 .flip{perspective:1600px;cursor:pointer;animation:popIn .9s var(--spring) both;position:relative}
 .flip::before{content:"";position:absolute;inset:8% -6% -6% 8%;background:var(--grad);filter:blur(50px);opacity:.55;z-index:-1;border-radius:40px}

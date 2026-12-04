@@ -40,7 +40,7 @@
   };
 
   const renderStats = () => {
-    const list = state.data[state.kind]; if (!list.length) return;
+    const list = state.data[state.kind]; if (!list.length || !$("#stats")) return;
     const latest = list[0].date, today = list.filter(e => e.date === latest).length;
     const kinds = new Set(list.flatMap(items)).size;
     const [,m,d] = latest.split("-").map(Number);
@@ -63,7 +63,7 @@
     const sameDay = list.filter(e => e.date === hero.date && e !== hero);
     $("#hero").innerHTML = `
       <div>
-        <div class="hero-label"><span class="dot"></span>${KIND[state.kind].hero}</div>
+        <div class="hero-label"><span class="dot"></span><span class="grad">TODAY'S REPORT</span></div>
         <div class="flip" id="flip" tabindex="0" aria-label="タップで要約を表示">
           <div class="flip-inner">
             <div class="face front"><img src="${hero.image}" alt="${esc(titleOf(hero))}"></div>
