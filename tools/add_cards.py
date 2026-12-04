@@ -107,7 +107,9 @@ def add(kind, folder):
         img=f"cards/{kind}/{h}.webp"
         os.makedirs(os.path.join(R,"cards",kind),exist_ok=True)
         subprocess.run(["convert",path,"-resize","760x","-quality","80",os.path.join(R,img)],check=True)
-        e={"id":h,"date":date,"file":fname,"image":img,"topic":topic,"category":cat_of(c,w),"study":study_type(full),
+        full=f"full/{kind}/{h}.png"; os.makedirs(os.path.join(R,"full",kind),exist_ok=True)
+        shutil.copyfile(path,os.path.join(R,full))
+        e={"id":h,"date":date,"file":fname,"image":img,"full":full,"topic":topic,"category":cat_of(c,w),"study":study_type(full),
            "doi":doi,"cite":cite,"title":"","summary":"","detail":"","search":clean_ocr(full)[:600]}
         if kind=="seiyu": e["oils"]=oils_of(mid)
         else: e["ingredients"]=ingr_of(mid); e["groups"]=groups_of(e["ingredients"],topic)

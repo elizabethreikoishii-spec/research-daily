@@ -22,7 +22,8 @@
    "食品・添加物",
    "フタル酸・可塑剤",
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/66caf2eed3.png"
  },
  {
   "id": "bb91e133c7",
@@ -43,7 +44,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/bb91e133c7.png"
  },
  {
   "id": "addadc789e",
@@ -64,7 +66,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/addadc789e.png"
  },
  {
   "id": "06293d18fd",
@@ -85,7 +88,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/06293d18fd.png"
  },
  {
   "id": "e1795d99c5",
@@ -106,7 +110,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/e1795d99c5.png"
  },
  {
   "id": "7aca2c3c12",
@@ -127,7 +132,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/7aca2c3c12.png"
  },
  {
   "id": "1721913226",
@@ -148,7 +154,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/1721913226.png"
  },
  {
   "id": "0905666c1f",
@@ -169,7 +176,8 @@
   ],
   "groups": [
    "ビスフェノール"
-  ]
+  ],
+  "full": "full/yugai/0905666c1f.png"
  },
  {
   "id": "659f792f4d",
@@ -190,7 +198,8 @@
   "groups": [
    "プラスチック粒子"
   ],
-  "title": "子宮の内膜にプラスチックの粒、多い人ほど流産をくり返す人だった"
+  "title": "子宮の内膜にプラスチックの粒、多い人ほど流産をくり返す人だった",
+  "full": "full/yugai/659f792f4d.png"
  },
  {
   "id": "2a4228197e",
@@ -211,7 +220,8 @@
   "groups": [
    "化粧品・日用品"
   ],
-  "title": "かぶれの検査2万人、女性は化粧品や髪染めが原因に多い"
+  "title": "かぶれの検査2万人、女性は化粧品や髪染めが原因に多い",
+  "full": "full/yugai/2a4228197e.png"
  },
  {
   "id": "e45b1f9dd8",
@@ -231,7 +241,8 @@
   ],
   "groups": [
    "くすり"
-  ]
+  ],
+  "full": "full/yugai/e45b1f9dd8.png"
  },
  {
   "id": "9e10eb751b",
@@ -252,7 +263,8 @@
   ],
   "groups": [
    "くすり"
-  ]
+  ],
+  "full": "full/yugai/9e10eb751b.png"
  },
  {
   "id": "42600dad11",
@@ -272,7 +284,8 @@
   ],
   "groups": [
    "くすり"
-  ]
+  ],
+  "full": "full/yugai/42600dad11.png"
  },
  {
   "id": "399ffd0d5f",
@@ -292,7 +305,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/399ffd0d5f.png"
  },
  {
   "id": "d34fb2df56",
@@ -312,7 +326,8 @@
   ],
   "groups": [
    "フタル酸・可塑剤"
-  ]
+  ],
+  "full": "full/yugai/d34fb2df56.png"
  },
  {
   "id": "37d43ccc74",
@@ -332,7 +347,8 @@
   ],
   "groups": [
    "フタル酸・可塑剤"
-  ]
+  ],
+  "full": "full/yugai/37d43ccc74.png"
  },
  {
   "id": "b610d4b6f0",
@@ -352,7 +368,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/b610d4b6f0.png"
  },
  {
   "id": "d4c9fc1ce6",
@@ -372,7 +389,8 @@
   ],
   "groups": [
    "くすり"
-  ]
+  ],
+  "full": "full/yugai/d4c9fc1ce6.png"
  },
  {
   "id": "7ec1152460",
@@ -392,7 +410,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/7ec1152460.png"
  },
  {
   "id": "37731a3a3e",
@@ -412,7 +431,8 @@
   ],
   "groups": [
    "ビスフェノール"
-  ]
+  ],
+  "full": "full/yugai/37731a3a3e.png"
  },
  {
   "id": "09ae7ee034",
@@ -432,7 +452,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/09ae7ee034.png"
  },
  {
   "id": "1cd35c6ed4",
@@ -452,7 +473,8 @@
   ],
   "groups": [
    "フタル酸・可塑剤"
-  ]
+  ],
+  "full": "full/yugai/1cd35c6ed4.png"
  },
  {
   "id": "6409bf6d47",
@@ -473,7 +495,8 @@
   "groups": [
    "ビスフェノール",
    "化粧品・日用品"
-  ]
+  ],
+  "full": "full/yugai/6409bf6d47.png"
  },
  {
   "id": "d68b7589da",
@@ -493,7 +516,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/d68b7589da.png"
  },
  {
   "id": "aeed1ef571",
@@ -513,7 +537,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/aeed1ef571.png"
  },
  {
   "id": "9abe20bf1e",
@@ -533,7 +558,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/9abe20bf1e.png"
  },
  {
   "id": "4471bc232b",
@@ -553,7 +579,8 @@
   ],
   "groups": [
    "くすり"
-  ]
+  ],
+  "full": "full/yugai/4471bc232b.png"
  },
  {
   "id": "229c1f1bec",
@@ -573,7 +600,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/229c1f1bec.png"
  },
  {
   "id": "6aaeb2fc82",
@@ -593,7 +621,8 @@
   ],
   "groups": [
    "ビスフェノール"
-  ]
+  ],
+  "full": "full/yugai/6aaeb2fc82.png"
  },
  {
   "id": "5f39b59610",
@@ -614,7 +643,8 @@
   "groups": [
    "ビスフェノール",
    "化粧品・日用品"
-  ]
+  ],
+  "full": "full/yugai/5f39b59610.png"
  },
  {
   "id": "cfa7b4fd46",
@@ -635,7 +665,8 @@
   ],
   "groups": [
    "化粧品・日用品"
-  ]
+  ],
+  "full": "full/yugai/cfa7b4fd46.png"
  },
  {
   "id": "00d991a81c",
@@ -655,7 +686,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/00d991a81c.png"
  },
  {
   "id": "302a4b9dc3",
@@ -675,7 +707,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/302a4b9dc3.png"
  },
  {
   "id": "38bd98ef11",
@@ -695,7 +728,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/38bd98ef11.png"
  },
  {
   "id": "28ca0d9519",
@@ -715,7 +749,8 @@
   ],
   "groups": [
    "ビスフェノール"
-  ]
+  ],
+  "full": "full/yugai/28ca0d9519.png"
  },
  {
   "id": "48be05977e",
@@ -735,7 +770,8 @@
   ],
   "groups": [
    "ビスフェノール"
-  ]
+  ],
+  "full": "full/yugai/48be05977e.png"
  },
  {
   "id": "5c596705d6",
@@ -755,7 +791,8 @@
   ],
   "groups": [
    "ビスフェノール"
-  ]
+  ],
+  "full": "full/yugai/5c596705d6.png"
  },
  {
   "id": "930bf58389",
@@ -775,7 +812,8 @@
   ],
   "groups": [
    "くすり"
-  ]
+  ],
+  "full": "full/yugai/930bf58389.png"
  },
  {
   "id": "a3668e6904",
@@ -795,7 +833,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/a3668e6904.png"
  },
  {
   "id": "94a5df9720",
@@ -815,7 +854,8 @@
   ],
   "groups": [
    "フタル酸・可塑剤"
-  ]
+  ],
+  "full": "full/yugai/94a5df9720.png"
  },
  {
   "id": "7c802ea1e9",
@@ -835,7 +875,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/7c802ea1e9.png"
  },
  {
   "id": "759cb9638b",
@@ -855,7 +896,8 @@
   ],
   "groups": [
    "フタル酸・可塑剤"
-  ]
+  ],
+  "full": "full/yugai/759cb9638b.png"
  },
  {
   "id": "7778213c76",
@@ -875,7 +917,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/7778213c76.png"
  },
  {
   "id": "42f576e3ae",
@@ -895,7 +938,8 @@
   ],
   "groups": [
    "化粧品・日用品"
-  ]
+  ],
+  "full": "full/yugai/42f576e3ae.png"
  },
  {
   "id": "6823407f77",
@@ -915,7 +959,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/6823407f77.png"
  },
  {
   "id": "a143cdc9dd",
@@ -935,7 +980,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/a143cdc9dd.png"
  },
  {
   "id": "b4a593c92c",
@@ -955,7 +1001,8 @@
   ],
   "groups": [
    "くすり"
-  ]
+  ],
+  "full": "full/yugai/b4a593c92c.png"
  },
  {
   "id": "3988fdfbdf",
@@ -975,7 +1022,8 @@
   ],
   "groups": [
    "ビスフェノール"
-  ]
+  ],
+  "full": "full/yugai/3988fdfbdf.png"
  },
  {
   "id": "dbbbdc9900",
@@ -995,7 +1043,8 @@
   ],
   "groups": [
    "フタル酸・可塑剤"
-  ]
+  ],
+  "full": "full/yugai/dbbbdc9900.png"
  },
  {
   "id": "bd8ac2b6db",
@@ -1015,7 +1064,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/bd8ac2b6db.png"
  },
  {
   "id": "4d95f92f92",
@@ -1035,7 +1085,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/4d95f92f92.png"
  },
  {
   "id": "b72fe523ea",
@@ -1055,7 +1106,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/b72fe523ea.png"
  },
  {
   "id": "9b293aaa56",
@@ -1075,7 +1127,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/9b293aaa56.png"
  },
  {
   "id": "d43ec89c44",
@@ -1095,7 +1148,8 @@
   ],
   "groups": [
    "化粧品・日用品"
-  ]
+  ],
+  "full": "full/yugai/d43ec89c44.png"
  },
  {
   "id": "9b977463e2",
@@ -1115,7 +1169,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/9b977463e2.png"
  },
  {
   "id": "0408d7309e",
@@ -1135,7 +1190,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/0408d7309e.png"
  },
  {
   "id": "c5519f6c44",
@@ -1155,7 +1211,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/c5519f6c44.png"
  },
  {
   "id": "ee13c1891b",
@@ -1176,7 +1233,8 @@
   ],
   "groups": [
    "化粧品・日用品"
-  ]
+  ],
+  "full": "full/yugai/ee13c1891b.png"
  },
  {
   "id": "9e6926cf76",
@@ -1196,7 +1254,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/9e6926cf76.png"
  },
  {
   "id": "c954ac5a0f",
@@ -1216,7 +1275,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/c954ac5a0f.png"
  },
  {
   "id": "a6920d10b8",
@@ -1236,7 +1296,8 @@
   ],
   "groups": [
    "くすり"
-  ]
+  ],
+  "full": "full/yugai/a6920d10b8.png"
  },
  {
   "id": "1be5e076c3",
@@ -1256,7 +1317,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/1be5e076c3.png"
  },
  {
   "id": "782fbdb060",
@@ -1276,7 +1338,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/782fbdb060.png"
  },
  {
   "id": "c01525cfa9",
@@ -1296,7 +1359,8 @@
   ],
   "groups": [
    "ビスフェノール"
-  ]
+  ],
+  "full": "full/yugai/c01525cfa9.png"
  },
  {
   "id": "cf77cc4b9b",
@@ -1316,7 +1380,8 @@
   ],
   "groups": [
    "化粧品・日用品"
-  ]
+  ],
+  "full": "full/yugai/cf77cc4b9b.png"
  },
  {
   "id": "7a0615578d",
@@ -1336,7 +1401,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/7a0615578d.png"
  },
  {
   "id": "2a31f8778d",
@@ -1356,7 +1422,8 @@
   ],
   "groups": [
    "フタル酸・可塑剤"
-  ]
+  ],
+  "full": "full/yugai/2a31f8778d.png"
  },
  {
   "id": "ea2077fece",
@@ -1376,7 +1443,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/ea2077fece.png"
  },
  {
   "id": "8124a784f9",
@@ -1396,7 +1464,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/8124a784f9.png"
  },
  {
   "id": "cd840ebaaf",
@@ -1416,7 +1485,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/cd840ebaaf.png"
  },
  {
   "id": "9d949ef008",
@@ -1436,7 +1506,8 @@
   ],
   "groups": [
    "ビスフェノール"
-  ]
+  ],
+  "full": "full/yugai/9d949ef008.png"
  },
  {
   "id": "de71513600",
@@ -1456,7 +1527,8 @@
   ],
   "groups": [
    "ビスフェノール"
-  ]
+  ],
+  "full": "full/yugai/de71513600.png"
  },
  {
   "id": "b1803fae86",
@@ -1476,7 +1548,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/b1803fae86.png"
  },
  {
   "id": "11c0990523",
@@ -1496,7 +1569,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/11c0990523.png"
  },
  {
   "id": "a15dd4dda0",
@@ -1516,7 +1590,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/a15dd4dda0.png"
  },
  {
   "id": "69ecaffab6",
@@ -1536,7 +1611,8 @@
   ],
   "groups": [
    "化粧品・日用品"
-  ]
+  ],
+  "full": "full/yugai/69ecaffab6.png"
  },
  {
   "id": "78c1463171",
@@ -1556,7 +1632,8 @@
   ],
   "groups": [
    "くすり"
-  ]
+  ],
+  "full": "full/yugai/78c1463171.png"
  },
  {
   "id": "6fe6a37de0",
@@ -1576,7 +1653,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/6fe6a37de0.png"
  },
  {
   "id": "839c5e785b",
@@ -1596,7 +1674,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/839c5e785b.png"
  },
  {
   "id": "82afad12e8",
@@ -1616,7 +1695,8 @@
   ],
   "groups": [
    "フタル酸・可塑剤"
-  ]
+  ],
+  "full": "full/yugai/82afad12e8.png"
  },
  {
   "id": "71abb8cedf",
@@ -1636,7 +1716,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/71abb8cedf.png"
  },
  {
   "id": "46de3e2b4a",
@@ -1656,7 +1737,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/46de3e2b4a.png"
  },
  {
   "id": "c6c2dea4ff",
@@ -1676,7 +1758,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/c6c2dea4ff.png"
  },
  {
   "id": "05657fa6d0",
@@ -1697,7 +1780,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/05657fa6d0.png"
  },
  {
   "id": "169a2b0e18",
@@ -1718,7 +1802,8 @@
   ],
   "groups": [
    "くすり"
-  ]
+  ],
+  "full": "full/yugai/169a2b0e18.png"
  },
  {
   "id": "0f2941c9cb",
@@ -1739,7 +1824,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/0f2941c9cb.png"
  },
  {
   "id": "7b837ad2d9",
@@ -1761,7 +1847,8 @@
   "groups": [
    "PFAS(有機フッ素)",
    "フタル酸・可塑剤"
-  ]
+  ],
+  "full": "full/yugai/7b837ad2d9.png"
  },
  {
   "id": "40db2b62fd",
@@ -1781,7 +1868,8 @@
   ],
   "groups": [
    "ビスフェノール"
-  ]
+  ],
+  "full": "full/yugai/40db2b62fd.png"
  },
  {
   "id": "87fdca3b7b",
@@ -1803,7 +1891,8 @@
   "groups": [
    "フタル酸・可塑剤",
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/87fdca3b7b.png"
  },
  {
   "id": "b685471d3c",
@@ -1824,7 +1913,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/b685471d3c.png"
  },
  {
   "id": "bad45ade08",
@@ -1844,7 +1934,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/bad45ade08.png"
  },
  {
   "id": "c5ebdccb34",
@@ -1864,7 +1955,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/c5ebdccb34.png"
  },
  {
   "id": "e5363bea5e",
@@ -1886,7 +1978,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/e5363bea5e.png"
  },
  {
   "id": "a2435bbf26",
@@ -1907,7 +2000,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/a2435bbf26.png"
  },
  {
   "id": "d0c498f3f0",
@@ -1927,7 +2021,8 @@
   ],
   "groups": [
    "くすり"
-  ]
+  ],
+  "full": "full/yugai/d0c498f3f0.png"
  },
  {
   "id": "abad87b92d",
@@ -1947,7 +2042,8 @@
   ],
   "groups": [
    "くすり"
-  ]
+  ],
+  "full": "full/yugai/abad87b92d.png"
  },
  {
   "id": "9950798d82",
@@ -1967,7 +2063,8 @@
   ],
   "groups": [
    "フタル酸・可塑剤"
-  ]
+  ],
+  "full": "full/yugai/9950798d82.png"
  },
  {
   "id": "45386179c3",
@@ -1987,7 +2084,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/45386179c3.png"
  },
  {
   "id": "eb0bc458c2",
@@ -2007,7 +2105,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/eb0bc458c2.png"
  },
  {
   "id": "f5058af28c",
@@ -2027,7 +2126,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/f5058af28c.png"
  },
  {
   "id": "67f9251f01",
@@ -2047,7 +2147,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/67f9251f01.png"
  },
  {
   "id": "df5db65eb8",
@@ -2068,7 +2169,8 @@
   ],
   "groups": [
    "化粧品・日用品"
-  ]
+  ],
+  "full": "full/yugai/df5db65eb8.png"
  },
  {
   "id": "b73860455f",
@@ -2089,7 +2191,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/b73860455f.png"
  },
  {
   "id": "7c55e45242",
@@ -2109,7 +2212,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/7c55e45242.png"
  },
  {
   "id": "b14ef43f88",
@@ -2129,7 +2233,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/b14ef43f88.png"
  },
  {
   "id": "717fff9fbd",
@@ -2149,7 +2254,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/717fff9fbd.png"
  },
  {
   "id": "f3ba7dac28",
@@ -2169,7 +2275,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/f3ba7dac28.png"
  },
  {
   "id": "010eaa561d",
@@ -2189,7 +2296,8 @@
   ],
   "groups": [
    "ビスフェノール"
-  ]
+  ],
+  "full": "full/yugai/010eaa561d.png"
  },
  {
   "id": "afc25ccb8f",
@@ -2209,7 +2317,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/afc25ccb8f.png"
  },
  {
   "id": "9d6714d9dc",
@@ -2229,7 +2338,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/9d6714d9dc.png"
  },
  {
   "id": "c9b5a039e0",
@@ -2249,7 +2359,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/c9b5a039e0.png"
  },
  {
   "id": "1fbbbe5d72",
@@ -2269,7 +2380,8 @@
   ],
   "groups": [
    "フタル酸・可塑剤"
-  ]
+  ],
+  "full": "full/yugai/1fbbbe5d72.png"
  },
  {
   "id": "ee4bf580a8",
@@ -2289,7 +2401,8 @@
   ],
   "groups": [
    "フタル酸・可塑剤"
-  ]
+  ],
+  "full": "full/yugai/ee4bf580a8.png"
  },
  {
   "id": "c8c30afb91",
@@ -2309,7 +2422,8 @@
   ],
   "groups": [
    "フタル酸・可塑剤"
-  ]
+  ],
+  "full": "full/yugai/c8c30afb91.png"
  },
  {
   "id": "7f19ab98c7",
@@ -2329,7 +2443,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/7f19ab98c7.png"
  },
  {
   "id": "760926443d",
@@ -2349,7 +2464,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/760926443d.png"
  },
  {
   "id": "26814156aa",
@@ -2369,7 +2485,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/26814156aa.png"
  },
  {
   "id": "c3ab4afc8c",
@@ -2389,7 +2506,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/c3ab4afc8c.png"
  },
  {
   "id": "656e4958f0",
@@ -2409,7 +2527,8 @@
   ],
   "groups": [
    "フタル酸・可塑剤"
-  ]
+  ],
+  "full": "full/yugai/656e4958f0.png"
  },
  {
   "id": "dd2ce144c7",
@@ -2429,7 +2548,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/dd2ce144c7.png"
  },
  {
   "id": "f65e4282e9",
@@ -2449,7 +2569,8 @@
   ],
   "groups": [
    "くすり"
-  ]
+  ],
+  "full": "full/yugai/f65e4282e9.png"
  },
  {
   "id": "dfa91e8b28",
@@ -2469,7 +2590,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/dfa91e8b28.png"
  },
  {
   "id": "493c325eb9",
@@ -2489,7 +2611,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/493c325eb9.png"
  },
  {
   "id": "905b5c1722",
@@ -2509,7 +2632,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/905b5c1722.png"
  },
  {
   "id": "b0368f7ff4",
@@ -2529,7 +2653,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/b0368f7ff4.png"
  },
  {
   "id": "0f2a0cae42",
@@ -2549,7 +2674,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/0f2a0cae42.png"
  },
  {
   "id": "82e41d9b7e",
@@ -2569,7 +2695,8 @@
   ],
   "groups": [
    "くすり"
-  ]
+  ],
+  "full": "full/yugai/82e41d9b7e.png"
  },
  {
   "id": "6b5b5dc05d",
@@ -2589,7 +2716,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/6b5b5dc05d.png"
  },
  {
   "id": "8f4767443e",
@@ -2610,7 +2738,8 @@
   ],
   "groups": [
    "くすり"
-  ]
+  ],
+  "full": "full/yugai/8f4767443e.png"
  },
  {
   "id": "71c36f6378",
@@ -2630,7 +2759,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/71c36f6378.png"
  },
  {
   "id": "fe1e7f2948",
@@ -2653,7 +2783,8 @@
   "groups": [
    "ビスフェノール",
    "フタル酸・可塑剤"
-  ]
+  ],
+  "full": "full/yugai/fe1e7f2948.png"
  },
  {
   "id": "467c107ce5",
@@ -2673,7 +2804,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/467c107ce5.png"
  },
  {
   "id": "959483783b",
@@ -2693,7 +2825,8 @@
   ],
   "groups": [
    "化粧品・日用品"
-  ]
+  ],
+  "full": "full/yugai/959483783b.png"
  },
  {
   "id": "e304aea319",
@@ -2714,7 +2847,8 @@
   ],
   "groups": [
    "ビスフェノール"
-  ]
+  ],
+  "full": "full/yugai/e304aea319.png"
  },
  {
   "id": "e7dbb41e5c",
@@ -2735,7 +2869,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/e7dbb41e5c.png"
  },
  {
   "id": "3b80abe4de",
@@ -2756,7 +2891,8 @@
   ],
   "groups": [
    "フタル酸・可塑剤"
-  ]
+  ],
+  "full": "full/yugai/3b80abe4de.png"
  },
  {
   "id": "fdf592d6da",
@@ -2776,7 +2912,8 @@
   ],
   "groups": [
    "化粧品・日用品"
-  ]
+  ],
+  "full": "full/yugai/fdf592d6da.png"
  },
  {
   "id": "5f4de00085",
@@ -2797,7 +2934,8 @@
   ],
   "groups": [
    "フタル酸・可塑剤"
-  ]
+  ],
+  "full": "full/yugai/5f4de00085.png"
  },
  {
   "id": "1f048470a9",
@@ -2818,7 +2956,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/1f048470a9.png"
  },
  {
   "id": "601003c72f",
@@ -2839,7 +2978,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/601003c72f.png"
  },
  {
   "id": "c4388914b4",
@@ -2860,7 +3000,8 @@
   ],
   "groups": [
    "ビスフェノール"
-  ]
+  ],
+  "full": "full/yugai/c4388914b4.png"
  },
  {
   "id": "f8e324b2d7",
@@ -2881,7 +3022,8 @@
   ],
   "groups": [
    "フタル酸・可塑剤"
-  ]
+  ],
+  "full": "full/yugai/f8e324b2d7.png"
  },
  {
   "id": "e3c6364b47",
@@ -2902,7 +3044,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/e3c6364b47.png"
  },
  {
   "id": "ffa031b1fe",
@@ -2923,7 +3066,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/ffa031b1fe.png"
  },
  {
   "id": "8c56ee98e5",
@@ -2943,7 +3087,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/8c56ee98e5.png"
  },
  {
   "id": "bed2bde4f2",
@@ -2964,7 +3109,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/bed2bde4f2.png"
  },
  {
   "id": "6d218d2e18",
@@ -2985,7 +3131,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/6d218d2e18.png"
  },
  {
   "id": "4d0f5e1473",
@@ -3006,7 +3153,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/4d0f5e1473.png"
  },
  {
   "id": "b029117ee2",
@@ -3027,7 +3175,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/b029117ee2.png"
  },
  {
   "id": "0d28c8a569",
@@ -3048,7 +3197,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/0d28c8a569.png"
  },
  {
   "id": "49d6f06ba0",
@@ -3069,7 +3219,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/49d6f06ba0.png"
  },
  {
   "id": "9d030175de",
@@ -3089,7 +3240,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/9d030175de.png"
  },
  {
   "id": "472f42b1c0",
@@ -3109,7 +3261,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/472f42b1c0.png"
  },
  {
   "id": "76281e85f5",
@@ -3130,7 +3283,8 @@
   ],
   "groups": [
    "くすり"
-  ]
+  ],
+  "full": "full/yugai/76281e85f5.png"
  },
  {
   "id": "6122cfb24d",
@@ -3151,7 +3305,8 @@
   ],
   "groups": [
    "フタル酸・可塑剤"
-  ]
+  ],
+  "full": "full/yugai/6122cfb24d.png"
  },
  {
   "id": "2768864505",
@@ -3171,7 +3326,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/2768864505.png"
  },
  {
   "id": "33a1775791",
@@ -3191,7 +3347,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/33a1775791.png"
  },
  {
   "id": "ab4b40b0f0",
@@ -3212,7 +3369,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/ab4b40b0f0.png"
  },
  {
   "id": "3a47982c7c",
@@ -3234,7 +3392,8 @@
   "groups": [
    "PFAS(有機フッ素)",
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/3a47982c7c.png"
  },
  {
   "id": "23bec510d1",
@@ -3254,7 +3413,8 @@
   ],
   "groups": [
    "化粧品・日用品"
-  ]
+  ],
+  "full": "full/yugai/23bec510d1.png"
  },
  {
   "id": "f2023e8cff",
@@ -3274,7 +3434,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/f2023e8cff.png"
  },
  {
   "id": "4db09ba337",
@@ -3294,7 +3455,8 @@
   ],
   "groups": [
    "くすり"
-  ]
+  ],
+  "full": "full/yugai/4db09ba337.png"
  },
  {
   "id": "af4c025622",
@@ -3314,7 +3476,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/af4c025622.png"
  },
  {
   "id": "5b0ed31592",
@@ -3334,7 +3497,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/5b0ed31592.png"
  },
  {
   "id": "03abc4f4e4",
@@ -3354,7 +3518,8 @@
   ],
   "groups": [
    "ビスフェノール"
-  ]
+  ],
+  "full": "full/yugai/03abc4f4e4.png"
  },
  {
   "id": "c77dd452e5",
@@ -3376,7 +3541,8 @@
   "groups": [
    "ビスフェノール",
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/c77dd452e5.png"
  },
  {
   "id": "6423e82490",
@@ -3397,7 +3563,8 @@
   "groups": [
    "プラスチック粒子",
    "化粧品・日用品"
-  ]
+  ],
+  "full": "full/yugai/6423e82490.png"
  },
  {
   "id": "06fc583ce5",
@@ -3417,7 +3584,8 @@
   ],
   "groups": [
    "フタル酸・可塑剤"
-  ]
+  ],
+  "full": "full/yugai/06fc583ce5.png"
  },
  {
   "id": "996b21fbb3",
@@ -3438,7 +3606,8 @@
   "groups": [
    "ビスフェノール",
    "化粧品・日用品"
-  ]
+  ],
+  "full": "full/yugai/996b21fbb3.png"
  },
  {
   "id": "daa852c70e",
@@ -3458,7 +3627,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/daa852c70e.png"
  },
  {
   "id": "c3d49dd26e",
@@ -3478,7 +3648,8 @@
   ],
   "groups": [
    "くすり"
-  ]
+  ],
+  "full": "full/yugai/c3d49dd26e.png"
  },
  {
   "id": "7a8ebb2691",
@@ -3498,7 +3669,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/7a8ebb2691.png"
  },
  {
   "id": "a8fb7f2b43",
@@ -3518,7 +3690,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/a8fb7f2b43.png"
  },
  {
   "id": "c76c3ab0f2",
@@ -3538,7 +3711,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/c76c3ab0f2.png"
  },
  {
   "id": "f4181ffcda",
@@ -3558,7 +3732,8 @@
   ],
   "groups": [
    "ビスフェノール"
-  ]
+  ],
+  "full": "full/yugai/f4181ffcda.png"
  },
  {
   "id": "c5a65b1908",
@@ -3578,7 +3753,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/c5a65b1908.png"
  },
  {
   "id": "e2c35f140f",
@@ -3598,7 +3774,8 @@
   ],
   "groups": [
    "ビスフェノール"
-  ]
+  ],
+  "full": "full/yugai/e2c35f140f.png"
  },
  {
   "id": "bc9d3cfbc3",
@@ -3618,7 +3795,8 @@
   ],
   "groups": [
    "くすり"
-  ]
+  ],
+  "full": "full/yugai/bc9d3cfbc3.png"
  },
  {
   "id": "b47b29ea72",
@@ -3639,7 +3817,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/b47b29ea72.png"
  },
  {
   "id": "fb56d589c5",
@@ -3659,7 +3838,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/fb56d589c5.png"
  },
  {
   "id": "a7f93d6ff9",
@@ -3679,7 +3859,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/a7f93d6ff9.png"
  },
  {
   "id": "90fc2ecd19",
@@ -3699,7 +3880,8 @@
   ],
   "groups": [
    "化粧品・日用品"
-  ]
+  ],
+  "full": "full/yugai/90fc2ecd19.png"
  },
  {
   "id": "4f8bf010a8",
@@ -3719,7 +3901,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/4f8bf010a8.png"
  },
  {
   "id": "3a60e6b0f8",
@@ -3740,7 +3923,8 @@
   ],
   "groups": [
    "その他"
-  ]
+  ],
+  "full": "full/yugai/3a60e6b0f8.png"
  },
  {
   "id": "96fc8fc5ac",
@@ -3760,7 +3944,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/96fc8fc5ac.png"
  },
  {
   "id": "b27e47efe9",
@@ -3780,7 +3965,8 @@
   ],
   "groups": [
    "くすり"
-  ]
+  ],
+  "full": "full/yugai/b27e47efe9.png"
  },
  {
   "id": "4f07258da1",
@@ -3800,7 +3986,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/4f07258da1.png"
  },
  {
   "id": "f76a4ee79c",
@@ -3820,7 +4007,8 @@
   ],
   "groups": [
    "フタル酸・可塑剤"
-  ]
+  ],
+  "full": "full/yugai/f76a4ee79c.png"
  },
  {
   "id": "31dc915566",
@@ -3840,7 +4028,8 @@
   ],
   "groups": [
    "ビスフェノール"
-  ]
+  ],
+  "full": "full/yugai/31dc915566.png"
  },
  {
   "id": "25a3137834",
@@ -3860,7 +4049,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/25a3137834.png"
  },
  {
   "id": "884d0610be",
@@ -3881,7 +4071,8 @@
   "groups": [
    "ビスフェノール",
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/884d0610be.png"
  },
  {
   "id": "de9d64a7ac",
@@ -3901,7 +4092,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/de9d64a7ac.png"
  },
  {
   "id": "0a92a0880c",
@@ -3921,7 +4113,8 @@
   ],
   "groups": [
    "フタル酸・可塑剤"
-  ]
+  ],
+  "full": "full/yugai/0a92a0880c.png"
  },
  {
   "id": "b986ae8d93",
@@ -3941,7 +4134,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/b986ae8d93.png"
  },
  {
   "id": "b71670e9e6",
@@ -3961,7 +4155,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/b71670e9e6.png"
  },
  {
   "id": "d5ce53ed6a",
@@ -3981,7 +4176,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/d5ce53ed6a.png"
  },
  {
   "id": "f60f9b0e05",
@@ -4001,7 +4197,8 @@
   ],
   "groups": [
    "化粧品・日用品"
-  ]
+  ],
+  "full": "full/yugai/f60f9b0e05.png"
  },
  {
   "id": "33f5a26b56",
@@ -4021,7 +4218,8 @@
   ],
   "groups": [
    "フタル酸・可塑剤"
-  ]
+  ],
+  "full": "full/yugai/33f5a26b56.png"
  },
  {
   "id": "75a0e17e3a",
@@ -4041,7 +4239,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/75a0e17e3a.png"
  },
  {
   "id": "9c2863067e",
@@ -4061,7 +4260,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/9c2863067e.png"
  },
  {
   "id": "2063162fe8",
@@ -4081,7 +4281,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/2063162fe8.png"
  },
  {
   "id": "e3e109d60d",
@@ -4101,7 +4302,8 @@
   ],
   "groups": [
    "化粧品・日用品"
-  ]
+  ],
+  "full": "full/yugai/e3e109d60d.png"
  },
  {
   "id": "7df61c2a46",
@@ -4121,7 +4323,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/7df61c2a46.png"
  },
  {
   "id": "2fdabcedc9",
@@ -4142,7 +4345,8 @@
   "groups": [
    "PFAS(有機フッ素)",
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/2fdabcedc9.png"
  },
  {
   "id": "da16d74b0c",
@@ -4162,7 +4366,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/da16d74b0c.png"
  },
  {
   "id": "58b7801ae2",
@@ -4182,7 +4387,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/58b7801ae2.png"
  },
  {
   "id": "a220e0cb39",
@@ -4202,7 +4408,8 @@
   ],
   "groups": [
    "くすり"
-  ]
+  ],
+  "full": "full/yugai/a220e0cb39.png"
  },
  {
   "id": "36e6a90df2",
@@ -4222,7 +4429,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/36e6a90df2.png"
  },
  {
   "id": "110904d5ca",
@@ -4244,7 +4452,8 @@
   "groups": [
    "ビスフェノール",
    "化粧品・日用品"
-  ]
+  ],
+  "full": "full/yugai/110904d5ca.png"
  },
  {
   "id": "4359e7168b",
@@ -4264,7 +4473,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/4359e7168b.png"
  },
  {
   "id": "2e0ee61a2e",
@@ -4284,7 +4494,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/2e0ee61a2e.png"
  },
  {
   "id": "6c7a4866ac",
@@ -4304,7 +4515,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/6c7a4866ac.png"
  },
  {
   "id": "71849a1fe2",
@@ -4324,7 +4536,8 @@
   ],
   "groups": [
    "ビスフェノール"
-  ]
+  ],
+  "full": "full/yugai/71849a1fe2.png"
  },
  {
   "id": "412e9ebf6a",
@@ -4344,7 +4557,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/412e9ebf6a.png"
  },
  {
   "id": "ac7a75628a",
@@ -4364,7 +4578,8 @@
   ],
   "groups": [
    "フタル酸・可塑剤"
-  ]
+  ],
+  "full": "full/yugai/ac7a75628a.png"
  },
  {
   "id": "ad8d4fda38",
@@ -4384,7 +4599,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/ad8d4fda38.png"
  },
  {
   "id": "b48151c7b3",
@@ -4404,7 +4620,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/b48151c7b3.png"
  },
  {
   "id": "428d4c1b3b",
@@ -4424,7 +4641,8 @@
   ],
   "groups": [
    "くすり"
-  ]
+  ],
+  "full": "full/yugai/428d4c1b3b.png"
  },
  {
   "id": "092474ae76",
@@ -4444,7 +4662,8 @@
   ],
   "groups": [
    "フタル酸・可塑剤"
-  ]
+  ],
+  "full": "full/yugai/092474ae76.png"
  },
  {
   "id": "a98b0391f9",
@@ -4464,7 +4683,8 @@
   ],
   "groups": [
    "くすり"
-  ]
+  ],
+  "full": "full/yugai/a98b0391f9.png"
  },
  {
   "id": "1cfbc4092d",
@@ -4484,7 +4704,8 @@
   ],
   "groups": [
    "ビスフェノール"
-  ]
+  ],
+  "full": "full/yugai/1cfbc4092d.png"
  },
  {
   "id": "485009dfc3",
@@ -4504,7 +4725,8 @@
   ],
   "groups": [
    "ビスフェノール"
-  ]
+  ],
+  "full": "full/yugai/485009dfc3.png"
  },
  {
   "id": "9545cdf4df",
@@ -4524,7 +4746,8 @@
   ],
   "groups": [
    "化粧品・日用品"
-  ]
+  ],
+  "full": "full/yugai/9545cdf4df.png"
  },
  {
   "id": "7a69a44825",
@@ -4544,7 +4767,8 @@
   ],
   "groups": [
    "くすり"
-  ]
+  ],
+  "full": "full/yugai/7a69a44825.png"
  },
  {
   "id": "5c992c74a0",
@@ -4564,7 +4788,8 @@
   ],
   "groups": [
    "くすり"
-  ]
+  ],
+  "full": "full/yugai/5c992c74a0.png"
  },
  {
   "id": "5088e979ae",
@@ -4584,7 +4809,8 @@
   ],
   "groups": [
    "化粧品・日用品"
-  ]
+  ],
+  "full": "full/yugai/5088e979ae.png"
  },
  {
   "id": "1eec6af3d7",
@@ -4604,7 +4830,8 @@
   ],
   "groups": [
    "フタル酸・可塑剤"
-  ]
+  ],
+  "full": "full/yugai/1eec6af3d7.png"
  },
  {
   "id": "4b6970a61e",
@@ -4624,7 +4851,8 @@
   ],
   "groups": [
    "食品・添加物"
-  ]
+  ],
+  "full": "full/yugai/4b6970a61e.png"
  },
  {
   "id": "1d513726ef",
@@ -4644,7 +4872,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/1d513726ef.png"
  },
  {
   "id": "12fb325b8f",
@@ -4664,7 +4893,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/12fb325b8f.png"
  },
  {
   "id": "777fe7af68",
@@ -4684,7 +4914,8 @@
   ],
   "groups": [
    "くすり"
-  ]
+  ],
+  "full": "full/yugai/777fe7af68.png"
  },
  {
   "id": "15bb100d07",
@@ -4704,7 +4935,8 @@
   ],
   "groups": [
    "PFAS(有機フッ素)"
-  ]
+  ],
+  "full": "full/yugai/15bb100d07.png"
  },
  {
   "id": "cbee282923",
@@ -4724,7 +4956,8 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/cbee282923.png"
  },
  {
   "id": "fcd5079d29",
@@ -4744,6 +4977,7 @@
   ],
   "groups": [
    "プラスチック粒子"
-  ]
+  ],
+  "full": "full/yugai/fcd5079d29.png"
  }
 ]

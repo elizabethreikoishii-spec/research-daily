@@ -64,9 +64,9 @@
     $("#hero").innerHTML = `
       <div>
         <div class="hero-label"><span class="dot"></span><span class="grad">TODAY'S REPORT</span></div>
-        <div class="flip" id="flip" tabindex="0" aria-label="タップで要約を表示">
+        <div class="flip" id="flip">
           <div class="flip-inner">
-            <div class="face front"><img src="${hero.image}" alt="${esc(titleOf(hero))}"></div>
+            <div class="face front"><img src="${hero.image}" alt="${esc(titleOf(hero))}"><button class="zoom-btn zoomable" data-full="${hero.full||hero.image}" aria-label="画像を大きく見る" alt="${esc(titleOf(hero))}"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>拡大</button></div>
             <div class="face back">
               <h3>ひとことで言うと</h3>
               <p>${esc(hero.summary || "わかりやすい要約はただいま準備中です。カードの「わかったこと」を見てね。")}</p>
@@ -74,13 +74,11 @@
             </div>
           </div>
         </div>
-        <div class="tap-hint"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 2v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>カードをタップするとくるっと裏返るよ</div>
+        <div class="tap-hint"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 2v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>カードをタップすると裏返るよ・保存は「拡大」から</span></div>
       </div>
       <div class="hero-body">${bodyHTML(hero, true)}</div>`;
     const flip = $("#flip");
-    const toggle = () => flip.classList.toggle("flipped");
-    flip.addEventListener("click", toggle);
-    flip.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+    flip.addEventListener("click", ev => { if (!ev.target.closest(".zoomable")) flip.classList.toggle("flipped"); });
     bindBody($("#hero"));
     const sd = $("#sameday");
     if (sameDay.length) {
@@ -207,7 +205,7 @@
   const openModal = (id, tile) => {
     const e = state.data[state.kind].find(x => x.id === id); if (!e) return;
     lastTile = tile;
-    $("#sheet").innerHTML = `<div class="m-img"><img src="${e.image}" alt="${esc(titleOf(e))}"></div><div>${bodyHTML(e, false)}</div>`;
+    $("#sheet").innerHTML = `<div class="m-img"><img class="zoomable" data-full="${e.full||e.image}" src="${e.image}" alt="${esc(titleOf(e))}"></div><div>${bodyHTML(e, false)}</div>`;
     bindBody($("#sheet"));
     const m = $("#modal"); m.hidden = false; document.body.style.overflow = "hidden";
     requestAnimationFrame(() => {
@@ -232,8 +230,22 @@
     if (instant) return done();
     sheet.animate([{transform:"none",opacity:1},{transform:"scale(.6) rotate(-6deg) translateY(60px)",opacity:0}], {duration:320, easing:"cubic-bezier(.55,0,.8,.2)"}).onfinish = done;
   };
-  document.addEventListener("click", ev => { if (ev.target.closest("[data-close]")) closeModal(); });
-  document.addEventListener("keydown", ev => { if (ev.key === "Escape") closeModal(); });
+  document.addEventListener("click", ev => {
+    const z = ev.target.closest(".zoomable");
+    if (z) { ev.stopPropagation(); openLB(z.dataset.full, z.getAttribute("alt")); return; }
+    if (ev.target.closest("[data-close]")) closeModal();
+  });
+  /* ---------- lightbox ---------- */
+  const lb = $("#lb");
+  const openLB = (src, alt) => {
+    const img = $("#lbImg"); img.src = src; img.alt = alt || "";
+    const dl = $("#lbDl"); dl.href = src; dl.setAttribute("download", (alt || "card").slice(0,40) + ".png");
+    lb.hidden = false; document.body.style.overflow = "hidden";
+    requestAnimationFrame(() => requestAnimationFrame(() => lb.classList.add("show")));
+  };
+  const closeLB = () => { if (lb.hidden) return false; lb.classList.remove("show"); setTimeout(() => { lb.hidden = true; if ($("#modal").hidden) document.body.style.overflow = ""; }, 350); return true; };
+  lb.addEventListener("click", ev => { if (ev.target === lb || ev.target.closest(".lb-close")) closeLB(); });
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !closeLB()) closeModal(); });
 
   /* ---------- tabs / seg ---------- */
   const movePill = (pill, btn) => { pill.style.width = btn.offsetWidth + "px"; pill.style.transform = `translateX(${btn.offsetLeft - 4}px)`; };
