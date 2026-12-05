@@ -337,3 +337,6 @@ body[data-kind="seiyu"] .m-flip .face{box-shadow:0 20px 40px -20px rgba(30,20,80
 .lb-dots[hidden]{display:none}
 .lb-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35);transition:width .3s,background .3s}
 .lb-dots i.on{width:18px;border-radius:3px;background:#fff}
+/* iPhoneで画像をつかんで運ぶ動きが始まらないように（長押しの「写真に保存」は残す） */
+.lb-fig img,.lb-ghost{-webkit-user-drag:none;user-drag:none}
+.lightbox{touch-action:none}

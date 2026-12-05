@@ -249,7 +249,7 @@
   // ページ（HTML）が古いまま残っていても動くように、拡大表示の部品はここで用意する
   let lb = $("#lb");
   if (!lb) { lb = document.createElement("div"); lb.id = "lb"; lb.className = "lightbox"; lb.hidden = true; document.body.appendChild(lb); }
-  if (!$("#lbDots")) lb.innerHTML = `<button class="lb-close" aria-label="閉じる">×</button><div class="lb-count" id="lbCount" hidden></div><div class="lb-dots" id="lbDots" hidden></div><button class="lb-nav lb-prev" id="lbPrev" aria-label="前の論文" hidden>‹</button><button class="lb-nav lb-next" id="lbNext" aria-label="次の論文" hidden>›</button><figure class="lb-fig"><div class="lb-inner"><img id="lbImg" alt=""><div class="lb-back" id="lbBack"><h3>ひとことで言うと</h3><p id="lbSum"></p><p class="hint">もう一度タップでカードに戻る</p></div></div></figure><div class="lb-bar"><button class="lb-more" id="lbMore">詳しく見る<span aria-hidden="true">→</span></button><a class="lb-dl" id="lbDl" download role="button">保存する</a></div><p class="lb-hint" id="lbHint">下にスワイプで閉じる・長押しで保存</p>`;
+  if (!$("#lbDots")) lb.innerHTML = `<button class="lb-close" aria-label="閉じる">×</button><div class="lb-count" id="lbCount" hidden></div><div class="lb-dots" id="lbDots" hidden></div><button class="lb-nav lb-prev" id="lbPrev" aria-label="前の論文" hidden>‹</button><button class="lb-nav lb-next" id="lbNext" aria-label="次の論文" hidden>›</button><figure class="lb-fig"><div class="lb-inner"><img id="lbImg" alt="" draggable="false"><div class="lb-back" id="lbBack"><h3>ひとことで言うと</h3><p id="lbSum"></p><p class="hint">もう一度タップでカードに戻る</p></div></div></figure><div class="lb-bar"><button class="lb-more" id="lbMore">詳しく見る<span aria-hidden="true">→</span></button><a class="lb-dl" id="lbDl" download role="button">保存する</a></div><p class="lb-hint" id="lbHint">下にスワイプで閉じる・長押しで保存</p>`;
   // 保存：スマホでは共有シート（「画像を保存」が選べる）を開く。
   // ホーム画面のアプリでリンクで画像を開くと、戻るボタンの無い画面になって戻れなくなるため。
   const toPngFile = async (src, name) => {
@@ -303,7 +303,9 @@
   let R = null, dragAxis = null, sx = 0, sy = 0, st = 0, cdx = 0, cdy = 0, moved = false, busy = false, nudged = false;
   const figEl = () => lb.querySelector(".lb-fig");
   const ghosts = { "-1": document.createElement("img"), "1": document.createElement("img") };
-  Object.entries(ghosts).forEach(([k, g]) => { g.className = "lb-ghost"; g.alt = ""; g.hidden = true; g.dataset.side = k; lb.appendChild(g); });
+  Object.entries(ghosts).forEach(([k, g]) => { g.className = "lb-ghost"; g.alt = ""; g.draggable = false; g.hidden = true; g.dataset.side = k; lb.appendChild(g); });
+  { const im = $("#lbImg"); if (im) im.draggable = false; }
+  lb.addEventListener("dragstart", e => e.preventDefault());
   const nb = d => peekList[peekIdx + d];
   const W = () => (R ? R.width : 300) + GAP;
   const ghostT = (d, dx) => {
