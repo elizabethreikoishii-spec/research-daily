@@ -249,7 +249,31 @@
   // ページ（HTML）が古いまま残っていても動くように、拡大表示の部品はここで用意する
   let lb = $("#lb");
   if (!lb) { lb = document.createElement("div"); lb.id = "lb"; lb.className = "lightbox"; lb.hidden = true; document.body.appendChild(lb); }
-  if (!$("#lbBack")) lb.innerHTML = `<button class="lb-close" aria-label="閉じる">×</button><figure class="lb-fig"><div class="lb-inner"><img id="lbImg" alt=""><div class="lb-back" id="lbBack"><h3>ひとことで言うと</h3><p id="lbSum"></p><p class="hint">もう一度タップでカードに戻る</p></div></div></figure><div class="lb-bar"><button class="lb-more" id="lbMore">詳しく見る<span aria-hidden="true">→</span></button><a class="lb-dl" id="lbDl" download>保存する</a></div><p class="lb-hint" id="lbHint">下にスワイプで閉じる・長押しで保存</p>`;
+  if (!$("#lbBack")) lb.innerHTML = `<button class="lb-close" aria-label="閉じる">×</button><figure class="lb-fig"><div class="lb-inner"><img id="lbImg" alt=""><div class="lb-back" id="lbBack"><h3>ひとことで言うと</h3><p id="lbSum"></p><p class="hint">もう一度タップでカードに戻る</p></div></div></figure><div class="lb-bar"><button class="lb-more" id="lbMore">詳しく見る<span aria-hidden="true">→</span></button><a class="lb-dl" id="lbDl" download role="button">保存する</a></div><p class="lb-hint" id="lbHint">下にスワイプで閉じる・長押しで保存</p>`;
+  // 保存：スマホでは共有シート（「画像を保存」が選べる）を開く。
+  // ホーム画面のアプリでリンクで画像を開くと、戻るボタンの無い画面になって戻れなくなるため。
+  const toPngFile = async (src, name) => {
+    const img = new Image(); img.src = src; await img.decode();
+    const c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight;
+    c.getContext("2d").drawImage(img, 0, 0);
+    const blob = await new Promise(r => c.toBlob(r, "image/png"));
+    return new File([blob], name, { type: "image/png" });
+  };
+  const isTouch = matchMedia("(pointer: coarse)").matches;
+  lb.addEventListener("click", async ev => {
+    const a = ev.target.closest("#lbDl"); if (!a) return;
+    if (!isTouch && !navigator.standalone && !matchMedia("(display-mode: standalone)").matches) return; // パソコンはそのまま保存
+    ev.preventDefault(); ev.stopPropagation();
+    const name = a.getAttribute("download") || "card.png";
+    try {
+      const file = await toPngFile(a.href, name);
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return; }
+      throw new Error("no share");  // 共有できない端末では、リンクで開かず長押しの案内を出す
+    } catch (e) {
+      if (e && e.name === "AbortError") return; // 共有シートを閉じただけ
+      const h = $("#lbHint"); if (h) h.textContent = "画像を長押しして「写真に保存」を選んでね";
+    }
+  }, true);
   let peekId = null;
   const openLB = (src, alt, from, entry) => {
     const img = $("#lbImg"); img.alt = alt || "";
