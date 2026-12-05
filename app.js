@@ -293,7 +293,7 @@
     const dots = $("#lbDots"); dots.hidden = !many || peekList.length > 12;
     if (many) dots.innerHTML = peekList.map((_, i) => `<i class="${i === peekIdx ? "on" : ""}"></i>`).join("");
     if (many) { $("#lbCount").textContent = `${peekIdx + 1} / ${peekList.length}`; $("#lbPrev").disabled = peekIdx === 0; $("#lbNext").disabled = peekIdx === peekList.length - 1; }
-    $("#lbHint").textContent = !entry ? "下にスワイプで閉じる・保存はボタンから" : many ? "左右にスワイプで同じ日のほかの論文・タップで裏返る・保存はボタンから" : "カードをタップで裏返る・下にスワイプで閉じる・保存はボタンから";
+    $("#lbHint").textContent = !entry ? "下にスワイプで閉じる・保存はボタンから" : many ? "左右にスワイプで同じ日の論文へ・タップで裏返る" : "カードをタップで裏返る・下にスワイプで閉じる・保存はボタンから";
     if (entry) { img.src = entry.image; const hi = new Image(); hi.onload = () => { if (peekId === entry.id) img.src = src; }; hi.src = src; }
     else img.src = src;
     const dl = $("#lbDl"); dl.href = src; dl.setAttribute("download", (alt || "card").slice(0,40) + ".png");
@@ -302,6 +302,10 @@
   const GAP = 16;
   let R = null, dragAxis = null, sx = 0, sy = 0, st = 0, cdx = 0, cdy = 0, moved = false, busy = false, nudged = false;
   const figEl = () => lb.querySelector(".lb-fig");
+  // 横に動かすのは外枠（.lb-slide）。裏返し用の立体のしかけ（.lb-fig）は動かさない（iPhoneで絵が残るのを防ぐ）
+  { const f = figEl(); if (f && !f.parentElement.classList.contains("lb-slide")) { const w = document.createElement("div"); w.className = "lb-slide"; f.parentNode.insertBefore(w, f); w.appendChild(f); } }
+  const slideEl = () => lb.querySelector(".lb-slide");
+  const flat = on => { lb.classList.toggle("dragging", on); if (on) figEl().classList.remove("flipped"); };
   const ghosts = { "-1": document.createElement("img"), "1": document.createElement("img") };
   Object.entries(ghosts).forEach(([k, g]) => { g.className = "lb-ghost"; g.alt = ""; g.draggable = false; g.hidden = true; g.dataset.side = k; lb.appendChild(g); });
   { const im = $("#lbImg"); if (im) im.draggable = false; }
@@ -315,9 +319,9 @@
   const ghostO = (d, dx) => String(0.7 + 0.3 * Math.max(0, Math.min(1, (-d * dx) / W())));
   const setT = (el, t, o, ms) => { el.style.transition = ms ? `transform ${ms}ms cubic-bezier(.22,1,.36,1), opacity ${ms}ms` : "none"; el.style.transform = t; if (o != null) el.style.opacity = o; };
   const setRest = () => {
-    const fig = figEl(); setT(fig, "", "", 0);
+    const sl = slideEl(); setT(sl, "", "", 0); flat(false);
     if (lb.hidden) return;
-    R = fig.getBoundingClientRect();
+    R = sl.getBoundingClientRect();
     for (const d of [-1, 1]) {
       const g = ghosts[d], e = nb(d);
       if (!e || peekList.length < 2) { g.hidden = true; continue; }
@@ -327,17 +331,18 @@
     }
   };
   const drawX = (dx, ms) => {
-    setT(figEl(), `translateX(${dx}px) scale(${1 - 0.08 * Math.min(1, Math.abs(dx) / W())})`, null, ms);
+    flat(true);
+    setT(slideEl(), `translateX(${dx}px) scale(${1 - 0.08 * Math.min(1, Math.abs(dx) / W())})`, null, ms);
     for (const d of [-1, 1]) if (!ghosts[d].hidden) setT(ghosts[d], ghostT(d, dx), ghostO(d, dx), ms);
   };
   const commit = d => {
     const e = nb(d);
-    if (!e) { drawX(-d * 26, 160); setTimeout(() => drawX(0, 260), 170); return; }
+    if (!e) { drawX(-d * 26, 160); setTimeout(() => drawX(0, 260), 170); setTimeout(setRest, 450); return; }
     busy = true; drawX(-d * W(), 300);
     setTimeout(() => { setLB(e.full || e.image, titleOf(e), e); setRest(); busy = false; }, 310);
   };
   const stepPeek = d => { if (!busy && peekList.length > 1) { if (!R) setRest(); commit(d); } };
-  const nudge = () => { if (nudged || peekList.length < 2 || !nb(1)) return; nudged = true; drawX(-46, 420); setTimeout(() => drawX(0, 520), 520); };
+  const nudge = () => { if (nudged || peekList.length < 2 || !nb(1)) return; nudged = true; drawX(-46, 420); setTimeout(() => drawX(0, 520), 520); setTimeout(() => { if (!busy) setRest(); }, 1080); };
   lb.addEventListener("touchstart", e => {
     if (busy || e.target.closest(".lb-bar") || e.touches.length > 1) { dragAxis = "none"; return; }
     dragAxis = null; moved = false; cdx = cdy = 0; sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
@@ -349,16 +354,16 @@
     if (!dragAxis) { if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return; dragAxis = (Math.abs(dx) > Math.abs(dy) && peekList.length > 1) ? "x" : (dy > 0 ? "y" : "none"); }
     moved = true; if (e.cancelable) e.preventDefault();
     if (dragAxis === "x") { cdx = dx; if (!nb(dx < 0 ? 1 : -1)) cdx = dx * 0.3; drawX(cdx, 0); }
-    else if (dragAxis === "y") { cdy = Math.max(0, dy); setT(figEl(), `translateY(${cdy}px) scale(${1 - Math.min(cdy, 400) / 2500})`, null, 0); for (const d of [-1, 1]) ghosts[d].style.opacity = String(Math.max(0, 0.55 - cdy / 200)); }
+    else if (dragAxis === "y") { cdy = Math.max(0, dy); flat(true); setT(slideEl(), `translateY(${cdy}px) scale(${1 - Math.min(cdy, 400) / 2500})`, null, 0); for (const d of [-1, 1]) ghosts[d].style.opacity = String(Math.max(0, 0.55 - cdy / 200)); }
   }, { passive: false });
   lb.addEventListener("touchend", () => {
     const ax = dragAxis; dragAxis = null;
     if (ax === "x") {
       const v = Math.abs(cdx) / Math.max(1, Date.now() - st), d = cdx < 0 ? 1 : -1;
-      if (nb(d) && (Math.abs(cdx) > W() * 0.22 || (v > 0.45 && Math.abs(cdx) > 30))) commit(d); else drawX(0, 320);
+      if (nb(d) && (Math.abs(cdx) > W() * 0.22 || (v > 0.45 && Math.abs(cdx) > 30))) commit(d); else { drawX(0, 320); setTimeout(() => { if (!busy) setRest(); }, 340); }
     } else if (ax === "y") {
-      if (cdy > 110) { const f = figEl(); setT(f, `translateY(${innerHeight}px)`, "0", 280); setTimeout(() => { closeLB(); setT(f, "", "", 0); }, 280); }
-      else { setT(figEl(), "", null, 380); for (const d of [-1, 1]) if (!ghosts[d].hidden) setT(ghosts[d], ghostT(d, 0), ghostO(d, 0), 380); }
+      if (cdy > 110) { const f = slideEl(); setT(f, `translateY(${innerHeight}px)`, "0", 280); setTimeout(() => { closeLB(); setT(f, "", "", 0); flat(false); }, 280); }
+      else { setT(slideEl(), "", null, 380); setTimeout(() => flat(false), 400); for (const d of [-1, 1]) if (!ghosts[d].hidden) setT(ghosts[d], ghostT(d, 0), ghostO(d, 0), 380); }
     }
     if (moved) { lb.dataset.noclick = "1"; setTimeout(() => { delete lb.dataset.noclick; }, 350); }
   });
