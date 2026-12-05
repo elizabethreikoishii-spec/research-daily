@@ -340,3 +340,6 @@ body[data-kind="seiyu"] .m-flip .face{box-shadow:0 20px 40px -20px rgba(30,20,80
 /* iPhoneで画像をつかんで運ぶ動きが始まらないように（長押しの「写真に保存」は残す） */
 .lb-fig img,.lb-ghost{-webkit-user-drag:none;user-drag:none}
 .lightbox{touch-action:none}
+/* iPhoneの画像ドラッグ（半透明の写しが指についてくる）を完全に止める：画像自体には指を当てない */
+.lb-fig,.lb-fig *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.lb-fig img,.lb-ghost{pointer-events:none}

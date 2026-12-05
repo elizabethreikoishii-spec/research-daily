@@ -249,7 +249,7 @@
   // ページ（HTML）が古いまま残っていても動くように、拡大表示の部品はここで用意する
   let lb = $("#lb");
   if (!lb) { lb = document.createElement("div"); lb.id = "lb"; lb.className = "lightbox"; lb.hidden = true; document.body.appendChild(lb); }
-  if (!$("#lbDots")) lb.innerHTML = `<button class="lb-close" aria-label="閉じる">×</button><div class="lb-count" id="lbCount" hidden></div><div class="lb-dots" id="lbDots" hidden></div><button class="lb-nav lb-prev" id="lbPrev" aria-label="前の論文" hidden>‹</button><button class="lb-nav lb-next" id="lbNext" aria-label="次の論文" hidden>›</button><figure class="lb-fig"><div class="lb-inner"><img id="lbImg" alt="" draggable="false"><div class="lb-back" id="lbBack"><h3>ひとことで言うと</h3><p id="lbSum"></p><p class="hint">もう一度タップでカードに戻る</p></div></div></figure><div class="lb-bar"><button class="lb-more" id="lbMore">詳しく見る<span aria-hidden="true">→</span></button><a class="lb-dl" id="lbDl" download role="button">保存する</a></div><p class="lb-hint" id="lbHint">下にスワイプで閉じる・長押しで保存</p>`;
+  if (!$("#lbDots")) lb.innerHTML = `<button class="lb-close" aria-label="閉じる">×</button><div class="lb-count" id="lbCount" hidden></div><div class="lb-dots" id="lbDots" hidden></div><button class="lb-nav lb-prev" id="lbPrev" aria-label="前の論文" hidden>‹</button><button class="lb-nav lb-next" id="lbNext" aria-label="次の論文" hidden>›</button><figure class="lb-fig"><div class="lb-inner"><img id="lbImg" alt="" draggable="false"><div class="lb-back" id="lbBack"><h3>ひとことで言うと</h3><p id="lbSum"></p><p class="hint">もう一度タップでカードに戻る</p></div></div></figure><div class="lb-bar"><button class="lb-more" id="lbMore">詳しく見る<span aria-hidden="true">→</span></button><a class="lb-dl" id="lbDl" download role="button">保存する</a></div><p class="lb-hint" id="lbHint">下にスワイプで閉じる・保存はボタンから</p>`;
   // 保存：スマホでは共有シート（「画像を保存」が選べる）を開く。
   // ホーム画面のアプリでリンクで画像を開くと、戻るボタンの無い画面になって戻れなくなるため。
   const toPngFile = async (src, name) => {
@@ -271,7 +271,7 @@
       throw new Error("no share");  // 共有できない端末では、リンクで開かず長押しの案内を出す
     } catch (e) {
       if (e && e.name === "AbortError") return; // 共有シートを閉じただけ
-      const h = $("#lbHint"); if (h) h.textContent = "画像を長押しして「写真に保存」を選んでね";
+      const h = $("#lbHint"); if (h) h.textContent = "うまく保存できませんでした。もう一度「保存する」を押してね";
     }
   }, true);
   let peekId = null;
@@ -293,7 +293,7 @@
     const dots = $("#lbDots"); dots.hidden = !many || peekList.length > 12;
     if (many) dots.innerHTML = peekList.map((_, i) => `<i class="${i === peekIdx ? "on" : ""}"></i>`).join("");
     if (many) { $("#lbCount").textContent = `${peekIdx + 1} / ${peekList.length}`; $("#lbPrev").disabled = peekIdx === 0; $("#lbNext").disabled = peekIdx === peekList.length - 1; }
-    $("#lbHint").textContent = !entry ? "下にスワイプで閉じる・長押しで保存" : many ? "左右にスワイプで同じ日のほかの論文・タップで裏返る" : "カードをタップで裏返る・下にスワイプで閉じる・長押しで保存";
+    $("#lbHint").textContent = !entry ? "下にスワイプで閉じる・保存はボタンから" : many ? "左右にスワイプで同じ日のほかの論文・タップで裏返る・保存はボタンから" : "カードをタップで裏返る・下にスワイプで閉じる・保存はボタンから";
     if (entry) { img.src = entry.image; const hi = new Image(); hi.onload = () => { if (peekId === entry.id) img.src = src; }; hi.src = src; }
     else img.src = src;
     const dl = $("#lbDl"); dl.href = src; dl.setAttribute("download", (alt || "card").slice(0,40) + ".png");
