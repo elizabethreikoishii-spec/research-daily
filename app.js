@@ -200,7 +200,7 @@
 
   const observe = root => {
     if (!io) io = new IntersectionObserver(ents => ents.forEach(en => {
-      if (en.isIntersecting) { const t = en.target; const i = [...t.parentNode.children].indexOf(t); t.style.transitionDelay = (i % 8) * 45 + "ms"; t.classList.add("in"); io.unobserve(t); }
+      if (en.isIntersecting) { const t = en.target; const i = [...t.parentNode.children].indexOf(t); t.style.transitionDelay = (i % 8) * 45 + "ms"; t.classList.add("in"); setTimeout(() => { t.style.transitionDelay = ""; }, 1200); io.unobserve(t); }
     }), {rootMargin:"0px 0px -30px 0px"});
     root.querySelectorAll(".tile:not(.in)").forEach(t => io.observe(t));
     root.querySelectorAll(".tile").forEach(t => t.onclick = () => openPeek(t.dataset.id, t));
