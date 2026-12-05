@@ -318,15 +318,20 @@
   };
   const ghostO = (d, dx) => String(0.7 + 0.3 * Math.max(0, Math.min(1, (-d * dx) / W())));
   const setT = (el, t, o, ms) => { el.style.transition = ms ? `transform ${ms}ms cubic-bezier(.22,1,.36,1), opacity ${ms}ms` : "none"; el.style.transform = t; if (o != null) el.style.opacity = o; };
+  // iPhone（Safari・Chrome）は、隠しただけの絵を最後の位置に残すことがあるので、絵を外し・画面の外へ・透明にしてから隠す
+  const hideGhost = g => {
+    g.style.transition = "none"; g.style.transform = "translateX(-300vw)"; g.style.opacity = "0"; g.style.visibility = "hidden";
+    g.removeAttribute("src"); delete g.dataset.id; g.style.display = "none"; g.hidden = true;
+  };
   const setRest = () => {
     const sl = slideEl(); setT(sl, "", "", 0); flat(false);
     if (lb.hidden) return;
     R = sl.getBoundingClientRect();
     for (const d of [-1, 1]) {
       const g = ghosts[d], e = nb(d);
-      if (!e || peekList.length < 2) { g.hidden = true; continue; }
+      if (!e || peekList.length < 2) { hideGhost(g); continue; }
       if (g.dataset.id !== e.id) { g.src = e.image; g.dataset.id = e.id; }
-      Object.assign(g.style, { left: R.left + "px", top: R.top + "px", width: R.width + "px", height: R.height + "px" });
+      Object.assign(g.style, { left: R.left + "px", top: R.top + "px", width: R.width + "px", height: R.height + "px", display: "", visibility: "" });
       g.hidden = false; setT(g, ghostT(d, 0), ghostO(d, 0), 0);
     }
   };
@@ -380,13 +385,13 @@
         const dx = (a.left + a.width/2) - (b.left + b.width/2), dy = (a.top + a.height/2) - (b.top + b.height/2), sc = a.width / b.width;
         fig.animate([{transform:`translate(${dx}px,${dy}px) scale(${sc})`, opacity:1},{transform:"none", opacity:1}], {duration:620, easing:"cubic-bezier(.34,1.3,.64,1)"});
       } else fig.animate([{transform:"scale(.88)",opacity:0},{transform:"none",opacity:1}], {duration:450, easing:"cubic-bezier(.22,1,.36,1)"});
-      Object.values(ghosts).forEach(g => { g.hidden = true; });
+      Object.values(ghosts).forEach(hideGhost);
       setTimeout(() => { if (!lb.hidden) { setRest(); setTimeout(nudge, 250); } }, 660);
     });
   };
   const closeLB = (keepScroll) => {
     if (lb.hidden) return false;
-    lb.classList.remove("show"); Object.values(ghosts).forEach(g => { g.hidden = true; }); R = null;
+    lb.classList.remove("show"); Object.values(ghosts).forEach(hideGhost); R = null;
     lb.querySelector(".lb-fig").animate([{transform:"none",opacity:1},{transform:"scale(.92)",opacity:0}], {duration:300, easing:"cubic-bezier(.4,0,.6,1)", fill:"forwards"});
     setTimeout(() => { lb.hidden = true; lb.querySelector(".lb-fig").getAnimations().forEach(a => a.cancel()); if ($("#modal").hidden && !keepScroll) document.body.style.overflow = ""; }, 320);
     return true;
