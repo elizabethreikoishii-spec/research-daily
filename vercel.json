@@ -1,0 +1,11 @@
+{
+  "functions": {
+    "api/notify.js": { "includeFiles": "data/*.json" }
+  },
+  "crons": [
+    { "path": "/api/notify", "schedule": "0 1 * * *" }
+  ],
+  "headers": [
+    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+  ]
+}

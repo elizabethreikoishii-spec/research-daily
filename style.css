@@ -296,3 +296,23 @@ body[data-kind="seiyu"] .m-flip .face{box-shadow:0 20px 40px -20px rgba(30,20,80
 .lb-back h3{margin:0 0 12px;font-size:1.1rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
 .lb-back p{margin:0;font-size:1.02rem;line-height:1.8}
 .lb-back .hint{margin-top:auto;padding-top:14px;font-size:.78rem;color:var(--paper-muted)}
+/* 通知ボタン */
+.bell{order:3;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:.8rem;font-weight:700;cursor:pointer;transition:transform .3s var(--spring),background .3s}
+.bell svg{width:17px;height:17px}
+.bell:hover{transform:translateY(-1px)}
+.bell.on{background:var(--grad);color:#fff;border-color:transparent}
+.tabs{order:2}
+@media(max-width:819px){.bell{order:1;margin-left:auto;padding:7px 12px}.tabs{order:2}}
+.bell-sheet{position:fixed;inset:0;z-index:90;background:rgba(4,3,8,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.bell-sheet[hidden]{display:none}
+@media(min-width:640px){.bell-sheet{align-items:center}}
+.bell-card{position:relative;width:100%;max-width:440px;background:var(--paper);color:var(--paper-ink);border-radius:26px;padding:26px 24px 22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.bell-card h3{margin:0 0 10px;font-size:1.05rem}
+.bell-card p,.bell-card li{font-size:.92rem;line-height:1.75;margin:0}
+.bell-card ol{margin:0;padding-left:1.3em}
+.bell-note{margin-top:10px!important;color:var(--paper-muted)}
+.bell-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.06);font-size:1.2rem;color:var(--paper-ink)}
+.bell-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.bell-actions button{border:0;border-radius:999px;padding:10px 16px;font-weight:700;font-size:.85rem;cursor:pointer}
+.bell-test{background:var(--grad);color:#fff}
+.bell-off{background:rgba(0,0,0,.07);color:var(--paper-ink)}
