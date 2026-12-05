@@ -337,7 +337,8 @@
     $("#segItem").textContent = KIND[state.kind].itemLabel; $("#segCat").textContent = KIND[state.kind].catLabel;
     setView(state.view);
     $("#q").placeholder = state.kind === "seiyu" ? "キーワードでさがす（例：睡眠、ラベンダー）" : "キーワードでさがす（例：PFAS、妊娠）";
-    const go = () => { renderHero(); renderLibrary(); if (animate) ["#hero",".library"].forEach(s => { const el=$(s); el.classList.remove("swap-out"); el.classList.add("swap-in"); setTimeout(()=>el.classList.remove("swap-in"),700); }); };
+    // タブを切り替えたら、前のタブでスクロールした位置を引き継がず、いちばん上から見せる
+    const go = () => { if (animate) window.scrollTo({top:0, left:0, behavior:"instant"}); renderHero(); renderLibrary(); if (animate) ["#hero",".library"].forEach(s => { const el=$(s); el.classList.remove("swap-out"); el.classList.add("swap-in"); setTimeout(()=>el.classList.remove("swap-in"),700); }); };
     if (animate) { ["#hero",".library"].forEach(s => $(s).classList.add("swap-out")); setTimeout(go, 300); } else go();
   };
   document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
