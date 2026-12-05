@@ -320,3 +320,12 @@ body[data-kind="seiyu"] .m-flip .face{box-shadow:0 20px 40px -20px rgba(30,20,80
 .tile .t-cap{align-items:flex-start;min-height:calc(1.4em * 2)}
 .tile .t-cap .c{margin-top:.45em}
 .tile .t-txt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* 拡大表示：同じ日のほかの論文へ */
+.lb-count{position:relative;color:#fff;font-family:Inter,sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.08em;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:5px 14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.lb-count[hidden],.lb-nav[hidden]{display:none}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(20,18,28,.55);color:#fff;font-size:1.6rem;line-height:1;display:grid;place-items:center;padding:0 0 3px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .2s,transform .2s}
+.lb-prev{left:6px}.lb-next{right:6px}
+.lb-nav:disabled{opacity:.25}
+.lb-nav:active{transform:translateY(-50%) scale(.92)}
+@media(min-width:700px){.lb-prev{left:calc(50% - 340px)}.lb-next{right:calc(50% - 340px)}.lb-nav{width:48px;height:48px}}
+@media(pointer:coarse){.lb-nav{display:none!important}}

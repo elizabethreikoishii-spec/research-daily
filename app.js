@@ -249,7 +249,7 @@
   // ページ（HTML）が古いまま残っていても動くように、拡大表示の部品はここで用意する
   let lb = $("#lb");
   if (!lb) { lb = document.createElement("div"); lb.id = "lb"; lb.className = "lightbox"; lb.hidden = true; document.body.appendChild(lb); }
-  if (!$("#lbBack")) lb.innerHTML = `<button class="lb-close" aria-label="閉じる">×</button><figure class="lb-fig"><div class="lb-inner"><img id="lbImg" alt=""><div class="lb-back" id="lbBack"><h3>ひとことで言うと</h3><p id="lbSum"></p><p class="hint">もう一度タップでカードに戻る</p></div></div></figure><div class="lb-bar"><button class="lb-more" id="lbMore">詳しく見る<span aria-hidden="true">→</span></button><a class="lb-dl" id="lbDl" download role="button">保存する</a></div><p class="lb-hint" id="lbHint">下にスワイプで閉じる・長押しで保存</p>`;
+  if (!$("#lbCount")) lb.innerHTML = `<button class="lb-close" aria-label="閉じる">×</button><div class="lb-count" id="lbCount" hidden></div><button class="lb-nav lb-prev" id="lbPrev" aria-label="前の論文" hidden>‹</button><button class="lb-nav lb-next" id="lbNext" aria-label="次の論文" hidden>›</button><figure class="lb-fig"><div class="lb-inner"><img id="lbImg" alt=""><div class="lb-back" id="lbBack"><h3>ひとことで言うと</h3><p id="lbSum"></p><p class="hint">もう一度タップでカードに戻る</p></div></div></figure><div class="lb-bar"><button class="lb-more" id="lbMore">詳しく見る<span aria-hidden="true">→</span></button><a class="lb-dl" id="lbDl" download role="button">保存する</a></div><p class="lb-hint" id="lbHint">下にスワイプで閉じる・長押しで保存</p>`;
   // 保存：スマホでは共有シート（「画像を保存」が選べる）を開く。
   // ホーム画面のアプリでリンクで画像を開くと、戻るボタンの無い画面になって戻れなくなるため。
   const toPngFile = async (src, name) => {
@@ -275,7 +275,9 @@
     }
   }, true);
   let peekId = null;
-  const openLB = (src, alt, from, entry) => {
+  // 拡大表示の中身を入れかえる（同じ日のほかの論文へ横にスワイプしたときも使う）
+  let peekList = [], peekIdx = 0;
+  const setLB = (src, alt, entry) => {
     const img = $("#lbImg"); img.alt = alt || "";
     peekId = entry ? entry.id : null;
     $("#lbMore").hidden = !entry;
@@ -283,10 +285,35 @@
     const fig0 = lb.querySelector(".lb-fig");
     fig0.classList.remove("flipped"); fig0.classList.toggle("can-flip", !!entry);
     $("#lbSum").textContent = entry ? (entry.summary || "わかりやすい要約は順番に追加しています。まずはカードの「わかったこと」を見てね。") : "";
-    $("#lbHint").textContent = entry ? "カードをタップで裏返る・下にスワイプで閉じる・長押しで保存" : "下にスワイプで閉じる・長押しで保存";
+    peekList = entry ? state.data[state.kind].filter(x => x.date === entry.date) : [];
+    peekIdx = entry ? peekList.findIndex(x => x.id === entry.id) : 0;
+    const many = peekList.length > 1;
+    $("#lbCount").hidden = !many; $("#lbPrev").hidden = $("#lbNext").hidden = !many;
+    if (many) { $("#lbCount").textContent = `${peekIdx + 1} / ${peekList.length}`; $("#lbPrev").disabled = peekIdx === 0; $("#lbNext").disabled = peekIdx === peekList.length - 1; }
+    $("#lbHint").textContent = !entry ? "下にスワイプで閉じる・長押しで保存" : many ? "左右にスワイプで同じ日のほかの論文・タップで裏返る" : "カードをタップで裏返る・下にスワイプで閉じる・長押しで保存";
     if (entry) { img.src = entry.image; const hi = new Image(); hi.onload = () => { if (peekId === entry.id) img.src = src; }; hi.src = src; }
     else img.src = src;
     const dl = $("#lbDl"); dl.href = src; dl.setAttribute("download", (alt || "card").slice(0,40) + ".png");
+  };
+  const stepPeek = d => {
+    const j = peekIdx + d; if (!peekList.length || j < 0 || j >= peekList.length) {
+      lb.querySelector(".lb-fig").animate([{transform:"none"},{transform:`translateX(${-d*18}px)`},{transform:"none"}], {duration:260, easing:"ease-out"}); return; }
+    const e = peekList[j], fig = lb.querySelector(".lb-fig");
+    fig.animate([{transform:"none",opacity:1},{transform:`translateX(${-d*45}%)`,opacity:0}], {duration:170, easing:"cubic-bezier(.4,0,1,1)"}).onfinish = () => {
+      setLB(e.full || e.image, titleOf(e), e);
+      fig.animate([{transform:`translateX(${d*45}%)`,opacity:0},{transform:"none",opacity:1}], {duration:300, easing:"cubic-bezier(.22,1,.36,1)"});
+    };
+  };
+  { let x0 = null, y0 = 0;
+    lb.addEventListener("touchstart", e => { if (e.target.closest(".lb-bar")) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
+    lb.addEventListener("touchend", e => {
+      if (x0 === null || peekList.length < 2) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) stepPeek(dx < 0 ? 1 : -1);
+    }, {passive:true});
+  }
+  const openLB = (src, alt, from, entry) => {
+    setLB(src, alt, entry);
     lb.hidden = false; document.body.style.overflow = "hidden";
     const fig = lb.querySelector(".lb-fig");
     requestAnimationFrame(() => {
@@ -311,12 +338,17 @@
     openLB(e.full || e.image, titleOf(e), tile.querySelector(".t-img"), e);
   };
   lb.addEventListener("click", ev => {
+    if (ev.target.closest("#lbPrev")) { stepPeek(-1); return; }
+    if (ev.target.closest("#lbNext")) { stepPeek(1); return; }
     if (ev.target.closest("#lbMore")) { const id = peekId; closeLB(true); setTimeout(() => openModal(id, lastTile), 180); return; }
     const fg = ev.target.closest(".lb-fig.can-flip");
     if (fg) { fg.classList.toggle("flipped"); return; }
     if (ev.target === lb || ev.target.closest(".lb-close")) closeLB();
   });
-  document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !closeLB()) closeModal(); });
+  document.addEventListener("keydown", ev => {
+    if (!lb.hidden && peekList.length > 1 && (ev.key === "ArrowRight" || ev.key === "ArrowLeft")) { stepPeek(ev.key === "ArrowRight" ? 1 : -1); return; }
+    if (ev.key === "Escape" && !closeLB()) closeModal();
+  });
 
   /* ---------- 下にスワイプで閉じる ---------- */
   const swipeDown = (area, target, canStart, onClose, bg) => {
