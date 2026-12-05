@@ -211,7 +211,14 @@
   const openModal = (id, tile) => {
     const e = state.data[state.kind].find(x => x.id === id); if (!e) return;
     lastTile = tile;
-    $("#sheet").innerHTML = `<div class="m-img"><img class="zoomable" data-full="${e.full||e.image}" src="${e.full||e.image}" alt="${esc(titleOf(e))}"><button class="zoom-btn zoomable" data-full="${e.full||e.image}" alt="${esc(titleOf(e))}" aria-label="画像を大きく見る"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>拡大・保存</button></div><div>${bodyHTML(e, false)}</div>`;
+    // 今日のカードと同じく、タップで裏返して「ひとことで言うと」を見られるようにする
+    $("#sheet").innerHTML = `<div class="m-col"><div class="flip m-flip" id="mFlip"><div class="flip-inner">
+        <div class="face front"><img src="${e.full||e.image}" alt="${esc(titleOf(e))}"><button class="zoom-btn zoomable" data-full="${e.full||e.image}" alt="${esc(titleOf(e))}" aria-label="画像を大きく見る"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>拡大・保存</button></div>
+        <div class="face back"><h3>ひとことで言うと</h3><p>${esc(e.summary || "わかりやすい要約は順番に追加しています。まずはカードの「わかったこと」を見てね。")}</p><p class="hint">もう一度タップでカードに戻る</p></div>
+      </div></div>
+      <div class="tap-hint"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 2v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>カードをタップすると裏返るよ・保存は「拡大・保存」から</span></div></div><div>${bodyHTML(e, false)}</div>`;
+    const mf = $("#mFlip");
+    mf.addEventListener("click", ev => { if (!ev.target.closest(".zoomable")) mf.classList.toggle("flipped"); });
     bindBody($("#sheet"));
     const m = $("#modal"); m.hidden = false; document.body.style.overflow = "hidden";
     requestAnimationFrame(() => {

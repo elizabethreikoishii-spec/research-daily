@@ -278,3 +278,10 @@ body[data-kind="seiyu"] .foot{color:#8a8699}
   .tile:hover .t-img,body[data-kind="seiyu"] .tile:hover .t-img{transform:none;box-shadow:0 14px 30px -18px rgba(0,0,0,.5)}
   .bottle:hover .b-img,.chip:hover,.btn:hover{transform:none}
 }
+/* 過去のカードのポップアップも裏返せるように */
+.m-flip{animation:none}
+.m-flip::before{display:none}
+.m-flip .face{border-width:5px;box-shadow:0 20px 40px -20px rgba(0,0,0,.8)}
+.m-flip .back{overflow-y:auto}
+body[data-kind="seiyu"] .m-flip .face{box-shadow:0 20px 40px -20px rgba(30,20,80,.4)}
+@media(max-width:819px){.m-flip .face{border-width:4px}}
