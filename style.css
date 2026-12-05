@@ -329,3 +329,11 @@ body[data-kind="seiyu"] .m-flip .face{box-shadow:0 20px 40px -20px rgba(30,20,80
 .lb-nav:active{transform:translateY(-50%) scale(.92)}
 @media(min-width:700px){.lb-prev{left:calc(50% - 340px)}.lb-next{right:calc(50% - 340px)}.lb-nav{width:48px;height:48px}}
 @media(pointer:coarse){.lb-nav{display:none!important}}
+/* 横スワイプ：となりのカードを左右に少しのぞかせる */
+.lb-fig{position:relative;z-index:2}
+.lightbox.multi .lb-fig{max-width:min(78vw,520px)}
+.lb-ghost{position:fixed;z-index:1;margin:0;object-fit:cover;border-radius:14px;box-shadow:0 30px 80px -20px rgba(0,0,0,.8);pointer-events:none;will-change:transform,opacity;transform-origin:center}
+.lb-dots{display:flex;gap:6px;justify-content:center;margin-top:-6px}
+.lb-dots[hidden]{display:none}
+.lb-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35);transition:width .3s,background .3s}
+.lb-dots i.on{width:18px;border-radius:3px;background:#fff}

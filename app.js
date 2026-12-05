@@ -249,7 +249,7 @@
   // ページ（HTML）が古いまま残っていても動くように、拡大表示の部品はここで用意する
   let lb = $("#lb");
   if (!lb) { lb = document.createElement("div"); lb.id = "lb"; lb.className = "lightbox"; lb.hidden = true; document.body.appendChild(lb); }
-  if (!$("#lbCount")) lb.innerHTML = `<button class="lb-close" aria-label="閉じる">×</button><div class="lb-count" id="lbCount" hidden></div><button class="lb-nav lb-prev" id="lbPrev" aria-label="前の論文" hidden>‹</button><button class="lb-nav lb-next" id="lbNext" aria-label="次の論文" hidden>›</button><figure class="lb-fig"><div class="lb-inner"><img id="lbImg" alt=""><div class="lb-back" id="lbBack"><h3>ひとことで言うと</h3><p id="lbSum"></p><p class="hint">もう一度タップでカードに戻る</p></div></div></figure><div class="lb-bar"><button class="lb-more" id="lbMore">詳しく見る<span aria-hidden="true">→</span></button><a class="lb-dl" id="lbDl" download role="button">保存する</a></div><p class="lb-hint" id="lbHint">下にスワイプで閉じる・長押しで保存</p>`;
+  if (!$("#lbDots")) lb.innerHTML = `<button class="lb-close" aria-label="閉じる">×</button><div class="lb-count" id="lbCount" hidden></div><div class="lb-dots" id="lbDots" hidden></div><button class="lb-nav lb-prev" id="lbPrev" aria-label="前の論文" hidden>‹</button><button class="lb-nav lb-next" id="lbNext" aria-label="次の論文" hidden>›</button><figure class="lb-fig"><div class="lb-inner"><img id="lbImg" alt=""><div class="lb-back" id="lbBack"><h3>ひとことで言うと</h3><p id="lbSum"></p><p class="hint">もう一度タップでカードに戻る</p></div></div></figure><div class="lb-bar"><button class="lb-more" id="lbMore">詳しく見る<span aria-hidden="true">→</span></button><a class="lb-dl" id="lbDl" download role="button">保存する</a></div><p class="lb-hint" id="lbHint">下にスワイプで閉じる・長押しで保存</p>`;
   // 保存：スマホでは共有シート（「画像を保存」が選べる）を開く。
   // ホーム画面のアプリでリンクで画像を開くと、戻るボタンの無い画面になって戻れなくなるため。
   const toPngFile = async (src, name) => {
@@ -289,29 +289,79 @@
     peekIdx = entry ? peekList.findIndex(x => x.id === entry.id) : 0;
     const many = peekList.length > 1;
     $("#lbCount").hidden = !many; $("#lbPrev").hidden = $("#lbNext").hidden = !many;
+    lb.classList.toggle("multi", many);
+    const dots = $("#lbDots"); dots.hidden = !many || peekList.length > 12;
+    if (many) dots.innerHTML = peekList.map((_, i) => `<i class="${i === peekIdx ? "on" : ""}"></i>`).join("");
     if (many) { $("#lbCount").textContent = `${peekIdx + 1} / ${peekList.length}`; $("#lbPrev").disabled = peekIdx === 0; $("#lbNext").disabled = peekIdx === peekList.length - 1; }
     $("#lbHint").textContent = !entry ? "下にスワイプで閉じる・長押しで保存" : many ? "左右にスワイプで同じ日のほかの論文・タップで裏返る" : "カードをタップで裏返る・下にスワイプで閉じる・長押しで保存";
     if (entry) { img.src = entry.image; const hi = new Image(); hi.onload = () => { if (peekId === entry.id) img.src = src; }; hi.src = src; }
     else img.src = src;
     const dl = $("#lbDl"); dl.href = src; dl.setAttribute("download", (alt || "card").slice(0,40) + ".png");
   };
-  const stepPeek = d => {
-    const j = peekIdx + d; if (!peekList.length || j < 0 || j >= peekList.length) {
-      lb.querySelector(".lb-fig").animate([{transform:"none"},{transform:`translateX(${-d*18}px)`},{transform:"none"}], {duration:260, easing:"ease-out"}); return; }
-    const e = peekList[j], fig = lb.querySelector(".lb-fig");
-    fig.animate([{transform:"none",opacity:1},{transform:`translateX(${-d*45}%)`,opacity:0}], {duration:170, easing:"cubic-bezier(.4,0,1,1)"}).onfinish = () => {
-      setLB(e.full || e.image, titleOf(e), e);
-      fig.animate([{transform:`translateX(${d*45}%)`,opacity:0},{transform:"none",opacity:1}], {duration:300, easing:"cubic-bezier(.22,1,.36,1)"});
-    };
+  // ---- 横スワイプ：指に合わせて今のカードが横へ流れ、となりのカードが画面の端から入ってくる ----
+  const GAP = 16;
+  let R = null, dragAxis = null, sx = 0, sy = 0, st = 0, cdx = 0, cdy = 0, moved = false, busy = false, nudged = false;
+  const figEl = () => lb.querySelector(".lb-fig");
+  const ghosts = { "-1": document.createElement("img"), "1": document.createElement("img") };
+  Object.entries(ghosts).forEach(([k, g]) => { g.className = "lb-ghost"; g.alt = ""; g.hidden = true; g.dataset.side = k; lb.appendChild(g); });
+  const nb = d => peekList[peekIdx + d];
+  const W = () => (R ? R.width : 300) + GAP;
+  const ghostT = (d, dx) => {
+    const p = Math.max(0, Math.min(1, (-d * dx) / W()));
+    return `translateX(${d * W() + dx}px) scale(${0.9 + 0.1 * p})`;
   };
-  { let x0 = null, y0 = 0;
-    lb.addEventListener("touchstart", e => { if (e.target.closest(".lb-bar")) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
-    lb.addEventListener("touchend", e => {
-      if (x0 === null || peekList.length < 2) return;
-      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) stepPeek(dx < 0 ? 1 : -1);
-    }, {passive:true});
-  }
+  const ghostO = (d, dx) => String(0.7 + 0.3 * Math.max(0, Math.min(1, (-d * dx) / W())));
+  const setT = (el, t, o, ms) => { el.style.transition = ms ? `transform ${ms}ms cubic-bezier(.22,1,.36,1), opacity ${ms}ms` : "none"; el.style.transform = t; if (o != null) el.style.opacity = o; };
+  const setRest = () => {
+    const fig = figEl(); setT(fig, "", "", 0);
+    if (lb.hidden) return;
+    R = fig.getBoundingClientRect();
+    for (const d of [-1, 1]) {
+      const g = ghosts[d], e = nb(d);
+      if (!e || peekList.length < 2) { g.hidden = true; continue; }
+      if (g.dataset.id !== e.id) { g.src = e.image; g.dataset.id = e.id; }
+      Object.assign(g.style, { left: R.left + "px", top: R.top + "px", width: R.width + "px", height: R.height + "px" });
+      g.hidden = false; setT(g, ghostT(d, 0), ghostO(d, 0), 0);
+    }
+  };
+  const drawX = (dx, ms) => {
+    setT(figEl(), `translateX(${dx}px) scale(${1 - 0.08 * Math.min(1, Math.abs(dx) / W())})`, null, ms);
+    for (const d of [-1, 1]) if (!ghosts[d].hidden) setT(ghosts[d], ghostT(d, dx), ghostO(d, dx), ms);
+  };
+  const commit = d => {
+    const e = nb(d);
+    if (!e) { drawX(-d * 26, 160); setTimeout(() => drawX(0, 260), 170); return; }
+    busy = true; drawX(-d * W(), 300);
+    setTimeout(() => { setLB(e.full || e.image, titleOf(e), e); setRest(); busy = false; }, 310);
+  };
+  const stepPeek = d => { if (!busy && peekList.length > 1) { if (!R) setRest(); commit(d); } };
+  const nudge = () => { if (nudged || peekList.length < 2 || !nb(1)) return; nudged = true; drawX(-46, 420); setTimeout(() => drawX(0, 520), 520); };
+  lb.addEventListener("touchstart", e => {
+    if (busy || e.target.closest(".lb-bar") || e.touches.length > 1) { dragAxis = "none"; return; }
+    dragAxis = null; moved = false; cdx = cdy = 0; sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
+    if (!R) setRest();
+  }, { passive: true });
+  lb.addEventListener("touchmove", e => {
+    if (dragAxis === "none") return;
+    const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
+    if (!dragAxis) { if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return; dragAxis = (Math.abs(dx) > Math.abs(dy) && peekList.length > 1) ? "x" : (dy > 0 ? "y" : "none"); }
+    moved = true; if (e.cancelable) e.preventDefault();
+    if (dragAxis === "x") { cdx = dx; if (!nb(dx < 0 ? 1 : -1)) cdx = dx * 0.3; drawX(cdx, 0); }
+    else if (dragAxis === "y") { cdy = Math.max(0, dy); setT(figEl(), `translateY(${cdy}px) scale(${1 - Math.min(cdy, 400) / 2500})`, null, 0); for (const d of [-1, 1]) ghosts[d].style.opacity = String(Math.max(0, 0.55 - cdy / 200)); }
+  }, { passive: false });
+  lb.addEventListener("touchend", () => {
+    const ax = dragAxis; dragAxis = null;
+    if (ax === "x") {
+      const v = Math.abs(cdx) / Math.max(1, Date.now() - st), d = cdx < 0 ? 1 : -1;
+      if (nb(d) && (Math.abs(cdx) > W() * 0.22 || (v > 0.45 && Math.abs(cdx) > 30))) commit(d); else drawX(0, 320);
+    } else if (ax === "y") {
+      if (cdy > 110) { const f = figEl(); setT(f, `translateY(${innerHeight}px)`, "0", 280); setTimeout(() => { closeLB(); setT(f, "", "", 0); }, 280); }
+      else { setT(figEl(), "", null, 380); for (const d of [-1, 1]) if (!ghosts[d].hidden) setT(ghosts[d], ghostT(d, 0), ghostO(d, 0), 380); }
+    }
+    if (moved) { lb.dataset.noclick = "1"; setTimeout(() => { delete lb.dataset.noclick; }, 350); }
+  });
+  lb.addEventListener("click", ev => { if (lb.dataset.noclick) { ev.stopPropagation(); ev.preventDefault(); } }, true);
+  addEventListener("resize", () => { if (!lb.hidden) setRest(); });
   const openLB = (src, alt, from, entry) => {
     setLB(src, alt, entry);
     lb.hidden = false; document.body.style.overflow = "hidden";
@@ -323,11 +373,13 @@
         const dx = (a.left + a.width/2) - (b.left + b.width/2), dy = (a.top + a.height/2) - (b.top + b.height/2), sc = a.width / b.width;
         fig.animate([{transform:`translate(${dx}px,${dy}px) scale(${sc})`, opacity:1},{transform:"none", opacity:1}], {duration:620, easing:"cubic-bezier(.34,1.3,.64,1)"});
       } else fig.animate([{transform:"scale(.88)",opacity:0},{transform:"none",opacity:1}], {duration:450, easing:"cubic-bezier(.22,1,.36,1)"});
+      Object.values(ghosts).forEach(g => { g.hidden = true; });
+      setTimeout(() => { if (!lb.hidden) { setRest(); setTimeout(nudge, 250); } }, 660);
     });
   };
   const closeLB = (keepScroll) => {
     if (lb.hidden) return false;
-    lb.classList.remove("show");
+    lb.classList.remove("show"); Object.values(ghosts).forEach(g => { g.hidden = true; }); R = null;
     lb.querySelector(".lb-fig").animate([{transform:"none",opacity:1},{transform:"scale(.92)",opacity:0}], {duration:300, easing:"cubic-bezier(.4,0,.6,1)", fill:"forwards"});
     setTimeout(() => { lb.hidden = true; lb.querySelector(".lb-fig").getAnimations().forEach(a => a.cancel()); if ($("#modal").hidden && !keepScroll) document.body.style.overflow = ""; }, 320);
     return true;
@@ -377,7 +429,6 @@
       dy = 0;
     });
   };
-  swipeDown(lb, () => lb.querySelector(".lb-fig"), e => !e.target.closest(".lb-bar"), () => closeLB(), () => null);
   { const m = $("#modal"), sc = m.querySelector(".sheet-scroll");
     swipeDown(m, () => m.querySelector(".sheet"), () => sc.scrollTop <= 0, () => closeModal(true), () => m.querySelector(".modal-bg")); }
 
