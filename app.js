@@ -240,7 +240,7 @@
   // ページ（HTML）が古いまま残っていても動くように、拡大表示の部品はここで用意する
   let lb = $("#lb");
   if (!lb) { lb = document.createElement("div"); lb.id = "lb"; lb.className = "lightbox"; lb.hidden = true; document.body.appendChild(lb); }
-  if (!$("#lbMore")) lb.innerHTML = `<button class="lb-close" aria-label="閉じる">×</button><figure class="lb-fig"><img id="lbImg" alt=""></figure><div class="lb-bar"><button class="lb-more" id="lbMore">詳しく見る<span aria-hidden="true">→</span></button><a class="lb-dl" id="lbDl" download>保存する</a></div><p class="lb-hint">長押しでも画像を保存できます</p>`;
+  if (!$("#lbMore")) lb.innerHTML = `<button class="lb-close" aria-label="閉じる">×</button><figure class="lb-fig"><img id="lbImg" alt=""></figure><div class="lb-bar"><button class="lb-more" id="lbMore">詳しく見る<span aria-hidden="true">→</span></button><a class="lb-dl" id="lbDl" download>保存する</a></div><p class="lb-hint">下にスワイプで閉じる・長押しで保存</p>`;
   let peekId = null;
   const openLB = (src, alt, from, entry) => {
     const img = $("#lbImg"); img.alt = alt || "";
@@ -277,6 +277,37 @@
     if (ev.target === lb || ev.target.closest(".lb-close")) closeLB();
   });
   document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !closeLB()) closeModal(); });
+
+  /* ---------- 下にスワイプで閉じる ---------- */
+  const swipeDown = (area, target, canStart, onClose, bg) => {
+    let y0 = null, dy = 0, x0 = 0;
+    area.addEventListener("touchstart", e => { if (!canStart(e)) { y0 = null; return; } y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; dy = 0; target().style.transition = "none"; }, {passive:true});
+    area.addEventListener("touchmove", e => {
+      if (y0 === null) return;
+      dy = e.touches[0].clientY - y0;
+      if (dy < 0 || Math.abs(e.touches[0].clientX - x0) > Math.abs(dy) + 10) { dy = 0; target().style.transform = ""; return; }
+      if (e.cancelable) e.preventDefault();
+      target().style.transform = `translateY(${dy}px) scale(${1 - Math.min(dy, 400) / 2500})`;
+      if (bg()) bg().style.opacity = String(1 - Math.min(dy, 300) / 380);
+    }, {passive:false});
+    area.addEventListener("touchend", () => {
+      if (y0 === null) return; y0 = null;
+      const t = target();
+      if (dy > 110) {
+        t.style.transition = "transform .28s cubic-bezier(.4,0,1,1), opacity .28s";
+        t.style.transform = `translateY(${innerHeight}px)`; t.style.opacity = "0";
+        setTimeout(() => { t.style.transition = t.style.transform = t.style.opacity = ""; if (bg()) bg().style.opacity = ""; onClose(true); }, 280);
+      } else {
+        t.style.transition = "transform .45s cubic-bezier(.34,1.56,.64,1)"; t.style.transform = "";
+        if (bg()) bg().style.opacity = "";
+        setTimeout(() => { t.style.transition = ""; }, 460);
+      }
+      dy = 0;
+    });
+  };
+  swipeDown(lb, () => lb.querySelector(".lb-fig"), e => !e.target.closest(".lb-bar"), () => closeLB(), () => null);
+  { const m = $("#modal"), sc = m.querySelector(".sheet-scroll");
+    swipeDown(m, () => m.querySelector(".sheet"), () => sc.scrollTop <= 0, () => closeModal(true), () => m.querySelector(".modal-bg")); }
 
   /* ---------- tabs / seg ---------- */
   const movePill = (pill, btn) => { pill.style.width = btn.offsetWidth + "px"; pill.style.transform = `translateX(${btn.offsetLeft - 4}px)`; };
