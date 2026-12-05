@@ -89,6 +89,8 @@
     if (sameDay.length) {
       sd.hidden = false;
       $("#strip").innerHTML = sameDay.map(tileHTML).join("");
+      // 横に並ぶ「この日のほかの論文」は、画面の外のカードも最初から同じ高さ・大きさで並べる
+      $("#strip").querySelectorAll(".tile").forEach(t => t.classList.add("in"));
       observe($("#strip"));
     } else sd.hidden = true;
   };
@@ -133,7 +135,7 @@
     const color = CAT_COLOR[e.category] || "#999";
     return `<button class="tile" data-id="${e.id}" aria-label="${esc(titleOf(e))}">
       <div class="t-img"><img src="${e.image}" alt="" loading="lazy" decoding="async"></div>
-      <div class="t-cap"><span class="c" style="background:${color}"></span>${esc(items(e).slice(0,2).join("・"))}｜${esc(e.topic)}</div>
+      <div class="t-cap"><span class="c" style="background:${color}"></span><span class="t-txt">${esc(items(e).slice(0,2).join("・"))}｜${esc(e.topic)}</span></div>
     </button>`;
   };
 
