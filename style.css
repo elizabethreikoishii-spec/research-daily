@@ -285,3 +285,14 @@ body[data-kind="seiyu"] .foot{color:#8a8699}
 .m-flip .back{overflow-y:auto}
 body[data-kind="seiyu"] .m-flip .face{box-shadow:0 20px 40px -20px rgba(30,20,80,.4)}
 @media(max-width:819px){.m-flip .face{border-width:4px}}
+/* 拡大表示（過去のカード）も裏返せるように */
+.lb-fig{perspective:1600px}
+.lb-inner{position:relative;transition:transform .9s var(--spring);transform-style:preserve-3d}
+.lb-fig.flipped .lb-inner{transform:rotateY(180deg)}
+.lb-inner img{display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.lb-fig.can-flip{cursor:pointer}
+.lb-back{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;background:var(--paper);color:var(--paper-ink);padding:30px 26px;display:none;flex-direction:column;overflow-y:auto;box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
+.lb-fig.can-flip .lb-back{display:flex}
+.lb-back h3{margin:0 0 12px;font-size:1.1rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.lb-back p{margin:0;font-size:1.02rem;line-height:1.8}
+.lb-back .hint{margin-top:auto;padding-top:14px;font-size:.78rem;color:var(--paper-muted)}

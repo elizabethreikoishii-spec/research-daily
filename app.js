@@ -247,12 +247,17 @@
   // ページ（HTML）が古いまま残っていても動くように、拡大表示の部品はここで用意する
   let lb = $("#lb");
   if (!lb) { lb = document.createElement("div"); lb.id = "lb"; lb.className = "lightbox"; lb.hidden = true; document.body.appendChild(lb); }
-  if (!$("#lbMore")) lb.innerHTML = `<button class="lb-close" aria-label="閉じる">×</button><figure class="lb-fig"><img id="lbImg" alt=""></figure><div class="lb-bar"><button class="lb-more" id="lbMore">詳しく見る<span aria-hidden="true">→</span></button><a class="lb-dl" id="lbDl" download>保存する</a></div><p class="lb-hint">下にスワイプで閉じる・長押しで保存</p>`;
+  if (!$("#lbBack")) lb.innerHTML = `<button class="lb-close" aria-label="閉じる">×</button><figure class="lb-fig"><div class="lb-inner"><img id="lbImg" alt=""><div class="lb-back" id="lbBack"><h3>ひとことで言うと</h3><p id="lbSum"></p><p class="hint">もう一度タップでカードに戻る</p></div></div></figure><div class="lb-bar"><button class="lb-more" id="lbMore">詳しく見る<span aria-hidden="true">→</span></button><a class="lb-dl" id="lbDl" download>保存する</a></div><p class="lb-hint" id="lbHint">下にスワイプで閉じる・長押しで保存</p>`;
   let peekId = null;
   const openLB = (src, alt, from, entry) => {
     const img = $("#lbImg"); img.alt = alt || "";
     peekId = entry ? entry.id : null;
     $("#lbMore").hidden = !entry;
+    // 過去のカードも、タップでくるっと裏返して「ひとことで言うと」を見られるようにする
+    const fig0 = lb.querySelector(".lb-fig");
+    fig0.classList.remove("flipped"); fig0.classList.toggle("can-flip", !!entry);
+    $("#lbSum").textContent = entry ? (entry.summary || "わかりやすい要約は順番に追加しています。まずはカードの「わかったこと」を見てね。") : "";
+    $("#lbHint").textContent = entry ? "カードをタップで裏返る・下にスワイプで閉じる・長押しで保存" : "下にスワイプで閉じる・長押しで保存";
     if (entry) { img.src = entry.image; const hi = new Image(); hi.onload = () => { if (peekId === entry.id) img.src = src; }; hi.src = src; }
     else img.src = src;
     const dl = $("#lbDl"); dl.href = src; dl.setAttribute("download", (alt || "card").slice(0,40) + ".png");
@@ -281,6 +286,8 @@
   };
   lb.addEventListener("click", ev => {
     if (ev.target.closest("#lbMore")) { const id = peekId; closeLB(true); setTimeout(() => openModal(id, lastTile), 180); return; }
+    const fg = ev.target.closest(".lb-fig.can-flip");
+    if (fg) { fg.classList.toggle("flipped"); return; }
     if (ev.target === lb || ev.target.closest(".lb-close")) closeLB();
   });
   document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !closeLB()) closeModal(); });
