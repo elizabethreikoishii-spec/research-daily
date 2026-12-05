@@ -236,8 +236,7 @@ body[data-kind="seiyu"] .foot{color:#8a8699}
 .lightbox{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(16px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom));background:rgba(4,3,8,0);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);transition:background .35s,backdrop-filter .35s}
 .lightbox[hidden]{display:none}
 .lightbox.show{background:rgba(4,3,8,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.lb-fig{margin:0;max-width:min(92vw,620px);transform:scale(.85);opacity:0;transition:transform .55s var(--spring),opacity .3s}
-.lightbox.show .lb-fig{transform:none;opacity:1}
+.lb-fig{margin:0;max-width:min(90vw,560px);will-change:transform}
 .lb-fig img{width:100%;height:auto;max-height:80vh;object-fit:contain;border-radius:14px;box-shadow:0 30px 80px -20px rgba(0,0,0,.8);-webkit-touch-callout:default;user-select:auto}
 .lb-bar{display:flex;align-items:center;gap:14px;color:#ddd;font-size:.8rem;opacity:0;transform:translateY(10px);transition:.4s .15s var(--ease)}
 .lightbox.show .lb-bar{opacity:1;transform:none}
@@ -260,3 +259,16 @@ body[data-kind="seiyu"] .foot{color:#8a8699}
   .sheet-scroll .m-img{border-width:4px}
 }
 @media(max-width:360px){.tabs button{padding:10px 2px;font-size:.68rem}}
+
+/* close buttons: colored */
+.close,.lb-close{background:var(--grad)!important;color:#fff!important;border:2px solid rgba(255,255,255,.9)!important;width:46px!important;height:46px!important;font-size:1.5rem!important;font-weight:700;box-shadow:0 10px 24px -8px var(--g2)!important}
+.lb-bar{gap:10px}
+.lb-more{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--grad);color:#fff;font-weight:800;font-size:.95rem;border-radius:999px;padding:12px 24px;box-shadow:0 14px 30px -12px var(--g2);transition:transform .35s var(--spring)}
+.lb-more[hidden]{display:none}
+.lb-more span{transition:transform .35s var(--spring)}
+.lb-more:hover span{transform:translateX(4px)}
+.lb-more:active{transform:scale(.95)}
+.lb-dl{padding:12px 20px!important;font-size:.9rem}
+.lb-hint{margin:0;color:#bbb;font-size:.75rem;opacity:0;transition:opacity .4s .2s}
+.lightbox.show .lb-hint{opacity:1}
+.lb-fig img{max-height:72vh}

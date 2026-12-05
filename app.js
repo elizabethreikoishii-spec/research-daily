@@ -203,7 +203,7 @@
       if (en.isIntersecting) { const t = en.target; const i = [...t.parentNode.children].indexOf(t); t.style.transitionDelay = (i % 8) * 45 + "ms"; t.classList.add("in"); io.unobserve(t); }
     }), {rootMargin:"0px 0px -30px 0px"});
     root.querySelectorAll(".tile:not(.in)").forEach(t => io.observe(t));
-    root.querySelectorAll(".tile").forEach(t => t.onclick = () => openModal(t.dataset.id, t));
+    root.querySelectorAll(".tile").forEach(t => t.onclick = () => openPeek(t.dataset.id, t));
   };
 
   /* ---------- modal (FLIP + flip) ---------- */
@@ -216,16 +216,11 @@
     const m = $("#modal"); m.hidden = false; document.body.style.overflow = "hidden";
     requestAnimationFrame(() => {
       m.classList.add("show");
-      const sheet = m.querySelector(".sheet");
-      const from = tile.querySelector(".t-img").getBoundingClientRect(), to = sheet.getBoundingClientRect();
-      const dx = (from.left + from.width/2) - (to.left + to.width/2), dy = (from.top + from.height/2) - (to.top + to.height/2);
-      const s = Math.max(from.width / to.width, .15);
-      sheet.animate([
-        {transform:`translate(${dx}px,${dy}px) scale(${s}) rotateY(-90deg)`, opacity:.3, borderRadius:"40px"},
-        {transform:"translate(0,0) scale(1.03) rotateY(8deg)", opacity:1, offset:.7},
-        {transform:"none", opacity:1, borderRadius:"26px"}
-      ], {duration:700, easing:"cubic-bezier(.22,1,.36,1)"});
-      m.querySelector(".close").focus({preventScroll:true});
+      m.querySelector(".sheet").animate([
+        {transform:"translateY(70px) scale(.96)", opacity:0},
+        {transform:"none", opacity:1}
+      ], {duration:560, easing:"cubic-bezier(.22,1,.36,1)"});
+      m.querySelector(".sheet-scroll").scrollTop = 0;
     });
   };
   const closeModal = (instant) => {
@@ -234,7 +229,7 @@
     m.classList.remove("show");
     const done = () => { m.hidden = true; document.body.style.overflow = ""; lastTile?.focus({preventScroll:true}); };
     if (instant) return done();
-    sheet.animate([{transform:"none",opacity:1},{transform:"scale(.6) rotate(-6deg) translateY(60px)",opacity:0}], {duration:320, easing:"cubic-bezier(.55,0,.8,.2)"}).onfinish = done;
+    sheet.animate([{transform:"none",opacity:1},{transform:"translateY(50px) scale(.97)",opacity:0}], {duration:320, easing:"cubic-bezier(.4,0,.6,1)"}).onfinish = done;
   };
   document.addEventListener("click", ev => {
     const z = ev.target.closest(".zoomable");
@@ -243,14 +238,41 @@
   });
   /* ---------- lightbox ---------- */
   const lb = $("#lb");
-  const openLB = (src, alt) => {
-    const img = $("#lbImg"); img.src = src; img.alt = alt || "";
+  let peekId = null;
+  const openLB = (src, alt, from, entry) => {
+    const img = $("#lbImg"); img.alt = alt || "";
+    peekId = entry ? entry.id : null;
+    $("#lbMore").hidden = !entry;
+    if (entry) { img.src = entry.image; const hi = new Image(); hi.onload = () => { if (peekId === entry.id) img.src = src; }; hi.src = src; }
+    else img.src = src;
     const dl = $("#lbDl"); dl.href = src; dl.setAttribute("download", (alt || "card").slice(0,40) + ".png");
     lb.hidden = false; document.body.style.overflow = "hidden";
-    requestAnimationFrame(() => requestAnimationFrame(() => lb.classList.add("show")));
+    const fig = lb.querySelector(".lb-fig");
+    requestAnimationFrame(() => {
+      lb.classList.add("show");
+      if (from) {
+        const a = from.getBoundingClientRect(), b = fig.getBoundingClientRect();
+        const dx = (a.left + a.width/2) - (b.left + b.width/2), dy = (a.top + a.height/2) - (b.top + b.height/2), sc = a.width / b.width;
+        fig.animate([{transform:`translate(${dx}px,${dy}px) scale(${sc})`, opacity:1},{transform:"none", opacity:1}], {duration:620, easing:"cubic-bezier(.34,1.3,.64,1)"});
+      } else fig.animate([{transform:"scale(.88)",opacity:0},{transform:"none",opacity:1}], {duration:450, easing:"cubic-bezier(.22,1,.36,1)"});
+    });
   };
-  const closeLB = () => { if (lb.hidden) return false; lb.classList.remove("show"); setTimeout(() => { lb.hidden = true; if ($("#modal").hidden) document.body.style.overflow = ""; }, 350); return true; };
-  lb.addEventListener("click", ev => { if (ev.target === lb || ev.target.closest(".lb-close")) closeLB(); });
+  const closeLB = (keepScroll) => {
+    if (lb.hidden) return false;
+    lb.classList.remove("show");
+    lb.querySelector(".lb-fig").animate([{transform:"none",opacity:1},{transform:"scale(.92)",opacity:0}], {duration:300, easing:"cubic-bezier(.4,0,.6,1)", fill:"forwards"});
+    setTimeout(() => { lb.hidden = true; lb.querySelector(".lb-fig").getAnimations().forEach(a => a.cancel()); if ($("#modal").hidden && !keepScroll) document.body.style.overflow = ""; }, 320);
+    return true;
+  };
+  const openPeek = (id, tile) => {
+    const e = state.data[state.kind].find(x => x.id === id); if (!e) return;
+    lastTile = tile;
+    openLB(e.full || e.image, titleOf(e), tile.querySelector(".t-img"), e);
+  };
+  lb.addEventListener("click", ev => {
+    if (ev.target.closest("#lbMore")) { const id = peekId; closeLB(true); setTimeout(() => openModal(id, lastTile), 180); return; }
+    if (ev.target === lb || ev.target.closest(".lb-close")) closeLB();
+  });
   document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !closeLB()) closeModal(); });
 
   /* ---------- tabs / seg ---------- */
