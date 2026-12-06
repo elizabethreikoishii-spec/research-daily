@@ -349,7 +349,8 @@
   const stepPeek = d => { if (!busy && peekList.length > 1) { if (!R) setRest(); commit(d); } };
   const nudge = () => { if (nudged || peekList.length < 2 || !nb(1)) return; nudged = true; drawX(-46, 420); setTimeout(() => drawX(0, 520), 520); setTimeout(() => { if (!busy) setRest(); }, 1080); };
   lb.addEventListener("touchstart", e => {
-    if (busy || e.target.closest(".lb-bar") || e.touches.length > 1) { dragAxis = "none"; return; }
+    // ボタンを押すときは、前にスワイプした記録を消す（残っていると「詳しく見る」が押せなくなる）
+    if (busy || e.target.closest(".lb-bar") || e.touches.length > 1) { dragAxis = "none"; moved = false; delete lb.dataset.noclick; return; }
     dragAxis = null; moved = false; cdx = cdy = 0; sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
     if (!R) setRest();
   }, { passive: true });
