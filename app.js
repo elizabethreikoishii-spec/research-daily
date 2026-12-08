@@ -28,6 +28,7 @@
     if (h === "yugai") state.kind = "yugai";
     renderAll(false);
     loadVisual();
+    sharePill();
   };
 
   // VISUAL SCIENCE：図解データは別ファイル。最初に開いたときに1回だけ読み込む
@@ -126,11 +127,33 @@
       <h2 class="hero-title" ${isHero ? "" : 'id="mTitle"'}>${esc(titleOf(e))}</h2>
       <div class="meta">${cat}${its}${st}</div>
       ${sum}<div class="vs-slot" data-id="${e.id}">${vsHTML(e)}</div>${det}
-      ${link}
+      <div class="share-row">${link}<button class="share-add ${inDraft(e.id) ? "on" : ""}" data-share="${e.id}">${shareLabel(e.id)}</button></div>
       ${e.cite ? `<p class="cite">${esc(e.cite)}${e.doi ? `<br>doi: ${esc(e.doi)}` : ""}</p>` : ""}`;
   };
 
+  // 研究のおすそ分け：この端末の下書き（letter.html と共通）
+  const draftGet = () => { try { return JSON.parse(localStorage.getItem("letterDraft")) || { cards: [] }; } catch { return { cards: [] }; } };
+  const draftSet = d => { try { localStorage.setItem("letterDraft", JSON.stringify(d)); } catch {} };
+  const inDraft = id => (draftGet().cards || []).includes(id);
+  const shareLabel = id => inDraft(id) ? "✓ おすそ分けに入れました" : "＋ おすそ分けに入れる";
+  const sharePill = () => {
+    let p = $("#sharePill");
+    if (!p) { p = document.createElement("a"); p.id = "sharePill"; p.className = "share-pill"; p.href = "letter.html?new"; document.body.appendChild(p); }
+    const n = (draftGet().cards || []).length;
+    p.innerHTML = `<b>${n}</b>本をおすそ分けする<span aria-hidden="true">→</span>`;
+    p.hidden = !n;
+  };
+
   const bindBody = root => {
+    root.querySelectorAll(".share-add").forEach(b => b.addEventListener("click", () => {
+      const d = draftGet(); d.cards = d.cards || [];
+      const id = b.dataset.share;
+      if (d.cards.includes(id)) d.cards = d.cards.filter(x => x !== id);
+      else { if (d.cards.length >= 6) { alert("おすそ分けに入れられるのは6本までです"); return; } d.cards.push(id); }
+      draftSet(d);
+      document.querySelectorAll(`.share-add[data-share="${id}"]`).forEach(x => { x.classList.toggle("on", inDraft(id)); x.textContent = shareLabel(id); });
+      sharePill();
+    }));
     root.querySelectorAll(".more").forEach(b => b.addEventListener("click", () => {
       const open = b.getAttribute("aria-expanded") !== "true";
       b.setAttribute("aria-expanded", open);

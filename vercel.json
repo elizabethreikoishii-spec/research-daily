@@ -1,11 +1,36 @@
 {
   "functions": {
-    "api/notify.js": { "includeFiles": "data/*.json" }
+    "api/notify.js": {
+      "includeFiles": "data/*.json"
+    },
+    "api/letter.js": {
+      "includeFiles": "data/*.json"
+    },
+    "api/l.js": {
+      "includeFiles": "{letter.html,data/*.json}"
+    }
   },
   "crons": [
-    { "path": "/api/notify", "schedule": "0 1 * * *" }
+    {
+      "path": "/api/notify",
+      "schedule": "0 1 * * *"
+    }
   ],
   "headers": [
-    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/l/:id",
+      "destination": "/api/l?id=:id"
+    }
   ]
 }

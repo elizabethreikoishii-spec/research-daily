@@ -537,3 +537,12 @@ body[data-kind="seiyu"] .m-flip .face{box-shadow:0 20px 40px -20px rgba(30,20,80
 .vz-arts.n2:has(.sci),.vz-arts.n3:has(.sci){gap:4%;align-items:center}
 .vz-arts.n2:has(.sci) .vz-art,.vz-arts.n3:has(.sci) .vz-art{margin-left:0!important;flex:1 1 0;min-width:0;width:auto;max-height:100%;object-fit:contain}
 .vz-arts.big:has(.sci){padding:6% 4%;box-sizing:border-box}
+
+/* ===== 研究のおすそ分け ===== */
+.share-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.share-add{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--accent) 55%,transparent);background:transparent;color:var(--accent);font-weight:700;font-size:.88rem}
+.share-add.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.share-pill{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;
+  background:var(--grad);color:#fff;font-weight:700;font-size:.92rem;text-decoration:none;box-shadow:0 14px 30px -12px var(--g2);white-space:nowrap}
+.share-pill b{font-family:"Inter";font-size:1.05rem}
+.share-pill[hidden]{display:none}
