@@ -37,30 +37,84 @@
     const mid = h.layout === "change"
       ? `<div class="vz-mid arrow" aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M2 12h30M24 4l9 8-9 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`
       : `<div class="vz-mid line" aria-hidden="true"></div>`;
-    return `<div class="vz-stage pair ${h.layout === "change" ? "change" : "compare"}" style="--a:${soft(its[0].tint, .9)};--b:${soft(its[1].tint, .9)}">${col(its[0], 0)}${mid}${col(its[1], 1)}</div>`;
+    return `<div class="vz-stage pair ${h.layout === "change" ? "change" : "compare"} ${h.style === "open" ? "open" : ""}" style="--a:${soft(its[0].tint, .9)};--b:${soft(its[1].tint, .9)}">${col(its[0], 0)}${mid}${col(its[1], 1)}</div>`;
   };
 
-  // bars：実際の数値だけで描く棒グラフ。基準線（ref）を引ける
+  // bars：実際の数値だけで描く棒グラフ。
+  //  ・正の値は右へ、負の値はゼロの線から左へ（マイナスがあるときは中央にゼロ線）
+  //  ・value に [下, 上] を入れると幅（範囲）として描く
+  //  ・ref で基準線を引ける。異なる単位・評価項目は1つのグラフに混ぜない（作る側の決まり）
   const bars = b => {
-    const items = (b.items || []).filter(x => isFinite(+x.value));
+    const val = x => Array.isArray(x.value) ? x.value.map(Number) : [Math.min(0, +x.value), Math.max(0, +x.value)];
+    const items = (b.items || []).filter(x => (Array.isArray(x.value) ? x.value.every(v => isFinite(+v)) : isFinite(+x.value)));
     if (items.length < 2) return "";
-    // マイナスの値（例：記憶の点数が下がった）は、棒の長さを絶対値で描き、色を変える
-    const max = Math.max(...items.map(x => Math.abs(+x.value)), b.ref ? Math.abs(+b.ref.value) : 0) || 1;
-    const refPos = b.ref && isFinite(+b.ref.value) ? (+b.ref.value / max) * 100 : null;
-    return `<div class="vz-bars">
-      ${b.title ? `<div class="vz-btitle">${esc(b.title)}${b.unit ? `<small>単位：${esc(b.unit)}</small>` : ""}</div>` : ""}
+    const lo = Math.min(0, ...items.map(x => val(x)[0])), hi = Math.max(0, ...items.map(x => val(x)[1]), b.ref ? +b.ref.value : 0);
+    const span = (hi - lo) || 1, P = v => ((v - lo) / span) * 100, zero = P(0);
+    const hasNeg = lo < 0;
+    return `<div class="vz-bars ${hasNeg ? "div" : ""}">
+      ${b.title ? `<div class="vz-btitle">${esc(b.title)}${b.unit ? `<small>${esc(b.unit)}</small>` : ""}</div>` : ""}
       <div class="vz-bgrid">${items.map(x => {
-        const ctl = x.role === "control";
-        const w = Math.max(2.5, (Math.abs(+x.value) / max) * 100);
-        return `<div class="vz-brow ${x.role || ""} ${+x.value < 0 ? "neg" : ""}" style="--t:${ctl ? TINT.slate : tint(x.tint || b.tint)}">
+        const ctl = x.role === "control", [v0, v1] = val(x), rng = Array.isArray(x.value);
+        const left = P(rng ? v0 : Math.min(v0, v1)), width = Math.max(1.6, P(rng ? v1 : Math.max(v0, v1)) - left);
+        return `<div class="vz-brow ${x.role || ""} ${!rng && +x.value < 0 ? "neg" : ""} ${rng ? "rng" : ""}" style="--t:${ctl ? TINT.slate : tint(x.tint || b.tint)}">
           <div class="vz-blabel">${x.art ? art(x.art, ctl ? "slate" : (x.tint || b.tint), "tiny") : ""}<span>${esc(x.label)}</span></div>
-          <div class="vz-btrack"><i style="width:${w}%"></i>${refPos != null ? `<b style="left:${refPos}%"></b>` : ""}</div>
-          <div class="vz-bval">${esc(x.display ?? x.value)}</div>
+          <div class="vz-btrack">${hasNeg ? `<em style="left:${zero}%"></em>` : ""}<i style="left:${left}%;width:${width}%"></i>${b.ref ? `<b style="left:${P(+b.ref.value)}%"></b>` : ""}</div>
+          <div class="vz-bval">${esc(x.display ?? (rng ? x.value.join("〜") : x.value))}</div>
         </div>`; }).join("")}</div>
-      ${refPos != null ? `<div class="vz-bref"><span></span>${esc(b.ref.label)}</div>` : ""}
+      ${hasNeg && b.axis ? `<div class="vz-baxis"><span>← ${esc(b.axis[0])}</span><span>${esc(b.axis[1])} →</span></div>` : ""}
+      ${b.ref ? `<div class="vz-bref"><span></span>${esc(b.ref.label)}</div>` : ""}
       ${b.note ? `<p class="vz-note">${esc(b.note)}</p>` : ""}
     </div>`;
   };
+
+  // bodymap：人体のシルエットに、測った場所・項目を番号で置く（イラストが情報を持つ）
+  // 人体シルエット（illus.js の body）上の位置（%）
+  const BODY = { head: [50, 13], brain: [50, 10], eye: [46, 14], mouth: [50, 20], neck: [50, 26], lung: [44, 36], heart: [53, 37], chest: [50, 35], liver: [44, 43], stomach: [56, 43], kidney: [50, 47], gut: [50, 52], waist: [50, 50], abdomen: [50, 52], arm: [68, 46], hand: [73, 64], skin: [33, 46], blood: [32, 40], hip: [50, 62], leg: [55, 84], bone: [45, 84], uterus: [50, 58], whole: [50, 50] };
+  const bodymap = m => {
+    const pts = (m.points || []).slice(0, 6);
+    return `<div class="vz-body">
+      <div class="vz-bfig">${art("body", m.tint || "slate", "fig")}${pts.some(p => p.at === "whole") ? `<span class="vz-bwhole"></span>` : ""}${(() => { let w = 0; return pts.map((p, i) => { const [x, y] = p.at === "whole" ? [88, 12 + (w++) * 13] : (BODY[p.at] || BODY.whole); return `<span class="vz-bdot ${p.at === "whole" ? "whole" : ""}" style="left:${x}%;top:${y}%;--t:${tint(p.tint || m.tint || "rose")}">${i + 1}</span>`; }).join(""); })()}</div>
+      <ol class="vz-blist">${pts.map((p, i) => `<li style="--t:${tint(p.tint || m.tint || "rose")}"><span class="n">${i + 1}</span><div><b>${esc(p.label)}</b>${p.at === "whole" ? `<small class="w">全身の指標</small>` : ""}${p.value ? `<em>${esc(p.value)}</em>` : ""}${p.note ? `<small>${esc(p.note)}</small>` : ""}</div></li>`).join("")}</ol>
+    </div>`;
+  };
+
+  // cellmap：細胞のどこで何が観察されたか（observed=実線、proposed=点線）
+  const CELLPOS = { membrane: [10, 50], nucleus: [52, 50], dna: [52, 50], mitochondria: [33, 33], cytoplasm: [70, 70], surface: [86, 30], protein: [72, 34], outside: [96, 92] };
+  const cellmap = m => {
+    const pts = (m.points || []).slice(0, 5);
+    return `<div class="vz-cellmap">
+      <div class="vz-cfig">${art(m.art || "cell", m.tint || null, "fig")}${pts.map((p, i) => { const [x, y] = CELLPOS[p.at] || CELLPOS.cytoplasm; return `<span class="vz-bdot ${p.status === "proposed" ? "maybe" : ""}" style="left:${x}%;top:${y}%;--t:${tint(p.tint || "blue")}">${i + 1}</span>`; }).join("")}</div>
+      <ol class="vz-blist">${pts.map((p, i) => `<li class="${p.status === "proposed" ? "maybe" : ""}" style="--t:${tint(p.tint || "blue")}"><span class="n">${i + 1}</span><div><b>${esc(p.label)}</b>${p.note ? `<small>${esc(p.note)}</small>` : ""}</div></li>`).join("")}</ol>
+      ${pts.some(p => p.status === "proposed") ? `<div class="vz-legend"><span class="ok"><i></i>実験で観察された</span><span class="maybe"><i></i>論文が考えている可能性</span></div>` : ""}
+    </div>`;
+  };
+
+  // pathway：遺伝子の発現・経路の変化。↑↓は論文に向きが書かれているときだけ
+  const pathway = m => `<div class="vz-path">
+      ${m.title ? `<div class="vz-btitle">${esc(m.title)}</div>` : ""}
+      ${m.art ? art(m.art, m.tint || null, "small left") : ""}
+      <div class="vz-chips">${(m.items || []).map(x => `<span class="vz-chip ${x.status === "proposed" ? "maybe" : ""} ${x.change || ""}">${x.change === "up" ? "<i>↑</i>" : x.change === "down" ? "<i>↓</i>" : x.change === "changed" ? "<i>↕</i>" : ""}${esc(x.name)}</span>`).join("")}</div>
+      ${m.note ? `<p class="vz-note">${esc(m.note)}</p>` : ""}
+    </div>`;
+
+  // conditions：条件ごとの結果（濃さ・時間など）。何を測ったかを必ず添える
+  const conditions = c => `<div class="vz-cond">
+      ${c.title ? `<div class="vz-btitle">${esc(c.title)}${c.measure ? `<small>${esc(c.measure)}</small>` : ""}</div>` : ""}
+      <div class="vz-crow">${(c.items || []).map(x => `<div class="vz-citem" style="--t:${tint(x.tint || c.tint || "blue")}">${x.art ? art(x.art, x.tint || null, "small") : ""}<small>${esc(x.condition)}</small><b>${esc(x.value)}</b>${x.label ? `<span>${esc(x.label)}</span>` : ""}</div>`).join("")}</div>
+      ${c.note ? `<p class="vz-note">${esc(c.note)}</p>` : ""}
+    </div>`;
+
+  // scene：大きな1枚のイラストに、観察されたことを番号で書き添える
+  const scene = s => `<div class="vz-scene">
+      <div class="vz-sfig">${art(s.art, s.tint || null, "fig")}${(s.points || []).map((p, i) => `<span class="vz-bdot ${p.status === "proposed" ? "maybe" : ""}" style="left:${(p.x ?? 50)}%;top:${(p.y ?? 50)}%;--t:${tint(p.tint || s.tint || "rose")}">${i + 1}</span>`).join("")}</div>
+      <ol class="vz-blist">${(s.points || []).map((p, i) => `<li class="${p.status === "proposed" ? "maybe" : ""}" style="--t:${tint(p.tint || s.tint || "rose")}"><span class="n">${i + 1}</span><div><b>${esc(p.label)}</b>${p.value ? `<em>${esc(p.value)}</em>` : ""}${p.note ? `<small>${esc(p.note)}</small>` : ""}</div></li>`).join("")}</ol>
+    </div>`;
+
+  // bignum：文字主体。1つの数をとても大きく（箱なし）
+  const bignum = n => `<div class="vz-big" style="--t:${tint(n.tint || "violet")}">
+      ${n.art ? art(n.art, n.tint || null, "mid") : ""}
+      <div><b>${esc(n.value)}</b><span>${esc(n.label)}</span>${n.context ? `<small>${esc(n.context)}</small>` : ""}</div>
+    </div>`;
 
   // ranking：数値が無く、順番だけ分かるときの並び（棒の長さは使わない）
   const ranking = r => `<div class="vz-rank">
@@ -138,11 +192,11 @@
   // scale：研究の規模（小さく横一列）
   const scale = s => `<div class="vz-scale">${(s.items || []).map(x => `<div><b>${esc(x.value)}</b><span>${esc(x.label)}</span></div>`).join("")}</div>`;
 
-  const PART = { pair, bars, ranking, route, cohort, review, mechanism, explainer, method, highlight, scale };
+  const PART = { pair, bars, ranking, route, cohort, review, mechanism, explainer, method, highlight, scale, bodymap, cellmap, pathway, conditions, scene, bignum };
   const part = b => (b && PART[b.kind] ? PART[b.kind](b) : "");
 
   const renderV2 = (v, e) => {
-    const hero = part(v.hero);
+    const hero = part(v.hero) && `<div class="vz-hero k-${esc(v.hero.kind)}">${part(v.hero)}</div>`;
     if (!hero) return "";
     const more = (v.blocks || []).map(part).filter(Boolean).map(h => `<div class="vz-sec">${h}</div>`).join("");
     const src = [e && e.cite ? e.cite.split(")")[0] + ")" : "", v.source === "本文" ? "論文本文に基づく図解イメージ" : "要旨（Abstract）に基づく図解イメージ"].filter(Boolean).join("／");

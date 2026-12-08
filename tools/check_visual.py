@@ -15,7 +15,7 @@ cards = {e["id"]: e for f in ("seiyu.json", "yugai.json") for e in json.load(ope
 js = open(os.path.join(R, "illus.js")).read()
 ARTS = set(re.findall(r"\bA\.(\w+) = ", js))
 TINTS = {"teal", "blue", "violet", "amber", "rose", "coral", "olive", "brown", "slate", "sea"}
-KINDS = {"pair", "bars", "ranking", "route", "cohort", "review", "mechanism", "explainer", "method", "highlight", "scale"}
+KINDS = {"pair", "bars", "ranking", "route", "cohort", "review", "mechanism", "explainer", "method", "highlight", "scale", "bodymap", "cellmap", "pathway", "conditions", "scene", "bignum"}
 TYPES = {"compare", "change", "metric", "design", "review", "route", "mechanism"}
 EVI = {"試験管", "動物", "人", "まとめ", "測定"}
 LIM = {"headline": 34, "label": 16, "sub": 22, "valueNote": 14, "heroNote": 120, "caution": 90}
@@ -36,13 +36,14 @@ for vid, v in vis.items():
     if v.get("evidence") not in EVI: P(f"evidence が不明 {v.get('evidence')}")
     if not v.get("hero") or v["hero"].get("kind") not in KINDS: P("hero が無いか不明な部品")
     if len(v.get("blocks", [])) > 3: P("補助ブロックが3個を超えている")
+    if not v.get("editorial", {}).get("finding"): P("editorial.finding（一番の発見）が無い")
     for b in [v.get("hero", {})] + v.get("blocks", []):
         if b.get("kind") not in KINDS: P(f"不明な部品 {b.get('kind')}")
         if b.get("kind") == "route" and len(b.get("steps", [])) > 4: P("route の段が4つを超えている")
         if b.get("kind") == "mechanism" and len(b.get("confirmed", [])) + len(b.get("proposed", [])) > 3: P("mechanism の項目が多すぎる（3つまで）")
         if b.get("kind") == "bars":
             for it in b.get("items", []):
-                try: float(it.get("value"))
+                try: [float(x) for x in (it.get("value") if isinstance(it.get("value"), list) else [it.get("value")])]
                 except Exception: P(f"bars の value が数値でない: {it.get('label')}")
     flat = []; walk(v, "", flat)
     for path, val in flat:
@@ -54,8 +55,8 @@ for vid, v in vis.items():
     # 数字の出どころ
     e = cards.get(vid, {})
     corpus = norm(" ".join(str(e.get(k, "")) for k in ("search", "summary", "detail", "title", "cite")) + " " + abst.get(vid, ""))
-    texts = [val for p_, val in flat if isinstance(val, str) and not p_.split(".")[-1].startswith("art") and p_.split(".")[-1] not in ("tint", "kind", "type", "layout", "relation", "role", "v", "source", "evidence")]
-    texts += [str(val) for p_, val in flat if isinstance(val, (int, float)) and not isinstance(val, bool) and p_.split(".")[-1] == "value"]
+    texts = [val for p_, val in flat if isinstance(val, str) and not p_.split(".")[-1].startswith("art") and p_.split(".")[-1] not in ("tint", "kind", "type", "layout", "relation", "role", "v", "source", "evidence", "x", "y", "at", "status", "style", "change", "checked")]
+    texts += [str(val) for p_, val in flat if isinstance(val, (int, float)) and not isinstance(val, bool) and (p_.split(".")[-1] == "value" or p_.split(".")[-1].startswith("value["))]
     for t in texts:
         for n in NUM.findall(norm(t)):
             n2 = n.rstrip(".")
