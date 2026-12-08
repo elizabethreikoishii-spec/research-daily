@@ -3008,22 +3008,22 @@
    ],
    "feature": "灰緑の細長い葉と、長い花茎の先の紫の花穂",
    "file": "assets/sci/lavender.svg",
-   "ratio": 0.591,
-   "bytes": 45223,
+   "ratio": 0.713,
+   "bytes": 157376,
    "replaces": "lavender",
    "anchors": null,
    "part": "花穂",
    "source": {
     "collection": "ELIGŌ 科学イラスト",
     "collectionUrl": "",
-    "original": "tools/sci/eligo/plants.py",
+    "original": "tools/sci/organic/plants.js",
     "originalName": "plant-lavender",
     "author": "ELIGŌ（Daily Research）",
     "authorUrl": "",
     "license": "オリジナル",
     "licenseUrl": ""
    },
-   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
   },
   {
    "id": "thyme",
@@ -3181,22 +3181,22 @@
    ],
    "feature": "紫がかった四角い茎に、鋸歯と目立つ葉脈のある葉が対生。先に淡い紫の花穂",
    "file": "assets/sci/peppermint.svg",
-   "ratio": 0.585,
-   "bytes": 115042,
+   "ratio": 0.564,
+   "bytes": 117263,
    "replaces": "mint",
    "anchors": null,
    "part": "葉",
    "source": {
     "collection": "ELIGŌ 科学イラスト",
     "collectionUrl": "",
-    "original": "tools/sci/eligo/plants.py",
+    "original": "tools/sci/organic/plants.js",
     "originalName": "plant-peppermint",
     "author": "ELIGŌ（Daily Research）",
     "authorUrl": "",
     "license": "オリジナル",
     "licenseUrl": ""
    },
-   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
   },
   {
    "id": "rosemary",
@@ -3214,22 +3214,22 @@
    ],
    "feature": "木質の茎に、裏が白っぽい針状の葉が密につき、淡い青の小花",
    "file": "assets/sci/rosemary.svg",
-   "ratio": 0.619,
-   "bytes": 182639,
+   "ratio": 0.77,
+   "bytes": 293897,
    "replaces": "rosemary",
    "anchors": null,
    "part": "葉",
    "source": {
     "collection": "ELIGŌ 科学イラスト",
     "collectionUrl": "",
-    "original": "tools/sci/eligo/plants.py",
+    "original": "tools/sci/organic/plants.js",
     "originalName": "plant-rosemary",
     "author": "ELIGŌ（Daily Research）",
     "authorUrl": "",
     "license": "オリジナル",
     "licenseUrl": ""
    },
-   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
   },
   {
    "id": "tea-tree",
@@ -3247,22 +3247,22 @@
    ],
    "feature": "細長い線形の葉が密につく枝と、白いブラシ状の花穂",
    "file": "assets/sci/tea-tree.svg",
-   "ratio": 0.766,
-   "bytes": 206175,
+   "ratio": 0.933,
+   "bytes": 272939,
    "replaces": null,
    "anchors": null,
    "part": "葉と枝先",
    "source": {
     "collection": "ELIGŌ 科学イラスト",
     "collectionUrl": "",
-    "original": "tools/sci/eligo/plants.py",
+    "original": "tools/sci/organic/plants.js",
     "originalName": "plant-tea-tree",
     "author": "ELIGŌ（Daily Research）",
     "authorUrl": "",
     "license": "オリジナル",
     "licenseUrl": ""
    },
-   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
   },
   {
    "id": "eucalyptus",
@@ -3280,22 +3280,22 @@
    ],
    "feature": "赤みのある葉柄から垂れ下がる、鎌形で青緑の葉",
    "file": "assets/sci/eucalyptus.svg",
-   "ratio": 1.336,
-   "bytes": 26862,
+   "ratio": 0.724,
+   "bytes": 54623,
    "replaces": null,
    "anchors": null,
    "part": "葉",
    "source": {
     "collection": "ELIGŌ 科学イラスト",
     "collectionUrl": "",
-    "original": "tools/sci/eligo/plants.py",
+    "original": "tools/sci/organic/plants.js",
     "originalName": "plant-eucalyptus",
     "author": "ELIGŌ（Daily Research）",
     "authorUrl": "",
     "license": "オリジナル",
     "licenseUrl": ""
    },
-   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
   },
   {
    "id": "patchouli",

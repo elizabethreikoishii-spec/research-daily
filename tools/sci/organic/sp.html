@@ -1,0 +1,9 @@
+<html><head><meta charset=utf-8><style>body{margin:8px;font:13px sans-serif}#out{display:flex;flex-wrap:wrap;gap:8px}.c{border:1px solid #eee;text-align:center}.c svg{width:380px;height:380px;display:block}.s svg{width:56px;height:56px;display:inline-block}</style></head><body><canvas id=c width=200 height=200 style="display:none"></canvas><div id=out></div>
+<script type=module>
+const q=new URLSearchParams(location.search); const M=await import('./'+q.get('m')+'.js'); const {P}=await import('./organic.js');
+P.setup(document.getElementById('c')); let h=''; window.SVGS={};
+try{ for (const k of q.get('k').split(',')){ P.project.clear(); const g=new P.Group(M[k]().filter(Boolean)); const b=g.bounds.expand(4);
+ let s=P.project.exportSVG({asString:true}).replace(/<svg([^>]*?)width="[^"]*"([^>]*?)height="[^"]*"/,'<svg$1$2').replace(' viewBox="0,0,200,200"','').replace('<svg',`<svg viewBox="${b.x.toFixed(1)} ${b.y.toFixed(1)} ${b.width.toFixed(1)} ${b.height.toFixed(1)}"`);
+ window.SVGS[k]=s; h+=`<div class=c>${s}<div class=s>${k} ${s}</div></div>`; }
+ document.getElementById('out').innerHTML=h; window.OUT='ok'; }catch(e){window.OUT='ERR '+e.stack}
+</script></body></html>

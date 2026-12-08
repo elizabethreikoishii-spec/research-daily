@@ -248,6 +248,6 @@ RECOLOR = {
     "rbc": {8: "#e27488"}, "intestine": {347: "#e38393"}, "lung": {340: "#f6c3af", 50: "#fbe7ab", 190: "#a3ddcc"},
     "lemon": {48: "#f9d65a", 35: "#d38e68"}, "dish": {197: "#62b5c9", 57: "#f8d897", 28: "#f2a377", 345: "#e27488"},
     "tube": {192: "#62b5c9", 45: "#f5c374"},
-    "lavender": {264: "#9b6fd0", 103: "#72c2a5"}, "clove": {24: "#d38e68"},
+    "clove": {24: "#d38e68"},
 }
-KEEP_COLOR = {"dna", "clove", "thyme", "clove-whole", "thyme-whole"}   # clove＝乾燥したつぼみの茶色が見分けに必要   # 塗り替えない素材
+KEEP_COLOR = {"dna", "clove", "thyme", "clove-whole", "thyme-whole", "lavender", "peppermint", "rosemary", "tea-tree", "eucalyptus"}   # clove＝乾燥したつぼみの茶色が見分けに必要   # 塗り替えない素材
