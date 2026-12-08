@@ -95,15 +95,13 @@ const DR = { outer: '#f7aecb', mid: '#f391b8', inner: '#ec79a5', deep: '#d0507f'
 function drPetal(c, a0, hw, r0, R, sq, rot, col, r) {
   const pts = [], ph = r() * 6.28, n = 30;
   const P = (ang, rad) => { const x = Math.cos(ang) * rad, y = Math.sin(ang) * rad * sq; return [c[0] + x * Math.cos(rot) - y * Math.sin(rot), c[1] + x * Math.sin(rot) + y * Math.cos(rot)]; };
-  // 外形を1本の連続した曲線で作る：付け根の点から、肩を丸く回って外の縁へ（直線の辺を作らない）
-  const M = 64;
-  for (let i = 0; i <= M; i++) {
-    const v = -1 + 2 * i / M, ang = a0 + v * hw;
-    const u = (v + 1) / 2;
-    const notch = 1 - .07 * Math.exp(-Math.pow((u - .5) / .09, 2)), ruff = 1 + .03 * Math.sin(u * 9 + ph);
-    const shoulder = Math.pow(Math.max(0, 1 - Math.pow(Math.abs(v), 3)), .32);
-    pts.push(P(ang, r0 + (R * notch * ruff - r0) * shoulder));
-  }
+  // 側面はまっすぐにせず、外へふくらむ曲線にする
+  const side = (from, to, sgn) => { for (let i = 0; i <= 8; i++) { const u = i / 8; pts.push(P(a0 + sgn * (hw * .45 + (hw - hw * .45) * Math.pow(u, .7)) * (from < to ? 1 : 1), r0 + (R * .9 - r0) * u)); } };
+  pts.push(P(a0 - hw * .45, r0));
+  for (let i = 1; i <= 7; i++) { const u = i / 8; pts.push(P(a0 - (hw * .45 + hw * .55 * Math.pow(u, .6)), r0 + (R * .88 - r0) * u)); }
+  for (let i = 0; i <= n; i++) { const u = i / n, ang = a0 - hw + 2 * hw * u; const notch = 1 - .07 * Math.exp(-Math.pow((u - .5) / .09, 2)); const ruff = 1 + .03 * Math.sin(u * 9 + ph); pts.push(P(ang, R * notch * ruff * (.9 + .1 * Math.sin(Math.PI * u)))); }
+  for (let i = 7; i >= 1; i--) { const u = i / 8; pts.push(P(a0 + (hw * .45 + hw * .55 * Math.pow(u, .6)), r0 + (R * .88 - r0) * u)); }
+  pts.push(P(a0 + hw * .45, r0));
   const p = shape(pts, col);
   const out = [p];
   // 付け根側を暗く（重なりの奥）、外の縁を明るく（反り返り）
