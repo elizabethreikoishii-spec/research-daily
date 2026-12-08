@@ -140,7 +140,7 @@ ITEMS = [
 
     # --- ELIGŌ オリジナルの植物（精油の原料）。tools/sci/eligo/plants.py で描画 ---
     ("eligo:plant-lavender", "lavender", "ラベンダー", ["真正ラベンダー", "Lavandula angustifolia"], "plant", ["精油の原料", "シソ科", "花"], "灰緑の細長い葉と、長い花茎の先の紫の花穂", "lavender", None),
-    ("eligo:plant-thyme", "thyme", "タイム", ["タチジャコウソウ", "Thymus vulgaris"], "plant", ["精油の原料", "シソ科", "葉"], "細い木質の枝に小さな楕円の葉が対生し、枝先に淡いピンクの小花", "thyme", None),
+    ("eligo:plant-thyme", "thyme", "タイム", ["タチジャコウソウ", "Thymus vulgaris"], "plant", ["精油の原料", "シソ科", "葉"], "細い茎が上へ枝分かれし、先のとがった小さな卵形の葉が対生。節と枝先に葉が集まる", "thyme", None),
     ("eligo:plant-clove", "clove", "クローブ", ["チョウジ", "丁子", "Syzygium aromaticum"], "plant", ["精油の原料", "フトモモ科", "つぼみ", "スパイス"], "乾燥した花のつぼみ。細長い花托の先に4枚のがくと、丸い花びらの頭（釘の形）", "clove", None),
     ("eligo:plant-peppermint", "peppermint", "ペパーミント", ["西洋ハッカ", "ミント", "Mentha × piperita"], "plant", ["精油の原料", "シソ科", "葉"], "紫がかった四角い茎に、鋸歯と目立つ葉脈のある葉が対生。先に淡い紫の花穂", "mint", None),
     ("eligo:plant-rosemary", "rosemary", "ローズマリー", ["マンネンロウ", "Salvia rosmarinus"], "plant", ["精油の原料", "シソ科", "葉"], "木質の茎に、裏が白っぽい針状の葉が密につき、淡い青の小花", "rosemary", None),
@@ -246,6 +246,6 @@ RECOLOR = {
     "rbc": {8: "#e27488"}, "intestine": {347: "#e38393"}, "lung": {340: "#f6c3af", 50: "#fbe7ab", 190: "#a3ddcc"},
     "lemon": {48: "#f9d65a", 35: "#d38e68"}, "dish": {197: "#62b5c9", 57: "#f8d897", 28: "#f2a377", 345: "#e27488"},
     "tube": {192: "#62b5c9", 45: "#f5c374"},
-    "lavender": {264: "#9b6fd0", 103: "#72c2a5"}, "thyme": {103: "#72c2a5", 29: "#b0697e", 320: "#e27488"}, "clove": {24: "#d38e68"},
+    "lavender": {264: "#9b6fd0", 103: "#72c2a5"}, "thyme": {100: "#72c2a5", 140: "#72c2a5", 30: "#b0697e"}, "clove": {24: "#d38e68"},
 }
-KEEP_COLOR = {"dna"}   # 塗り替えない素材
+KEEP_COLOR = {"dna", "clove"}   # clove＝乾燥したつぼみの茶色が見分けに必要   # 塗り替えない素材

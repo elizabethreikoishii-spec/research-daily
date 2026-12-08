@@ -42,58 +42,88 @@ def lavender():
                 o.append(f'<ellipse cx="{f(px)}" cy="{f(py)}" rx="{f(size * .62)}" ry="{f(size)}" transform="rotate({f(ang)} {f(px)} {f(py)})" fill="{col}" stroke="{OUT}" stroke-width="{OW * .55}"/>')
     return svg("".join(o), "ラベンダー")
 
-# ---------- 2. タイム：細い木質の枝と、小さな楕円の葉（精油＝葉と花のついた枝先） ----------
+# ---------- 2. タイム：細い茎が上へ何本も枝分かれし、先のとがった小さな卵形の葉が対生。節と枝先に葉が集まる（精油＝葉と枝先） ----------
 def thyme():
     o = []; rnd = random.Random(7)
-    FL = tone("#d9a0c6", .18, .35)
-    branches = [[(100, 190), (96, 150), (76, 108), (52, 64)], [(100, 190), (106, 146), (126, 104), (150, 62)], [(99, 168), (94, 132), (102, 86), (98, 34)], [(98, 176), (82, 150), (62, 132), (36, 112)], [(102, 176), (120, 156), (142, 140), (166, 124)]]
-    for br in branches: o.append(stem(br, 2.2, WOOD, k=.45))
-    for br in branches:
-        # 枝に沿って対生の小さな葉
-        for i in range(1, 19):
-            t = i / 19
-            seg = min(len(br) - 2, int(t * (len(br) - 1))); lt = t * (len(br) - 1) - seg
+    STM = tone("#7fae5a", .22, .35); LF = tone("#6aa88a", .2, .4)
+    # 根元は少し木質で、上にいくほど若い緑の細い茎
+    main = [(100, 192), (99, 160), (97, 128), (96, 92), (98, 54), (100, 22)]
+    branches = [main,
+                [(99, 170), (88, 140), (78, 106), (70, 72), (64, 44)],
+                [(99, 166), (110, 138), (122, 108), (132, 78), (140, 52)],
+                [(97, 128), (84, 112), (68, 98), (54, 86)],
+                [(97, 120), (112, 104), (128, 90), (146, 80)],
+                [(98, 96), (108, 80), (114, 62)]]
+    o.append(stem([(100, 192), (99, 176), (99, 160)], 2.6, tone("#8a6a4c")))
+    for br in branches: o.append(stem(br, 1.5, STM, k=.45))
+    def pair(p, ang, size, kseed):
+        out = []
+        for side in (-1, 1):
+            a = ang + side * (1.05 + rnd.uniform(-.12, .12))
+            s, _ = leaf(p, a, size, size * .3, "lanceolate", LF, midrib=True)
+            out.append(s)
+        return out
+    for bi, br in enumerate(branches):
+        n = 7 if bi == 0 else 5
+        for i in range(1, n + 1):
+            t_ = i / (n + .5)
+            seg = min(len(br) - 2, int(t_ * (len(br) - 1))); lt = t_ * (len(br) - 1) - seg
             p0, p1 = br[seg], br[seg + 1]
             p = (p0[0] + (p1[0] - p0[0]) * lt, p0[1] + (p1[1] - p0[1]) * lt)
             ang = math.atan2(p1[1] - p0[1], p1[0] - p0[0])
-            for side in (-1, 1):
-                a = ang + side * (0.9 + rnd.uniform(-.15, .15))
-                s, _ = leaf(p, a, 12 - 4 * t, 3.6 - 1 * t, "elliptic", LEAF, midrib=True)
-                o.append(s)
-        tip = br[-1]
-        for j in range(4):
-            c = (tip[0] + rnd.uniform(-5, 5), tip[1] + rnd.uniform(-6, 3))
-            o.append(_flower_small(c, 5.4, FL, "#fff4f9", 4, rnd.uniform(0, 3), j))
+            o += pair(p, ang, 12.5 - 3 * t_, i)
+            if i % 2 == 0: o += pair((p[0] + math.cos(ang) * 2, p[1] + math.sin(ang) * 2), ang, 7, i + 50)   # 節に小さな葉の束
+        # 枝先：小さな葉が集まった房
+        tip = br[-1]; a0 = math.atan2(br[-1][1] - br[-2][1], br[-1][0] - br[-2][0])
+        for j, (da, sz) in enumerate([(0, 10), (.6, 9), (-.6, 9), (1.2, 7), (-1.2, 7)]):
+            s, _ = leaf(tip, a0 + da, sz, sz * .3, "lanceolate", LF, midrib=True)
+            o.append(s)
     return svg("".join(o), "タイム")
 
-# ---------- 3. クローブ：釘の形の乾燥したつぼみ（精油＝花蕾） ----------
+# ---------- 3. クローブ：乾燥した花のつぼみ。太く短い軸（花托）、王冠のように開く4枚のがく、真ん中の丸い頭（精油＝花蕾） ----------
+def _one_clove(base, a, L, seed):
+    """1本のクローブ。base＝軸の根元、a＝頭の向き。軸の長さは頭の直径の約3倍"""
+    o = []
+    ST = tone("#5e3422", .22, .25); SE = tone("#6e3d26", .2, .3); HD = tone("#b97a40", .2, .32)
+    dx, dy = math.cos(a), math.sin(a); nx, ny = -dy, dx
+    neck = (base[0] + dx * L, base[1] + dy * L)
+    # 軸：ほぼ同じ太さで、根元に向けて少し細く、先は丸い
+    Lp, Rp = [], []
+    for i in range(9):
+        t_ = i / 8; w = 2.4 + 4.4 * t_ ** 1.1      # 根元に向かって細くとがる
+        x, y = base[0] + dx * L * t_, base[1] + dy * L * t_
+        Lp.append((x + nx * w, y + ny * w)); Rp.append((x - nx * w, y - ny * w))
+    tail = (base[0] - dx * 2, base[1] - dy * 2)
+    body = Lp + Rp[::-1] + [tail]
+    o.append(path(smooth(body, True, .45), ST["base"]))
+    o.append(path(smooth(Rp + [(x - nx * 1, y - ny * 1) for x, y in [(base[0] + dx * L * t_, base[1] + dy * L * t_) for t_ in [i / 8 for i in range(8, -1, -1)]]], True, .45), ST["shade"]))
+    o.append(path(smooth([(base[0] + dx * L * t_ + nx * (2 + 1.4 * t_), base[1] + dy * L * t_ + ny * (2 + 1.4 * t_)) for t_ in [i / 8 for i in range(1, 8)]]), stroke=ST["light"], w=1.4, extra=' opacity=".55"'))
+    o.append(path(smooth(body, True, .45), stroke=OUT, w=OW))
+    # 4枚のがく（厚みのある三角。外側に開く）
+    for s in (-1.25, -.42, .42, 1.25):
+        root = (neck[0] + nx * s * 6, neck[1] + ny * s * 6)
+        tip = (neck[0] + nx * s * 13.5 + dx * 12, neck[1] + ny * s * 13.5 + dy * 12)
+        inner = (neck[0] + nx * s * 2.5 + dx * 4, neck[1] + ny * s * 2.5 + dy * 4)
+        mid_o = ((root[0] + tip[0]) / 2 + nx * s * 1.6 - dx * 1, (root[1] + tip[1]) / 2 + ny * s * 1.6 - dy * 1)
+        sp = [root, mid_o, tip, inner]
+        o.append(path(smooth(sp, True, .35), SE["shade"] if s > 0 else SE["base"], OUT, OW * .85))
+    # 丸い頭（花びらが重なって包む。重なりの線を2本）
+    hc = (neck[0] + dx * 15, neck[1] + dy * 15)
+    o.append(blob(hc, 12.5, HD, .05, seed=seed, n=11, sq=1., rotate=a))
+    for k in (-.35, .3):
+        p1 = (hc[0] + nx * 12 * k - dx * 10, hc[1] + ny * 12 * k - dy * 10); p2 = (hc[0] + nx * 12 * k + dx * 9, hc[1] + ny * 12 * k + dy * 9)
+        cc = (hc[0] + nx * 12 * (k + .25), hc[1] + ny * 12 * (k + .25))
+        o.append(path(f"M{f(p1[0])} {f(p1[1])}Q{f(cc[0])} {f(cc[1])} {f(p2[0])} {f(p2[1])}", stroke=HD["line"], w=DW * 1.3, extra=' opacity=".7"'))
+    return "".join(o)
+
 def clove():
     o = []
-    BR = tone("#8a4f2e", .22, .3); HEAD = tone("#b07a4c", .2, .35)
-    for k, (bx, by, a, L) in enumerate([(70, 178, -1.95, 120), (104, 182, -1.58, 132), (136, 176, -1.2, 118)]):
-        dx, dy = math.cos(a), math.sin(a); nx, ny = -dy, dx
-        top = (bx + dx * L, by + dy * L)
-        # 花托（釘の軸）：根元が細く、上で太くなる
-        pts = []
-        for i in range(13):
-            t = i / 12; w = 2.2 + 5.2 * t ** 1.7
-            pts.append((bx + dx * L * t * .82 + nx * w, by + dy * L * t * .82 + ny * w))
-        pts2 = [(bx + dx * L * (i / 12) * .82 - nx * (2.2 + 5.2 * (i / 12) ** 1.7), by + dy * L * (i / 12) * .82 - ny * (2.2 + 5.2 * (i / 12) ** 1.7)) for i in range(13)]
-        body = pts + pts2[::-1]
-        o.append(path(smooth(body, True), BR["base"]))
-        o.append(path(smooth(pts2 + [(bx + dx * L * t * .82, by + dy * L * t * .82) for t in [i / 12 for i in range(12, -1, -1)]], True), BR["shade"]))
-        o.append(path(smooth([(bx + dx * L * t * .82 + nx * (1.2 + 2.6 * t ** 1.7), by + dy * L * t * .82 + ny * (1.2 + 2.6 * t ** 1.7)) for t in [i / 12 for i in range(3, 12)]]), stroke=BR["light"], w=1.2, extra=' opacity=".6"'))
-        o.append(path(smooth(body, True), stroke=OUT, w=OW))
-        # 4枚のがく（三角）
-        cx, cy = bx + dx * L * .82, by + dy * L * .82
-        for s in (-1.15, -.4, .4, 1.15):
-            b1 = (cx + nx * s * 6.2, cy + ny * s * 6.2)
-            tipp = (cx + nx * s * 9.5 + dx * 10, cy + ny * s * 9.5 + dy * 10)
-            b2 = (cx + nx * (s * 6.2 + (2.6 if s > 0 else -2.6)) * .3, cy + ny * (s * 6.2 + (2.6 if s > 0 else -2.6)) * .3)
-            o.append(path(smooth([b1, ((b1[0] + tipp[0]) / 2 + nx * s, (b1[1] + tipp[1]) / 2 + ny * s), tipp, ((b2[0] + tipp[0]) / 2, (b2[1] + tipp[1]) / 2), b2], True, .3), BR["shade"] if s > 0 else BR["base"], OUT, OW * .8))
-        # 花びらが丸く包んだ頭
-        hc = (cx + dx * 9, cy + dy * 9)
-        o.append(blob(hc, 7.2, HEAD, .05, seed=30 + k, n=9, rotate=a + math.pi / 2))
+    # 4本を自然に重ねて置く（奥から順に）
+    # 頭の位置と向きを決め、軸はその反対側へ（頭どうしが重ならないように散らす）
+    for i, (head, a, L) in enumerate([((150, 46), .35, 40), ((52, 92), 2.85, 38), ((126, 112), -2.3, 42), ((74, 160), 3.05, 40)]):
+        dx, dy = math.cos(a), math.sin(a)
+        base = (head[0] - dx * (L + 15), head[1] - dy * (L + 15))
+        o.append(_one_clove(base, a, L, 30 + i))
     return svg("".join(o), "クローブ")
 
 # ---------- 4. ペパーミント：鋸歯のある対生の葉、目立つ葉脈、紫がかった四角い茎（精油＝葉） ----------
