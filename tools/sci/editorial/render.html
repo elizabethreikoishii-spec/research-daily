@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>エディトリアル画風のレンダラー（開発用）</title></head>
+<body style="margin:0;background:#fff">
+<script>
+/* 1つの「設計（spec）」から、3つの方式で絵を作る。乱数のシードは固定（同じ設計なら毎回同じ絵）。
+   spec = { size: 200, layers: [ { d, stroke?, fill:{kind,stops,x1,y1,x2,y2|cx,cy,r}, shade?:{color,angle,reach,amt},
+            grain, edge?:{angle,amt}, opacity, blend, seed } ] }
+   A: SVG のグラデーション＋色付きのノイズフィルター
+   B: SVG の形＋1粒ずつ生成した色付きの粒子
+   C: Canvas で画素ごとに色を選ぶ（隣り合う色を粒子で混ぜる「ディザ」）→ 透過PNG/WebP */
+const R = (seed) => { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+const hex = h => { h = h.replace("#", ""); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+function bboxOf(L, size) {  // パスの外接矩形（グラデーションの座標を形に合わせる）
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("viewBox", `0 0 ${size} ${size}`); s.style.position = "absolute"; s.style.width = size + "px";
+  const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", L.d); s.appendChild(p); document.body.appendChild(s);
+  const b = p.getBBox(); s.remove(); const pad = L.stroke ? L.stroke / 2 : 0;
+  return { x: b.x - pad, y: b.y - pad, w: b.width + pad * 2, h: b.height + pad * 2 };
+}
+// グラデーションの位置 t（0〜1）
+function gradT(f, b, x, y) {
+  const u = (x - b.x) / b.w, v = (y - b.y) / b.h;
+  if (f.kind === "rad") { const dx = (u - f.cx) * b.w, dy = (v - f.cy) * b.h; return Math.min(1, Math.hypot(dx, dy) / (f.r * Math.max(b.w, b.h))); }
+  const ex = f.x2 - f.x1, ey = f.y2 - f.y1; return Math.max(0, Math.min(1, ((u - f.x1) * ex + (v - f.y1) * ey) / (ex * ex + ey * ey)));
+}
+function dirT(angle, b, x, y) { const a = angle * Math.PI / 180, u = (x - b.x) / b.w - .5, v = (y - b.y) / b.h - .5; return Math.max(0, Math.min(1, .5 + (u * Math.cos(a) + v * Math.sin(a)) / 1.0)); }
+
+/* ---------- C：Canvas の色ディザ ---------- */
+function renderC(spec, scale) {
+  const S = spec.size, W = Math.round(S * scale);
+  const out = document.createElement("canvas"); out.width = out.height = W; const oc = out.getContext("2d");
+  spec.layers.forEach((L, li) => {
+    const rnd = R((L.seed || 1) * 7919 + li * 104729);
+    const b = bboxOf(L, S);
+    // 形のマスク
+    const m = document.createElement("canvas"); m.width = m.height = W; const mc = m.getContext("2d");
+    mc.scale(scale, scale); const P = new Path2D(L.d);
+    if (L.stroke) { mc.lineWidth = L.stroke; mc.lineCap = "round"; mc.lineJoin = "round"; mc.strokeStyle = "#fff"; mc.stroke(P); } else { mc.fillStyle = "#fff"; mc.fill(P); }
+    const md = mc.getImageData(0, 0, W, W).data;
+    // 輪郭からの距離のかわりに、ぼかしたマスク
+    let bd = null;
+    if (L.edge) { const bc = document.createElement("canvas"); bc.width = bc.height = W; const bx = bc.getContext("2d"); bx.filter = `blur(${(L.edge.r || 3) * scale}px)`; bx.drawImage(m, 0, 0); bd = bx.getImageData(0, 0, W, W).data; }
+    const lay = document.createElement("canvas"); lay.width = lay.height = W; const lc = lay.getContext("2d"); const img = lc.createImageData(W, W); const d = img.data;
+    const stops = L.fill.stops.map(([o, c]) => [o, hex(c)]);
+    const sh = L.shade ? hex(L.shade.color) : null;
+    const g = L.grain ?? .5;
+    for (let py = 0; py < W; py++) for (let px = 0; px < W; px++) {
+      const i = (py * W + px) * 4, a = md[i + 3]; if (!a) { rnd(); continue; }
+      const x = (px + .5) / scale, y = (py + .5) / scale;
+      const u1 = rnd(), u2 = rnd();
+      let t = gradT(L.fill, b, x, y);
+      // 色の境界で粒子が混ざる：t をノイズでゆらし、隣の色との間で「どちらかの色」を選ぶ
+      let k = 0; while (k < stops.length - 2 && t > stops[k + 1][0]) k++;
+      const [o0, c0] = stops[k], [o1, c1] = stops[k + 1];
+      const f = (o1 - o0) > 1e-6 ? Math.max(0, Math.min(1, (t - o0) / (o1 - o0))) : 0;
+      const fd = Math.max(0, Math.min(1, f + (u1 - .5) * g * 1.6));
+      let col = [0, 1, 2].map(j => c0[j] + (c1[j] - c0[j]) * (fd < .5 ? fd * .35 : .65 + fd * .35));
+      if (g > 0 && u2 < g * .55) col = (u1 < f) ? c1 : c0;            // 一部の画素は純色の粒子に
+      // 影：影の側ほど、濃い色（隣の色相）の粒子が増える
+      if (sh) {
+        const s = smooth(1 - (L.shade.reach || .5), 1, dirT(L.shade.angle ?? 45, b, x, y)) * (L.shade.amt ?? .8);
+        const mixc = s * .35;
+        col = col.map((v, j) => v + (sh[j] - v) * mixc);
+        if (rnd() < s * .7) col = sh.map((v, j) => v * .85 + col[j] * .15);
+      } else rnd();
+      let alpha = a;
+      if (bd) {  // 輪郭が粒子になって消える（指定した向きの側だけ）
+        const e = bd[i + 3] / 255, side = dirT(L.edge.angle ?? 45, b, x, y);
+        const zone = smooth(.45, .75, side) * (L.edge.amt ?? 1);
+        const keep = smooth(.5, .92, e);
+        if (rnd() > keep + (1 - zone)) alpha = 0;
+      } else rnd();
+      d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = alpha;
+    }
+    lc.putImageData(img, 0, 0);
+    oc.globalAlpha = L.opacity ?? 1; oc.globalCompositeOperation = L.blend === "multiply" ? "multiply" : L.blend === "screen" ? "screen" : "source-over";
+    oc.drawImage(lay, 0, 0); oc.globalAlpha = 1; oc.globalCompositeOperation = "source-over";
+  });
+  return out;
+}
+
+/* ---------- A：SVG ＋ 色付きノイズのフィルター ---------- */
+function gradSVG(id, L, b) {
+  const st = L.fill.stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join("");
+  if (L.fill.kind === "rad") return `<radialGradient id="${id}" cx="${L.fill.cx}" cy="${L.fill.cy}" r="${L.fill.r}">${st}</radialGradient>`;
+  return `<linearGradient id="${id}" x1="${L.fill.x1}" y1="${L.fill.y1}" x2="${L.fill.x2}" y2="${L.fill.y2}">${st}</linearGradient>`;
+}
+function shadeGrad(id, L) {
+  const a = (L.shade.angle ?? 45) * Math.PI / 180, dx = Math.cos(a) * .5, dy = Math.sin(a) * .5, r = L.shade.reach || .5, c = L.shade.color;
+  return `<linearGradient id="${id}" x1="${.5 - dx}" y1="${.5 - dy}" x2="${.5 + dx}" y2="${.5 + dy}"><stop offset="0" stop-color="${c}" stop-opacity="0"/><stop offset="${1 - r}" stop-color="${c}" stop-opacity="0"/><stop offset="1" stop-color="${c}" stop-opacity="${(L.shade.amt ?? .8) * .9}"/></linearGradient>`;
+}
+function renderA(spec, uid = "a") {
+  const S = spec.size; let defs = `<filter id="${uid}S" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="2.8" numOctaves="1" seed="5" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.5 0 0 0 -.25" result="na"/><feComposite in="SourceAlpha" in2="na" operator="arithmetic" k2="1" k3="-1" result="df"/><feComponentTransfer in="df" result="m"><feFuncA type="linear" slope="30"/></feComponentTransfer><feComposite in="SourceGraphic" in2="m" operator="in" result="dd"/><feColorMatrix in="dd" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 40 0"/></filter>
+  <filter id="${uid}N" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="2.6" numOctaves="1" seed="9" result="n"/><feColorMatrix in="n" type="matrix" values="1.2 0 0 0 -.1  0 1.2 0 0 -.1  0 0 1.2 0 -.1  0 0 0 0 .14" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in" result="c2"/><feBlend in="c2" in2="SourceGraphic" mode="overlay"/></filter>`;
+  let body = "";
+  spec.layers.forEach((L, i) => {
+    const b = bboxOf(L, S), gid = `${uid}g${i}`, sid = `${uid}s${i}`;
+    defs += gradSVG(gid, L, b); if (L.shade) defs += shadeGrad(sid, L);
+    const op = L.opacity ?? 1, bl = L.blend ? ` style="mix-blend-mode:${L.blend}"` : "";
+    const geo = L.stroke ? `fill="none" stroke-width="${L.stroke}" stroke-linecap="round" stroke-linejoin="round"` : "";
+    const paint = c => L.stroke ? `stroke="${c}"` : `fill="${c}"`;
+    body += `<g opacity="${op}"${bl}><path d="${L.d}" ${geo} ${paint(`url(#${gid})`)} filter="url(#${uid}N)"/>`;
+    if (L.shade) body += `<path d="${L.d}" ${geo} ${paint(`url(#${sid})`)} filter="url(#${uid}S)"/>`;
+    body += "</g>";
+  });
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${S} ${S}"><defs>${defs}</defs>${body}</svg>`;
+}
+
+/* ---------- B：SVG ＋ 1粒ずつの色付き粒子 ---------- */
+function renderB(spec, density = 1.6, uid = "b") {
+  const S = spec.size; const cv = document.createElement("canvas"); cv.width = cv.height = 10; const cx = cv.getContext("2d");
+  let defs = "", body = "";
+  spec.layers.forEach((L, li) => {
+    const rnd = R((L.seed || 1) * 31 + li * 977);
+    const b = bboxOf(L, S), gid = `${uid}g${li}`; defs += gradSVG(gid, L, b);
+    const P = new Path2D(L.d); cx.lineWidth = L.stroke || 1;
+    const op = L.opacity ?? 1, bl = L.blend ? ` style="mix-blend-mode:${L.blend}"` : "";
+    const geo = L.stroke ? `fill="none" stroke="url(#${gid})" stroke-width="${L.stroke}" stroke-linecap="round"` : `fill="url(#${gid})"`;
+    let g = `<g opacity="${op}"${bl}><path d="${L.d}" ${geo}/>`;
+    const n = Math.round(b.w * b.h * density * (L.grain ?? .5));
+    const stops = L.fill.stops;
+    let dots = [];
+    for (let k = 0; k < n; k++) {
+      const x = b.x + rnd() * b.w, y = b.y + rnd() * b.h;
+      const inside = L.stroke ? cx.isPointInStroke(P, x, y) : cx.isPointInPath(P, x, y);
+      if (!inside) continue;
+      const t = gradT(L.fill, b, x, y);
+      let s = L.shade ? smooth(1 - (L.shade.reach || .5), 1, dirT(L.shade.angle ?? 45, b, x, y)) * (L.shade.amt ?? .8) : 0;
+      let col;
+      if (L.shade && rnd() < s) col = L.shade.color;
+      else { let j = 0; while (j < stops.length - 1 && t > stops[j + 1][0]) j++; const tr = Math.min(1, Math.abs(t - stops[Math.min(j + 1, stops.length - 1)][0]) * 6); if (rnd() < .25 + .5 * tr) continue; col = stops[Math.min(j + 1, stops.length - 1)][1]; }
+      dots.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(0.28 + rnd() * .22).toFixed(2)}" fill="${col}"/>`);
+    }
+    g += dots.join("") + "</g>"; body += g;
+  });
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${S} ${S}"><defs>${defs}</defs>${body}</svg>`;
+}
+window.ED = { renderA, renderB, renderC };
+document.body.dataset.ready = 1;
+</script></body></html>

@@ -27,11 +27,34 @@ p.l{font-size:.8rem;color:#6c6880;line-height:1.7;margin:0 0 12px}
 .lab.mid{text-align:center;font-weight:700;color:#c07a10}
 .lab.zoom{background:rgba(255,255,255,.8);border-radius:10px;padding:5px 7px;font-size:.66rem;color:#5b4fa0;border:1px dashed #9b6bff}
 .foot{font-size:.66rem;color:#8a86a0;margin-top:10px;line-height:1.6}
+
+/* ===== v1：誌面のようにイラストと文字を一体に ===== */
+.v1{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px}
+.v1 .card{padding:20px 18px 16px}
+.v1 .fig{aspect-ratio:1;position:relative;margin:4px 0 6px}
+.v1 .fig img{width:100%;height:100%;display:block}
+.v1 .ln{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.v1 .ln path{fill:none;stroke:#3a2f5a;stroke-width:1;vector-effect:non-scaling-stroke;opacity:.55}
+.v1 .ln path.dash{stroke-dasharray:3 3}
+.v1 .ln circle{fill:#3a2f5a;opacity:.7}
+.t{position:absolute;line-height:1.35;color:#2a2440}
+.t.c{text-align:center;transform:translateX(-50%)}
+.t small{display:block;font-size:clamp(.62rem,2.6vw,.72rem);color:#6c6880;font-weight:700;letter-spacing:.02em}
+.t b{display:block;font-size:clamp(1.05rem,5vw,1.35rem);font-weight:800;letter-spacing:.01em}
+.t span{display:block;font-size:clamp(.66rem,2.8vw,.76rem);color:#4a4466}
+.t.num b{white-space:nowrap;font:800 clamp(1.35rem,6.6vw,2.1rem)/1 Inter,"Noto Sans JP",sans-serif;letter-spacing:-.03em}
+.t.num.hot b{color:#e8365c}.t.num.dim b{color:#8a86a0}
+.t.lab b{font-size:clamp(.8rem,3.4vw,.9rem)}
+.t.tag{font-size:.64rem;font-weight:700;color:#fff;background:#2a2440;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.t.metric{font-size:clamp(.64rem,2.7vw,.72rem);color:#6c6880;text-align:center;transform:translateX(-50%);white-space:nowrap}
+.note{font-size:.68rem;color:#6c6880;line-height:1.65;margin:8px 0 0;border-top:1px solid #f0edf5;padding-top:8px}
 </style></head><body><div class="w">
 <h1>新しい画風（エディトリアル）の試作</h1>
 <p class="l">グレインのあるグラデーション・輪郭線なし・半透明の重なり。上段＝新しい画風、下段＝今の素材。まだ本番には使っていない（開発用ページ）。</p>
 <h2>12種類のサンプル（新：左 ／ 今：右）</h2><div class="g" id="g"></div>
-<h2>研究の図解（1枚の構図の中で関係を見せる）</h2><div class="figs" id="f"></div>
+<h2>描画方式の比較（同じ設計から A・B・C）</h2><p class="l">A＝SVGのグラデーション＋色付きノイズ／B＝SVG＋1粒ずつの色付き粒子／C＝Canvasで画素ごとに色を混ぜて透過WebPに書き出し（採用）。スマホ相当の負荷（CPU 1/4）で24枚の初回表示：A 0.68秒・B 11.1秒・C 0.16秒。</p><div class="g" id="abc"></div>
+<h2>v1：研究の図解（C方式・誌面の文字組み）</h2><div class="v1" id="v1"></div>
+<h2>v0：最初の試作（比較用）</h2><div class="figs" id="f"></div>
 </div>
 <script>
 const N=[["lavender","ラベンダー","lavender"],["clove","クローブ","clove"],["orange","オレンジ","orange-fruit"],["frankincense","フランキンセンス","frankincense"],["cell","細胞の断面","cell"],["bacteria","細菌","bacteria"],["virus","ウイルス","virus"],["macrophage","マクロファージ","macrophage"],["brain","脳","brain"],["liver","肝臓","liver"],["mouse","マウス","mouse"],["detergent","洗剤のボトル","lotion"]];
@@ -39,6 +62,34 @@ g.innerHTML=N.map(([k,n,o])=>`<div class="c"><div class="pair"><div class="im"><
 const T={oral:["精油・試験管","口の中の菌とがん細胞で、最も強く働いた精油が違った","3 Biotech (2026)／要旨に基づく図解イメージ。試験管の細胞での結果で、精油を口に含むことをすすめるものではありません。"],
 virus:["精油・試験管","レモン精油に触れたインフルエンザDウイルスは形がくずれた","論文本文に基づく図解イメージ。形のくずれは電子顕微鏡で観察した粒子の割合。飲んだり鼻や口に入れたりしないでください。"],
 heat:["精油・動物","パチョリ精油で、熱中症マウスの肝臓と腸の傷みが軽く","J Sci Food Agric (2026)／要旨に基づく図解イメージ。マウスでの結果で、人の熱中症に効くかは不明です。"]};
+
+abc.innerHTML=["cell","virus","lavender","orange"].map(n=>["A","B","C"].map(m=>`<div class="c"><div class="im"><img src="tools/sci/editorial/out/${n}-${m}.${m==="C"?"webp":"svg"}" alt="" style="max-width:150px;max-height:146px"></div><span>${n}・${m}</span></div>`).join("")).join("");
+const V1 = {
+ oral: {k:"精油・試験管", h:"口の菌とがん細胞で、最も強く働いた精油が違った", tall:true,
+  html:`<div class="t tag" style="left:2%;top:1%">試験管の中の研究</div>
+   <div class="t c" style="left:26.7%;top:67%;width:46%"><small>口の菌・カビ（4種）</small><b style="white-space:nowrap">タイム</b><span>が最も強く作用</span></div>
+   <div class="t c" style="left:73.3%;top:67%;width:46%"><small>口のがん細胞</small><b style="white-space:nowrap">クローブ</b><span>が最も強く増殖を抑え、細胞死を促した</span></div>`,
+  note:"比べた精油：タイム・クローブ・ラベンダー・セントジョーンズワート（4種）。試験管の細胞での結果（3 Biotech 2026、要旨）。精油を口に含むことをすすめるものではありません。"},
+ virus: {k:"精油・試験管", h:"レモン精油に触れたウイルスは、形がくずれた粒子が増えた",
+  html:`<div class="t tag" style="left:2%;top:1%">試験管の中の研究</div>
+   <div class="t c lab" style="left:26%;top:9%"><b>処理なし</b></div>
+   <div class="t c lab" style="left:74%;top:9%"><b>レモン精油で処理</b></div>
+   <div class="t c" style="left:50%;top:27%"><span>レモン精油</span></div>
+   <div class="t c num dim" style="left:26%;top:80%"><b>10〜17%</b></div>
+   <div class="t c num hot" style="left:74%;top:80%"><b>80〜86%</b></div>
+   <div class="t metric" style="left:50%;top:93%">形がくずれた粒子の割合（電子顕微鏡で観察）</div>`,
+  note:"インフルエンザDウイルス（主に牛のウイルス）を試験管内で調べた本文の値。2系統・1条件あたり50〜60個の粒子を観察。感染力の低下（感染価）は別の指標です。飲んだり鼻やのどに入れたりしないでください。"},
+ heat: {k:"精油・動物", h:"パチョリ精油で、熱中症マウスの肝臓と小腸の傷みが軽く", tall:true,
+  html:`<svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M58.7 44.2 L64 76 L64 84"/><circle cx="58.7" cy="44.2" r=".9"/><path d="M37 50 L31 76 L31 84"/><circle cx="37" cy="50" r=".9"/><path class="dash" d="M32 31 L36 47"/></svg>
+   <div class="t tag" style="left:2%;top:1%">マウスでの研究</div>
+   <div class="t" style="left:51%;top:6%;width:47%"><small>拡大（模式図）</small><span>腸の細胞どうしのつなぎ目。つなぎ目のたんぱく質（ZO-1・オクルディン）が増えた</span></div>
+   <div class="t lab" style="left:3%;top:85%;width:31%"><b>小腸</b><span>傷みが軽く、バリアを保った</span></div>
+   <div class="t lab" style="left:36%;top:85%;width:30%"><b>肝臓</b><span>組織の傷みが軽い</span></div>
+   <div class="t lab" style="left:68%;top:85%;width:31%"><b>体温・全身</b><span>体温の戻りが早く、炎症物質の急増を抑えた</span></div>`,
+  note:"熱中症の状態にしたマウスに、パチョリ精油を口から与えて比較（J Sci Food Agric 2026、要旨。量・期間の記載なし）。拡大図は一般的な構造の模式図で、観察した画像ではありません。人の熱中症に効くかは不明で、精油を飲むことはすすめません。"},
+};
+v1.innerHTML = Object.entries(V1).map(([k,x])=>`<div class="card" id="v1-${k}"><div class="k">VISUAL SCIENCE・${x.k}</div><h3>${x.h}</h3><div class="fig" style="${x.tall ? "aspect-ratio:300/372" : ""}"><img src="tools/sci/editorial/out/fig-${k}.webp" alt="" style="${x.tall ? "height:auto" : ""}">${x.html}</div><p class="note">${x.note}</p></div>`).join("");
+
 fetch("tools/sci/editorial/figures.json?v="+Date.now()).then(r=>r.json()).then(M=>{
  f.innerHTML=Object.entries(M).map(([k,labs])=>`<div class="card"><div class="k">VISUAL SCIENCE・${T[k][0]}</div><h3>${T[k][1]}</h3><div class="fig"><img src="tools/sci/editorial/svg/fig-${k}.svg" alt="">${labs.map(l=>`<div class="lab ${l.cls}" style="left:${l.x}%;top:${l.y}%;width:${l.w}%">${l.title?`<b>${l.title}</b>`:""}${l.num?`<em>${l.num}</em>`:""}${l.text||""}</div>`).join("")}</div><p class="foot">${T[k][2]}</p></div>`).join("");
  document.body.dataset.ready=1;});
