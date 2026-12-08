@@ -3,6 +3,7 @@
    データは毎朝の更新で論文の要旨（Abstract）から作る。論文に無い数字・順位・仕組みは入れない決まり。 */
 (() => {
   const VS = window.VisualScience = window.VisualScience || {};
+  if (VS.colorAssets === undefined) VS.colorAssets = true;   // 本番はカラー版（本人のパレットに寄せた配色）を使う
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const IL = () => window.Illus;
   // 色は意味で選ぶ（天然＝緑・合成＝赤のような安全性を連想させる色分けはしない）
