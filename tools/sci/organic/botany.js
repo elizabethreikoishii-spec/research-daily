@@ -25,7 +25,7 @@ export function leafGeom(base, ang, len, wid, r, o = {}) {
   const teeth = o.teeth ?? 0, td = o.tdepth ?? .18, n = teeth ? Math.max(60, teeth * 8) : 36;
   const W = t => {
     let w = wid * prof(t) * (1 + wav * Math.sin(t * 7 + ph));
-    if (teeth && t > .12 && t < .96) { const f = (t * teeth + ph) % 1; w *= 1 - td * Math.pow(1 - f, 1.6) * Math.min(1, (t - .12) * 8); }
+    if (teeth && t > .12 && t < .96) { const f = (t * teeth + ph) % 1; const tooth = o.crenate ? 1 - Math.sin(Math.PI * f) : Math.pow(1 - f, 1.6); w *= 1 - td * tooth * Math.min(1, (t - .12) * 8); }
     return w;
   };
   const Lp = [], Rp = [], mid = [];
@@ -128,8 +128,8 @@ export function grow(r, sts, cfg) {
         const b = [p[0] + Math.cos(ang) * pet, p[1] + Math.sin(ang) * pet];
         const col = depthCol(mix(base, r() < .5 ? C.front : C.mid, r.range(0, .18)));
         if (pet > .5) out.push(brush([[p[0], p[1], .5], [b[0], b[1], .4]], cfg.petioleCol ?? darken(col, .1), { size: cfg.petioleW ?? 1, thinning: .2 }));
-        const gm = leafGeom(b, ang, len, wid, r, { kind: r.pick(cfg.kinds ?? ['ovate']), teeth: cfg.teeth ? Math.round(cfg.teeth * r.range(.85, 1.15)) : 0, tdepth: cfg.tdepth, bend: cfg.bend != null ? cfg.bend * sgn * r.range(.6, 1.2) : undefined });
-        out.push(...paintLeaf(gm, r, { base: col, shade: darken(depthCol(C.shade), .05), light: C.light, vein: C.vein ?? darken(col, .3) }, { veins: cfg.veins, underside: cfg.underside }));
+        const gm = leafGeom(b, ang, len, wid, r, { kind: r.pick(cfg.kinds ?? ['ovate']), teeth: cfg.teeth ? Math.round(cfg.teeth * r.range(.85, 1.15)) : 0, tdepth: cfg.tdepth, crenate: cfg.crenate, bend: cfg.bend != null ? cfg.bend * sgn * r.range(.6, 1.2) : undefined });
+        out.push(...paintLeaf(gm, r, { base: col, shade: darken(depthCol(C.shade), .05), light: C.light, vein: C.vein ?? darken(col, .3) }, { veins: cfg.veins, underside: cfg.underside, glow: cfg.glow }));
       }
       t += (st.side ? cfg.gapSide ?? .17 : cfg.gap ?? .115) * (1.15 - t * .6) * r.range(.85, 1.15); k++;
     }

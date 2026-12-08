@@ -122,15 +122,15 @@ export function cinnamon(seed = 55) {
 // 柑橘（オレンジ・ベルガモット）：丸い果実、果皮の小さな点（油胞）、葉
 function citrus(r, o) {
   const out = [];
-  for (const [b, a, L, W] of o.leaves) { const g = leafGeom(b, a, L, W, r, { kind: 'elliptic', bend: r.range(-.12, .12) }); out.push(...paintLeaf(g, r, { base: '#4f9a6c', shade: '#3c7d5a', light: '#9fd2a6', vein: '#3a7656' }, { veins: 5 })); }
-  out.push(brush(o.twig.map((q, i) => [q[0], q[1], 1 - i / 4]), '#7d8a55', { size: 2.4, thinning: .3 }));
+  for (const [b, a, L, W] of o.leaves) { const g = leafGeom(b, a, L, W, r, { kind: 'elliptic', bend: r.range(-.12, .12) }); out.push(brush([[b[0], b[1], .6], [g.mid[3][0], g.mid[3][1], .5]], '#7d8a55', { size: 1.6, thinning: .3 }), ...paintLeaf(g, r, { base: '#4f9a6c', shade: '#3c7d5a', light: '#9fd2a6', vein: '#3a7656' }, { veins: 5 })); }
+  out.push(brush(sampleCurve(o.twig, 16).map((q, i) => [q[0], q[1], 1 - i / 24]), '#7d8a55', { size: 2.6, thinning: .3 }));
   for (const f of o.fruits) {
     const p = shape(blobPts(f.c, f.R, r, { rough: .025, sq: f.sq ?? .96 }), o.peel[0], { tol: .05 });
     out.push(p, crescent(p, f.R * .1, o.peel[1], .85), crescent(p, f.R * .22, o.peel[1], .3), glow(p, .62, f.R * .12, o.peel[2], .55), glow(p, .16, f.R * .45, '#fffbe8', .7));
     // 油胞：小さな点。光の当たる側は明るく、影の側は暗く
     for (let k = 0; k < 90; k++) { const a = r() * 6.28, d = Math.sqrt(r()) * f.R * .9; const x = f.c[0] + Math.cos(a) * d, y = f.c[1] + Math.sin(a) * d; const lit = (Math.cos(a) + Math.sin(a)) * d / f.R < -.2; out.push(shape(Array.from({ length: 6 }, (_, j) => { const t = j / 6 * 6.28; return [x + Math.cos(t) * .55, y + Math.sin(t) * .55]; }), lit ? lighten(o.peel[0], .3) : darken(o.peel[0], .15), { opacity: .7 })); }
     // へた
-    const top = [f.c[0] + (f.stem?.[0] ?? 0), f.c[1] - f.R * .9];
+    const tw = o.twig[o.twig.length - 1], top = [tw[0], tw[1] + 1];
     out.push(shape(Array.from({ length: 10 }, (_, j) => { const t = j / 10 * 6.28; return [top[0] + Math.cos(t) * 3, top[1] + Math.sin(t) * 1.6]; }), '#6f8a4a'));
     if (f.nipple) { const bt = [f.c[0], f.c[1] + f.R * .97]; const n = shape(Array.from({ length: 12 }, (_, j) => { const t = j / 12 * 6.28; return [bt[0] + Math.cos(t) * 2.6, bt[1] + Math.sin(t) * 2]; }), darken(o.peel[0], .08)); out.push(n); }
   }
@@ -138,13 +138,13 @@ function citrus(r, o) {
 }
 export function orange(seed = 56) {
   const r = rng(seed);
-  return citrus(r, { peel: ['#f4a23c', '#d9802a', '#fbc66e'], twig: [[100, 30], [102, 44], [104, 58]],
-    leaves: [[[102, 46], -2.6, 58, 14], [[104, 50], -.45, 52, 13]], fruits: [{ c: [104, 120], R: 50 }] });
+  return citrus(r, { peel: ['#f4a23c', '#d9802a', '#fbc66e'], twig: [[98, 34], [101, 52], [104, 72]],
+    leaves: [[[100, 46], -2.6, 58, 14], [[101, 52], -.45, 52, 13]], fruits: [{ c: [104, 120], R: 50 }] });
 }
 export function bergamot(seed = 57) {
   const r = rng(seed);
-  return citrus(r, { peel: ['#c9d45a', '#a3b043', '#e8ec9a'], twig: [[94, 26], [98, 40], [100, 54]],
-    leaves: [[[98, 42], -2.5, 56, 14], [[100, 46], -.55, 50, 12]], fruits: [{ c: [102, 118], R: 46, sq: 1.06, nipple: true }] });
+  return citrus(r, { peel: ['#c9d45a', '#a3b043', '#e8ec9a'], twig: [[94, 30], [98, 50], [102, 70]],
+    leaves: [[[96, 42], -2.5, 56, 14], [[98, 50], -.55, 50, 12]], fruits: [{ c: [102, 118], R: 46, sq: 1.06, nipple: true }] });
 }
 
 // リツェア：細長い葉と、こしょうの粒のような小さな球形の実の房
@@ -208,6 +208,19 @@ export function ylangYlang(seed = 60) {
       out.push(...paintLeaf(g, r, { base: col, shade: '#c9a02e', light: '#fbeaa0', vein: '#c9a02e' }, { halfOpacity: .45 }));
     }
     out.push(...blob(c, 3.2, r, ['#a8a84a', '#7d7d38', '#d0d07a', '#ffffff'], { rough: .1, specOp: .3 }));
+  }
+  // 上向きに咲く花：花びらは上へ開き、先が外へ垂れる
+  for (const [t, len, lean] of [[.2, 26, -.3], [.6, 30, .25], [.85, 20, .1]]) {
+    const i = Math.floor(t * 50), q = branch[i];
+    const c = [q[0] + Math.sin(lean) * len, q[1] - Math.cos(lean) * len];
+    out.push(brush([[q[0], q[1], .6], [(q[0] + c[0]) / 2 + 3, (q[1] + c[1]) / 2, .5], [c[0], c[1], .45]], '#8a8a50', { size: 1.4, thinning: .3 }));
+    const petals = Array.from({ length: 6 }, (_, k) => ({ a: -Math.PI / 2 + lean + (k / 5 - .5) * 3.5 + r.range(-.15, .15), z: r() })).sort((u, v) => u.z - v.z);
+    for (const p of petals) {
+      const L = r.range(26, 36), side = Math.sign(Math.cos(p.a)) || 1;
+      const g = leafGeom(c, p.a, L, r.range(3, 3.8), r, { kind: 'linear', bend: side * r.range(.1, .2), wobble: .12 });
+      out.push(...paintLeaf(g, r, { base: mix('#f2d35a', '#e9c043', p.z), shade: '#c9a02e', light: '#fbeaa0', vein: '#c9a02e' }, { halfOpacity: .45 }));
+    }
+    out.push(...blob(c, 3, r, ['#a8a84a', '#7d7d38', '#d0d07a', '#ffffff'], { rough: .1, specOp: .3 }));
   }
   return out;
 }

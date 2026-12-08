@@ -84,11 +84,11 @@ export function teaTree(seed = 34) {
       const i = Math.floor(t * N), q = pts[i], [tx, ty] = tangentAt(pts, i), a0 = Math.atan2(ty, tx);
       for (let j = 0; j < 1 + Math.floor(r() * 2); j++) {
         const s = r() < .5 ? -1 : 1, ang = a0 + s * r.range(.2, 1.3);
-        const L = r.range(10, 16) * (1 - t * .3), W = L * r.range(.07, .09);
+        const L = r.range(17, 26) * (1 - t * .3), W = L * r.range(.055, .07);
         const g = leafGeom(q, ang, L, W, r, { kind: 'linear', bend: r.range(-.08, .08), asym: .3, wobble: .01 });
         (r() < .4 ? back : front).push([g, mix(C.a, r() < .5 ? C.b : C.c, r.range(0, .8))]);
       }
-      t += r.range(.02, .035);
+      t += r.range(.024, .04);
     }
     const paint = ([g, col]) => paintLeaf(g, r, { base: col, shade: darken(col, .15), light: C.c, vein: darken(col, .3) }, { glow: false, halfOpacity: .35 });
     out.splice(out.length - 1, 0, ...back.flatMap(paint));

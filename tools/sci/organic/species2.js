@@ -1,7 +1,7 @@
 // 第2弾：パチョリ、オレガノ、バジル、ゼラニウム、ローズ
 import { rng, mix, darken, lighten, V, shape, crescent, glow, brush, sampleCurve, tangentAt, structure, grow, spike, flower5, leafGeom, paintLeaf } from './botany.js';
 
-const PAT = { back: '#3c7d66', mid: '#4f9473', front: '#72b089', shade: '#285d50', light: '#9ccaa3', stem: '#6f7f5a', vein: '#24584a' };
+const PAT = { back: '#4f8f6f', mid: '#66a67c', front: '#8cc08f', shade: '#3f7a60', light: '#c3e2bd', stem: '#7f8a5f', vein: '#3c7158' };
 const ORE = { back: '#4f8a6a', mid: '#6ea482', front: '#93c197', shade: '#43765d', light: '#c9e3c2', stem: '#9a5a5a' };
 const BAS = { back: '#4c9a62', mid: '#6cb874', front: '#98d38c', shade: '#3f8456', light: '#d3f0c0', stem: '#7aa25e', vein: '#3c7d50' };
 const GER = { back: '#4f8f6c', mid: '#6caa80', front: '#93c597', shade: '#437a5f', light: '#cbe7c6', stem: '#7f9a62', vein: '#3d7258' };
@@ -10,9 +10,9 @@ const ROSE = { back: '#3f7f62', mid: '#55966f', front: '#7bb488', shade: '#356c5
 // パチョリ：幅広い卵形で鋸歯の粗い、やわらかな濃い緑の葉が対生
 export function patchouli(seed = 41) {
   const r = rng(seed);
-  const sts = structure(r, { n: 2, spread: .6, len: 165, base: [100, 192], sideRate: .35 });
-  return grow(r, sts, { cols: PAT, leaf: 30, phyllo: 'opposite', kinds: ['cordate', 'ovate'], wr: .5, teeth: 9, tdepth: .08, veins: 4, gap: .23, gapSide: .36, angle: [.8, 1.25], petiole: 3.5, petioleW: 1.3, stemW: 2.4, wood: '#6a5a48', woodTo: .15, bend: .1,
-    sizeProfile: t => Math.sin(Math.PI * Math.min(1, t * 1.1)) * (1 - t * .35) });
+  const sts = structure(r, { n: 2, spread: .7, len: 165, base: [100, 192], sideRate: .25 });
+  return grow(r, sts, { cols: PAT, leaf: 30, phyllo: 'opposite', kinds: ['ovate'], wr: .37, teeth: 11, tdepth: .06, crenate: true, glow: false, veins: 4, gap: .26, gapSide: .45, angle: [.85, 1.2], petiole: 5, petioleW: 1.2, stemW: 2.3, wood: '#7a6a50', woodTo: .15, bend: .03,
+    sizeProfile: t => Math.sin(Math.PI * Math.min(1, t * 1.1)) * (1 - t * .4) });
 }
 
 // オレガノ：赤みのある茎に丸みのある卵形の葉が対生し、枝先にピンクの小花の房
@@ -43,19 +43,20 @@ export function basil(seed = 43) {
 
 // 手のひら形の深い切れ込みのある葉（ゼラニウム）
 function palmate(c, R, rot, r, col, sh, lt, lobes = 5) {
+  // ローズゼラニウムの葉：5つの深い裂片が、それぞれさらに3つに切れ込み、縁に丸い歯がある
   const pts = [], ph = r() * 6.28;
-  const span = Math.PI * 1.7;   // 付け根側は開いている
-  for (let i = 0; i <= 140; i++) {
-    const u = i / 140, th = rot - span / 2 + span * u;
-    const lobe = Math.pow(Math.abs(Math.sin(lobes * Math.PI * u)), .55);
-    const tooth = .06 * Math.pow(Math.abs(Math.sin(lobes * 5 * Math.PI * u + ph)), 2);
-    const rr = R * (.28 + .72 * lobe) * (1 - tooth) * (1 + .08 * Math.sin(u * 9 + ph));
+  const span = Math.PI * 1.75;
+  for (let i = 0; i <= 360; i++) {
+    const u = i / 360, th = rot - span / 2 + span * u;
+    const main = Math.pow(Math.abs(Math.sin(lobes * Math.PI * u)), .7);           // 深い切れ込み
+    const sub = .62 + .38 * Math.pow(Math.abs(Math.sin(lobes * 3 * Math.PI * u)), .45);   // 裂片の中の切れ込み
+    const tooth = 1 - .07 * (1 - Math.abs(Math.sin(lobes * 9 * Math.PI * u + ph)));
+    const rr = R * (.12 + .88 * main * sub) * tooth * (1 + .06 * Math.sin(u * 7 + ph));
     pts.push([c[0] + Math.cos(th) * rr, c[1] + Math.sin(th) * rr]);
   }
   pts.push(c);
-  const p = shape(pts, col, { tol: .25 }); const out = [p, crescent(p, R * .12, sh, .55), glow(p, .45, R * .2, lt, .3)];
-  // 葉脈：中心から各裂片へ
-  for (let k = 0; k < lobes; k++) { const th = rot - span / 2 + span * (k + .5) / lobes; const v = brush([[c[0], c[1], 1], [c[0] + Math.cos(th) * R * .8, c[1] + Math.sin(th) * R * .8, .2]], sh, { size: R * .06, thinning: .5, taperEnd: 6 }); if (v) { const vv = v.intersect(p); v.remove(); vv.fillColor = sh; vv.opacity = .6; out.push(vv); } }
+  const p = shape(pts, col, { tol: .12 }); const out = [p, crescent(p, R * .08, sh, .5), glow(p, .4, R * .15, lt, .3)];
+  for (let k = 0; k < lobes; k++) { const th = rot - span / 2 + span * (k + .5) / lobes; const v = brush([[c[0], c[1], 1], [c[0] + Math.cos(th) * R * .85, c[1] + Math.sin(th) * R * .85, .2]], sh, { size: R * .05, thinning: .5, taperEnd: 6 }); if (v) { const vv = v.intersect(p); v.remove(); vv.fillColor = sh; vv.opacity = .6; out.push(vv); } }
   return out;
 }
 
@@ -69,7 +70,7 @@ export function geranium(seed = 44) {
     const end = [base[0] + Math.cos(lf.a) * lf.L, base[1] + Math.sin(lf.a) * lf.L];
     const mid = [base[0] + Math.cos(lf.a + .25) * lf.L * .55, base[1] + Math.sin(lf.a + .25) * lf.L * .55];
     out.push(brush(sampleCurve([base, mid, end], 20).map((q, i) => [q[0], q[1], 1 - i / 24]), '#8aa56a', { size: 1.8, thinning: .4 }));
-    const col = mix(GER.mid, GER.front, lf.z), R = r.range(20, 27);
+    const col = mix(GER.mid, GER.front, lf.z), R = r.range(24, 31);
     out.push(...palmate([end[0] + Math.cos(lf.a) * R * .25, end[1] + Math.sin(lf.a) * R * .25], R, lf.a, r, mix(GER.back, col, .4 + .6 * lf.z), GER.shade, GER.light));
   }
   // 花茎と傘状の花
@@ -89,20 +90,23 @@ export function geranium(seed = 44) {
 
 // ローズ：花びらが重なったカップ形の花と、鋸歯のある複葉・とげのある茎
 function roseBloom(c, R, r) {
-  // カップ形：奥の花びら → 中心の巻いた花びら → 手前の大きな花びらで器をつくる
-  const out = [], D = '#c25a76', M = '#e27488', L = '#f2a3b2', H = '#fbd3d9';
-  const ell = (cx, cy, w, h, rot, col, o = {}) => { const pts = []; for (let q = 0; q < 44; q++) { const t = q / 44 * 6.28; const x = Math.cos(t) * w * (1 + .06 * Math.cos(3 * t + rot)), y = Math.sin(t) * h * (Math.sin(t) < 0 ? (o.top ?? 1) : 1); pts.push([cx + x * Math.cos(rot) - y * Math.sin(rot), cy + x * Math.sin(rot) + y * Math.cos(rot)]); } return shape(pts, col); };
-  for (const [dx, dy, w, h, rt] of [[-R * .42, -R * .12, R * .5, R * .42, -.4], [R * .42, -R * .14, R * .5, R * .42, .4], [0, -R * .3, R * .55, R * .38, 0]]) { const p = ell(c[0] + dx, c[1] + dy, w, h, rt, D); out.push(p, glow(p, .6, R * .08, M, .55)); }
-  // 中心：重なり合う小さな花びら
-  for (let k = 0; k < 6; k++) { const a = k / 6 * 6.28 + r.range(-.2, .2), d = R * .14 * (1 - k / 8); const p = ell(c[0] + Math.cos(a) * d, c[1] - R * .18 + Math.sin(a) * d * .6, R * (.3 - k * .03), R * (.18 - k * .015), a, mix(M, D, k / 8)); out.push(p, crescent(p, R * .04, D, .6)); }
-  // 手前の器になる花びら（上の縁が少し反る）
-  const fronts = [[-R * .36, R * .1, R * .52, R * .5, .25], [R * .38, R * .08, R * .52, R * .5, -.25], [0, R * .22, R * .62, R * .48, 0]];
-  for (const [dx, dy, w, h, rt] of fronts) {
-    const cx = c[0] + dx, cy = c[1] + dy, pts = [];
-    for (let q = 0; q <= 40; q++) { const t = Math.PI * q / 40; pts.push([cx - Math.cos(t) * w, cy + Math.sin(t) * h]); }
-    for (let q = 0; q <= 20; q++) { const u = q / 20; pts.push([cx + w - 2 * w * u, cy - Math.sin(Math.PI * u) * h * .22 + (u - .5) * rt * h]); }
-    const p = shape(pts, L); out.push(p, crescent(p, R * .07, M, .7), glow(p, .55, R * .1, H, .55));
-  }
+  // 花びらを奥から手前へ重ねる。色は同じピンクの中で少しずつ変え、1枚ずつ付け根を暗く・縁を明るく
+  const out = [], BASE = '#e27488', DEEP = '#c55a76', LIGHT = '#f2a2b1', EDGE = '#fbd0d8';
+  const petal = (cx, cy, w, h, rot, cupped) => {
+    const pts = []; for (let q = 0; q < 48; q++) { const t = q / 48 * 6.28; const x = Math.cos(t) * w * (1 + .07 * Math.cos(3 * t + rot * 3)); const y = Math.sin(t) * h * (Math.sin(t) > 0 ? 1 : (cupped ? .55 : .9)); pts.push([cx + x * Math.cos(rot) - y * Math.sin(rot), cy + x * Math.sin(rot) + y * Math.cos(rot)]); }
+    const col = mix(BASE, r() < .5 ? LIGHT : DEEP, r.range(0, .25));
+    const p = shape(pts, col);
+    const o = [p, crescent(p, Math.max(.8, h * .22), DEEP, .55)];
+    // 縁（反り返り）だけ明るく：上へずらした自分との差
+    const rim = p.subtract(p.clone({ insert: false }).translate(V(0, h * .22))); rim.fillColor = EDGE; rim.opacity = .55; o.push(rim);
+    return o;
+  };
+  // 奥の花びら（大きく開く）
+  for (const [dx, dy, w, h, rt] of [[-.42, -.1, .5, .4, -.45], [.42, -.12, .5, .4, .45], [0, -.32, .52, .36, 0], [-.6, .12, .36, .34, -.9], [.6, .1, .36, .34, .9]]) out.push(...petal(c[0] + dx * R, c[1] + dy * R, w * R, h * R, rt, false));
+  // 中心：小さく巻いた花びら
+  for (let k = 0; k < 7; k++) { const a = k / 7 * 6.28 + r.range(-.2, .2), d = R * .13 * (1 - k / 9); out.push(...petal(c[0] + Math.cos(a) * d, c[1] - R * .16 + Math.sin(a) * d * .6, R * (.28 - k * .025), R * (.17 - k * .013), a * .3, true)); }
+  // 手前の花びら（器の形）
+  for (const [dx, dy, w, h, rt] of [[-.34, .14, .44, .36, .3], [.36, .12, .44, .36, -.3], [0, .26, .52, .34, 0]]) out.push(...petal(c[0] + dx * R, c[1] + dy * R, w * R, h * R, rt, true));
   return out;
 }
 
