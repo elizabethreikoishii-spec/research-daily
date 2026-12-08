@@ -6,9 +6,10 @@ description: Daily Research の VISUAL SCIENCE（論文ごとの図解）で、�
 # scientific-illustration（Daily Research 専用）
 
 ## 画風（2026年12月8日に本人が決定）
-**手描きフラット画風**が正式。ルールは `tools/sci/flat/DESIGN.md`（優先順位・使う／使わない表現・線・揺らぎ・本人のパレット・カテゴリー別の形・研究図解の構図）。新しく描く素材と図解はすべてこれに従う。見本は `/flat.html`、部品は `tools/sci/flat/`。
+**画風は「Servier の質感＋本人のパレット」が正式**（本人確認済み）。Servier Medical Art や bioicons の写実的な形と陰影はそのまま使い、色だけ本人のパレットに寄せる（`assets/sci-c/`、`tools/sci/recolor.py`）。デフォルメしすぎない。
+自前で描く素材（`tools/sci/eligo/`）も同じ描き方にそろえる。**線はカクつかせない**：外形は点を多く取り、`tools/sci/curves.py` の `fit_path`（Paper.js の simplify と同じ Schneider 法）でベジェに当てはめる。入り抜きのある線は `stroke_path`（perfect-freehand の移植）。小さい部品ほど輪郭を細くする。開発用の道具は本番に置かず、完成した SVG だけを assets に置く。
 目標は「分かりやすくて、おしゃれで、親しみやすい」。描画技術の複雑さではなく、形・配色・構図で美しさを出す。グラデーション・粒子・フィルターは使わない。
-（以下の Servier 素材の章は移行期間の説明。手描きフラットの素材ができたものから順に置き換える。エディトリアル調の試作 tools/sci/editorial は撤回）
+（手描きフラット tools/sci/flat とエディトリアル調 tools/sci/editorial は試作として残すが、使わない）
 
 目指すのは、ポップな汎用アイコンではなく、**大人向けの科学図鑑に載るイラスト**。
 方法は「プロが描いた科学イラスト素材を土台に、研究ごとの情報（強調・番号・引き出し線・拡大図・数値・矢印・条件・時間軸・結果）をコードで重ねる」。毎回ゼロから絵を描かない。

@@ -7,7 +7,9 @@ Servier Medical Art と並べて違和感がないように、同じ描き方に
   ・外形の輪郭線だけ、ほぼ黒（#2b2a30）の細い線。内側の葉脈などは同系色の濃い線
   ・viewBox は 0 0 200 200 を基準に描く（登録時に絵の外接矩形に合わせ直す）
 """
-import math, random
+import math, random, os, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from curves import fit_path, chaikin  # なめらかな曲線（Paper.js の simplify と同じ方法）
 
 OUT = "#2b2a30"     # 輪郭線の色
 OW = 0.75           # 輪郭線の太さ（200×200 基準）
@@ -33,10 +35,15 @@ WOOD = tone("#8a6a4c")          # 木質の茎
 
 def f(x): return f"{x:.1f}".rstrip("0").rstrip(".") if abs(x - round(x)) > 1e-6 else str(int(round(x)))
 
+FIT_TOL = .12       # ベジェ近似で許す誤差（200×200 基準）
+
 def smooth(pts, closed=False, k=.5):
-    """点列を通る滑らかな曲線（Catmull-Rom → 3次ベジェ）"""
+    """点列を通る滑らかな曲線。
+    点が多いとき（計算で作った外形）は、ベジェ曲線で当てはめ直す → カクつきがなく、データも軽い。
+    点が少ないとき（手で置いた制御点）は Catmull-Rom で点を通る曲線にする。"""
     n = len(pts)
     if n < 2: return ""
+    if n >= 14: return fit_path(pts, closed, FIT_TOL)
     P = (lambda i: pts[i % n]) if closed else (lambda i: pts[max(0, min(n - 1, i))])
     d = f"M{f(pts[0][0])} {f(pts[0][1])}"
     for i in range(n if closed else n - 1):
@@ -62,7 +69,8 @@ PROFILE = {
     "ovate": lambda t: math.sin(math.pi * t ** .62) ** .8,                      # 卵形（パチョリ・ローズ）
     "linear": lambda t: min(1, t * 9) * (1 - t) ** .35,                         # 線形（ラベンダー・ティーツリー）
     "needle": lambda t: min(1, t * 12) * (1 - t ** 3) ** .6,                    # 針状（ローズマリー）
-    "elliptic": lambda t: math.sin(math.pi * t) ** .75,                         # 楕円（タイム）
+    "elliptic": lambda t: math.sin(math.pi * t) ** .75,                         # 楕円
+    "small": lambda t: (t ** .5) * (1 - t) ** .75 / .44,                        # 小葉：付け根が丸く先がとがる（タイム）
 }
 
 def leaf(base, angle, L, W, shape="lanceolate", pal=LEAF, bend=0., serr=0., teeth=0, veins=0, asym=.92, midrib=True, flip=False, n=48):
@@ -70,7 +78,7 @@ def leaf(base, angle, L, W, shape="lanceolate", pal=LEAF, bend=0., serr=0., teet
     bend=しなり（L に対する比）、serr=鋸歯の深さ（W に対する比）、teeth=鋸歯の数、veins=側脈の対の数"""
     prof = PROFILE[shape]
     small = L < 24
-    n = max(7, min(n, int(L * (.6 if small else 1.1) * (2 if teeth else 1))))  # 小さな葉は点を減らして軽くする
+    n = max(40, min(96, int(L * 2.2 * (2 if teeth else 1))))  # 小さな葉も点を多く取り、あとでベジェに当てはめて軽くする
     dx, dy = math.cos(angle), math.sin(angle); nx, ny = -dy, dx
     if flip: nx, ny = -nx, -ny
     def axis(t):
@@ -101,7 +109,7 @@ def leaf(base, angle, L, W, shape="lanceolate", pal=LEAF, bend=0., serr=0., teet
         o.append(path(d, pal["base"]))
         o.append(path(smooth(mid[::2] + side[::-2], True), pal["shade"]))
         if midrib: o.append(f'<path d="M{f(mid[1][0])} {f(mid[1][1])}L{f(mid[-3][0])} {f(mid[-3][1])}" stroke="{pal["line"]}" stroke-width="{DW}" opacity=".7"/>')
-        o.append(path(d, stroke=OUT, w=OW))
+        o.append(path(d, stroke=mix(OUT, pal["base"], .25), w=OW * (.45 + .55 * min(1, L / 24))))   # 小さい葉ほど輪郭を細く（Servier と同じ線の比率）
         return "".join(o), tip
     o.append(path(smooth(outline, True), pal["base"]))
     # 影：光は左上から。法線が右下を向く側を影にする

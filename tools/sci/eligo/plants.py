@@ -60,7 +60,7 @@ def thyme():
         out = []
         for side in (-1, 1):
             a = ang + side * (1.05 + rnd.uniform(-.12, .12))
-            s, _ = leaf(p, a, size, size * .3, "lanceolate", LF, midrib=True)
+            s, _ = leaf(p, a, size, size * .34, "small", LF, midrib=True)
             out.append(s)
         return out
     for bi, br in enumerate(branches):
@@ -76,7 +76,7 @@ def thyme():
         # 枝先：小さな葉が集まった房
         tip = br[-1]; a0 = math.atan2(br[-1][1] - br[-2][1], br[-1][0] - br[-2][0])
         for j, (da, sz) in enumerate([(0, 10), (.6, 9), (-.6, 9), (1.2, 7), (-1.2, 7)]):
-            s, _ = leaf(tip, a0 + da, sz, sz * .3, "lanceolate", LF, midrib=True)
+            s, _ = leaf(tip, a0 + da, sz, sz * .34, "small", LF, midrib=True)
             o.append(s)
     return svg("".join(o), "タイム")
 
