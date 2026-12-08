@@ -250,4 +250,4 @@ RECOLOR = {
     "tube": {192: "#62b5c9", 45: "#f5c374"},
     "clove": {24: "#d38e68"},
 }
-KEEP_COLOR = {"basil", "clove", "clove-whole", "dna", "eucalyptus", "geranium", "lavender", "oregano", "patchouli", "peppermint", "rose", "rosemary", "tea-tree", "thyme", "thyme-whole"}   # clove＝乾燥したつぼみの茶色が見分けに必要   # 塗り替えない素材
+KEEP_COLOR = {"basil", "bergamot", "cardamom", "cinnamon", "clove", "clove-whole", "dna", "eucalyptus", "frankincense", "geranium", "ginger", "lavender", "litsea", "myrrh", "orange-fruit", "oregano", "patchouli", "peppermint", "rose", "rosemary", "tea-tree", "thyme", "thyme-whole", "turmeric", "ylang-ylang"}   # clove＝乾燥したつぼみの茶色が見分けに必要   # 塗り替えない素材

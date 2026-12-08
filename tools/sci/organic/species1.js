@@ -67,26 +67,45 @@ export function rosemary(seed = 33) {
   return out.filter(Boolean);
 }
 
-// ティーツリー：細い線形の葉が密につく枝と、白いブラシ状の花穂
+// ティーツリー：細い線形の葉を、ローズマリーと同じく節ごとに角度・長さを変えてつける。枝先の少し下に白いブラシ状の花
 export function teaTree(seed = 34) {
-  const r = rng(seed);
-  const sts = structure(r, { n: 4, spread: .95, len: 158, base: [100, 192], sideRate: .6, bow: .7 });
-  return grow(r, sts, { cols: TEA, leaf: 12.5, phyllo: 'dense', kinds: ['linear'], wr: .085, angle: [.35, .75], gap: .068, gapSide: .07, petiole: 0, stemW: 1.9, wood: '#8c7a62', woodTo: .5, end: .97,
-    sizeProfile: t => .8 + .2 * Math.sin(Math.PI * t) - t * .25,
-    tip: (p, a, st, r) => {
-      if (st.side && r() < .5) return [];
-      // ブラシ状の花：枝先の少し下に、白い雄しべの短い線をぐるりと
-      const o = [], N = st.pts.length - 1, t0 = .66, t1 = .82;
-      for (let k = 0; k < 70; k++) {
-        const tt = r.range(t0, t1), i = Math.floor(tt * N), q = st.pts[i], [tx, ty] = tangentAt(st.pts, i);
-        const L = r.range(3.5, 6.5), ang = Math.atan2(ty, tx) + (r() < .5 ? -1 : 1) * r.range(.5, 2.4);
-        const e = [q[0] + Math.cos(ang) * L, q[1] + Math.sin(ang) * L];
-        const col = mix('#ffffff', '#ece6d6', r());
-        o.push(brush([[q[0], q[1], .5], [e[0], e[1], .3]], col, { size: .7, thinning: .3 }));
-        o.push(shape(Array.from({ length: 8 }, (_, j) => { const t = j / 8 * 6.28; return [e[0] + Math.cos(t) * .6, e[1] + Math.sin(t) * .6]; }), '#efe3a8'));
+  const r = rng(seed), out = [];
+  const C = { a: '#4f8f6c', b: '#6fae84', c: '#93c79a' };
+  const stems = [
+    { ctrl: [[98, 196], [90, 150], [64, 104], [34, 64]] }, { ctrl: [[100, 196], [104, 140], [112, 80], [104, 18]] },
+    { ctrl: [[102, 196], [118, 156], [146, 112], [172, 76]] }, { ctrl: [[100, 170], [86, 140], [84, 110], [72, 74]] },
+  ];
+  for (const [si, st] of stems.entries()) {
+    const pts = sampleCurve(st.ctrl, 80), N = 80;
+    out.push(brush(pts.map((q, i) => [q[0], q[1], 1 - i / N * .7]), mix('#8c7a62', '#7f9466', .35), { size: 1.6, thinning: .5, taperEnd: 16 }));
+    const back = [], front = [];
+    let t = .12;
+    while (t < .99) {
+      const i = Math.floor(t * N), q = pts[i], [tx, ty] = tangentAt(pts, i), a0 = Math.atan2(ty, tx);
+      for (let j = 0; j < 1 + Math.floor(r() * 2); j++) {
+        const s = r() < .5 ? -1 : 1, ang = a0 + s * r.range(.2, 1.3);
+        const L = r.range(10, 16) * (1 - t * .3), W = L * r.range(.07, .09);
+        const g = leafGeom(q, ang, L, W, r, { kind: 'linear', bend: r.range(-.08, .08), asym: .3, wobble: .01 });
+        (r() < .4 ? back : front).push([g, mix(C.a, r() < .5 ? C.b : C.c, r.range(0, .8))]);
       }
-      return o;
-    } });
+      t += r.range(.02, .035);
+    }
+    const paint = ([g, col]) => paintLeaf(g, r, { base: col, shade: darken(col, .15), light: C.c, vein: darken(col, .3) }, { glow: false, halfOpacity: .35 });
+    out.splice(out.length - 1, 0, ...back.flatMap(paint));
+    out.push(...front.flatMap(paint));
+    // 白いブラシ状の花：雄しべの細い線を全方向に
+    if (si !== 3 || r() < .5) {
+      const t0 = r.range(.55, .65), t1 = t0 + r.range(.14, .2);
+      for (let k = 0; k < 80; k++) {
+        const tt = r.range(t0, t1), i = Math.floor(tt * N), q = pts[i], [tx, ty] = tangentAt(pts, i);
+        const L = r.range(3.5, 6.5), ang = Math.atan2(ty, tx) + (r() < .5 ? -1 : 1) * r.range(.5, 2.5);
+        const e = [q[0] + Math.cos(ang) * L, q[1] + Math.sin(ang) * L];
+        out.push(brush([[q[0], q[1], .5], [e[0], e[1], .3]], mix('#ffffff', '#ece6d6', r()), { size: .7, thinning: .3 }));
+        out.push(shape(Array.from({ length: 8 }, (_, j) => { const u = j / 8 * 6.28; return [e[0] + Math.cos(u) * .6, e[1] + Math.sin(u) * .6]; }), '#eadb98'));
+      }
+    }
+  }
+  return out.filter(Boolean);
 }
 
 // ユーカリ：赤みのある枝から垂れ下がる、鎌形で青緑の葉

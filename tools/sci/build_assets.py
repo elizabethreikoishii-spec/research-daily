@@ -38,7 +38,7 @@ AUTH = {
 authors = json.load(open(os.path.join(SRC, "authors.json")))
 
 # Paper.js 版（tools/sci/organic）で描いた素材
-ORGANIC_IDS = {"plant-" + k for k in ("basil", "clove", "clove-whole", "eucalyptus", "geranium", "lavender", "oregano", "patchouli", "peppermint", "rose", "rosemary", "tea-tree", "thyme", "thyme-whole")}
+ORGANIC_IDS = {"plant-" + k for k in ("basil", "bergamot", "cardamom", "cinnamon", "clove", "clove-whole", "eucalyptus", "frankincense", "geranium", "ginger", "lavender", "litsea", "myrrh", "orange-fruit", "oregano", "patchouli", "peppermint", "rose", "rosemary", "tea-tree", "thyme", "thyme-whole", "turmeric", "ylang-ylang")}
 
 def clean(svg, pre):
     raw = svg

@@ -23,8 +23,23 @@ export const lighten = (c, t) => mix(c, '#ffffff', t);
 // ---------- 基本形 ----------
 export const V = (x, y) => new P.Point(x, y);
 export function shape(pts, color, opts = {}) {
-  const p = new P.Path({ segments: pts.map(q => V(q[0], q[1])), closed: true });
-  p.simplify(opts.tol ?? 0.18);
+  // 閉じた形をなめらかにする。角（葉の付け根・先）があれば、そこを始点にしてから曲線に当てはめる（つなぎ目に角が出ない）。
+  // 角のない丸い形は、点を間引いて点を通る曲線（Catmull-Rom）にする
+  let q = pts;
+  const n = q.length;
+  let best = -1, bestTurn = 0;
+  for (let i = 0; i < n; i++) {
+    const a = q[(i - 1 + n) % n], b = q[i], c = q[(i + 1) % n];
+    const t1 = Math.atan2(b[1] - a[1], b[0] - a[0]), t2 = Math.atan2(c[1] - b[1], c[0] - b[0]);
+    let d = Math.abs(t2 - t1); if (d > Math.PI) d = 2 * Math.PI - d;
+    if (d > bestTurn) { bestTurn = d; best = i; }
+  }
+  const sharp = bestTurn > 1.0;
+  if (sharp) q = q.slice(best).concat(q.slice(0, best));
+  const p = new P.Path({ segments: q.map(v => V(v[0], v[1])), closed: true });
+  const sz = Math.max(p.bounds.width, p.bounds.height);
+  if (sharp && sz > 16) p.simplify(opts.tol ?? 0.18);
+  else if (n > 10) { const target = Math.max(8, Math.min(26, sz * .7)); const k = Math.max(1, Math.ceil(n / target)); p.segments = p.segments.filter((_, i) => i % k === 0); p.smooth({ type: 'catmull-rom' }); }   // 丸い形は8〜26点で十分（ファイルを軽くする）
   if (color) p.fillColor = color;
   if (opts.opacity != null) p.opacity = opts.opacity;
   return p;

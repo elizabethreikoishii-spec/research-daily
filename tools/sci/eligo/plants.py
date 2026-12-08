@@ -543,7 +543,7 @@ PLANTS = {
 }
 
 # クローブとタイムは tools/sci/organic（Paper.js 版）で描く。ここでは書き出さない
-ORGANIC = {"basil", "clove", "eucalyptus", "geranium", "lavender", "oregano", "patchouli", "peppermint", "rose", "rosemary", "tea-tree", "thyme"}
+ORGANIC = {"basil", "bergamot", "cardamom", "cinnamon", "clove", "eucalyptus", "frankincense", "geranium", "ginger", "lavender", "litsea", "myrrh", "orange-fruit", "oregano", "patchouli", "peppermint", "rose", "rosemary", "tea-tree", "thyme", "turmeric", "ylang-ylang"}
 
 if __name__ == "__main__":
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "svg")

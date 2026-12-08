@@ -3,6 +3,8 @@
 const q=new URLSearchParams(location.search); const M=await import('./'+q.get('m')+'.js'); const {P}=await import('./organic.js');
 P.setup(document.getElementById('c')); let h=''; window.SVGS={};
 try{ for (const k of q.get('k').split(',')){ P.project.clear(); const g=new P.Group(M[k]().filter(Boolean)); const b=g.bounds.expand(4);
+ // スマホで見えない小さすぎる欠片（細い三日月の影など）は書き出さない
+ for (const c of [...g.getItems({ class: P.Path }), ...g.getItems({ class: P.CompoundPath })]) { const a = Math.abs(c.area || 0); if (a < .35 || (c.opacity < .6 && a < 1.2)) c.remove(); }
  let s=P.project.exportSVG({asString:true}).replace(/<svg([^>]*?)width="[^"]*"([^>]*?)height="[^"]*"/,'<svg$1$2').replace(' viewBox="0,0,200,200"','').replace('<svg',`<svg viewBox="${b.x.toFixed(1)} ${b.y.toFixed(1)} ${b.width.toFixed(1)} ${b.height.toFixed(1)}"`);
  window.SVGS[k]=s; h+=`<div class=c>${s}<div class=s>${k} ${s}</div></div>`; }
  document.getElementById('out').innerHTML=h; window.OUT='ok'; }catch(e){window.OUT='ERR '+e.stack}
