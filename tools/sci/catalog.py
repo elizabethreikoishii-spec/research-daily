@@ -232,3 +232,20 @@ ITEMS = [
     (D.format("People-Other", "Examination_Woman"), "consultation", "医師と患者", ["診察"], "people", ["診察", "臨床研究"], "医師と向かい合う患者", None, None),
     (D.format("People-Other", "taking-blood-sample"), "blood-draw", "採血", ["血液検査"], "people", ["血液", "測定", "臨床研究"], "腕から採血される人", None, None),
 ]
+
+
+# ---- 配色（12/8 本人決定：Servier の形と質感はそのまま、色をパレットに寄せてカラフルに）----
+# 指定がない素材は recolor.auto_mapping（色相・明るさの近いパレット色）。指定は {色相: 目標色, "grey": 目標色}
+RECOLOR = {
+    "mouse": {"grey": "#d6c9ee"}, "mouse-fat": {"grey": "#d6c9ee"}, "rat": {"grey": "#e7d9f0"},
+    "macrophage": {105: "#72c2a5", 330: "#8c67c7"},
+    "cell": {40: "#a3ddcc", 190: "#6668d8"},
+    "virus": {195: "#62b5c9", 279: "#a383dd", 65: "#f8d897", 342: "#e27488"},
+    "bacteria": {64: "#62b5c9", 198: "#6668d8", 132: "#c6eaa6", 330: "#e27488", 210: "#a3ddcc"},
+    "liver": {345: "#c75b98"}, "kidney": {350: "#e38393"}, "brain": {15: "#e38393", 205: "#a3ddcc"},
+    "rbc": {8: "#e27488"}, "intestine": {347: "#e38393"}, "lung": {340: "#f6c3af", 50: "#fbe7ab", 190: "#a3ddcc"},
+    "lemon": {48: "#f9d65a", 35: "#d38e68"}, "dish": {197: "#62b5c9", 57: "#f8d897", 28: "#f2a377", 345: "#e27488"},
+    "tube": {192: "#62b5c9", 45: "#f5c374"},
+    "lavender": {264: "#9b6fd0", 103: "#72c2a5"}, "thyme": {103: "#72c2a5", 29: "#b0697e", 320: "#e27488"}, "clove": {24: "#d38e68"},
+}
+KEEP_COLOR = {"dna"}   # 塗り替えない素材

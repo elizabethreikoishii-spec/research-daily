@@ -32,12 +32,12 @@
   const [vis, reg, s, y] = await Promise.all(["data/visual.json", "data/sci_assets.json", "data/seiyu.json", "data/yugai.json"].map(u => fetch(u + "?v=" + Date.now()).then(r => r.json())));
   const cards = Object.fromEntries([...s.map(e => [e.id, { ...e, _kind: "seiyu" }]), ...y.map(e => [e.id, { ...e, _kind: "yugai" }])]);
   const VS = window.VisualScience; VS.setAssets(reg);
-  const modes = [["A", "方式A：これまで（コード描画）", false], ["B", "方式B：素材＋引き出し線・拡大図", true]].filter(m => !only || only === m[0]);
+  const modes = [["A", "方式A：これまで（コード描画）", false], ["B", "方式B：素材＋引き出し線・拡大図", true], ["C", "方式C：Bの素材をパレットの色に", true, true]].filter(m => !only || only.includes(m[0]));
   document.getElementById("out").innerHTML = ids.filter(i => vis[i]).map(id => {
-    const cols = modes.map(([k, label, use]) => { VS.useAssets = use; return `<div class="c-col" data-mode="${k}"><h2>${label}</h2><div class="box">${VS.render(vis[id], cards[id] || {})}</div></div>`; }).join("");
+    const cols = modes.map(([k, label, use, color]) => { VS.useAssets = use; VS.colorAssets = !!color; return `<div class="c-col" data-mode="${k}"><h2>${label}</h2><div class="box">${VS.render(vis[id], cards[id] || {})}</div></div>`; }).join("");
     return `<div class="c-row" id="r-${id}" style="--n:${modes.length}"><p class="c-title">${(cards[id] || {}).title || id}</p>${cols}</div>`;
   }).join("");
-  VS.useAssets = true;
+  VS.useAssets = true; VS.colorAssets = false;
   document.body.dataset.ready = "1";
 })();
 </script>

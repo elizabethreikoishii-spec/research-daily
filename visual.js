@@ -15,7 +15,8 @@
   const asset = n => (VS.useAssets === false ? null : (REG.byId[n] || REG.byOld[n] || null));
   const one = (n, t, codeOnly) => {
     const a = codeOnly ? null : asset(n);
-    if (a) { if (USED) USED.add(a.id); return `<img class="vz-art sci" src="${esc(a.file)}" alt="${esc(a.name)}" loading="lazy" decoding="async" style="aspect-ratio:${a.ratio}">`; }
+    if (a) { if (USED) USED.add(a.id); const src = VS.colorAssets ? a.file.replace("assets/sci/", "assets/sci-c/") : a.file;   // カラー版（パレットに寄せた配色）
+      return `<img class="vz-art sci" src="${esc(src)}" alt="${esc(a.name)}" loading="lazy" decoding="async" style="aspect-ratio:${a.ratio}">`; }
     const L = IL(); return L ? L.ART(n, t ? tint(t) : undefined) : "";
   };
   const art = (names, t, cls = "") => {
@@ -260,7 +261,7 @@
     [...ids].map(i => REG.byId[i]).filter(Boolean).forEach(a => { const k = a.source.author + "｜" + a.source.license; (by[k] = by[k] || { a, n: [] }).n.push(a.name); });
     return Object.values(by).map(({ a }) => ({ author: a.source.author, license: a.source.license, licenseUrl: a.source.licenseUrl, authorUrl: a.source.authorUrl }));
   };
-  const creditHTML = list => list.length ? `<p class="vz-credit">イラスト：${list.map(c => `${esc(c.author)}（<a href="${esc(c.licenseUrl)}" target="_blank" rel="noopener">${esc(c.license)}</a>）`).join("、")}。余白などを調整して使用。<a href="credits.html" target="_blank" rel="noopener">素材の一覧</a></p>` : "";
+  const creditHTML = list => list.length ? `<p class="vz-credit">イラスト：${list.map(c => `${esc(c.author)}（<a href="${esc(c.licenseUrl)}" target="_blank" rel="noopener">${esc(c.license)}</a>）`).join("、")}。${VS.colorAssets ? "配色・余白を調整して使用" : "余白などを調整して使用"}。<a href="credits.html" target="_blank" rel="noopener">素材の一覧</a></p>` : "";
 
   const renderV2 = (v, e) => {
     USED = new Set();

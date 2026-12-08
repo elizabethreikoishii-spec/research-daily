@@ -11,6 +11,8 @@
 import json, os, re, sys, hashlib
 sys.path.insert(0, os.path.dirname(__file__))
 from catalog import ITEMS, CAT
+from catalog import RECOLOR, KEEP_COLOR
+from recolor import recolor, auto_mapping
 try:
     from catalog import PART
 except ImportError:
@@ -19,6 +21,7 @@ except ImportError:
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC = os.path.join(sys.argv[1] if len(sys.argv) > 1 else "/tmp/bioicons", "static/icons")
 OUT = os.path.join(R, "assets/sci")
+OUTC = os.path.join(R, "assets/sci-c")
 os.makedirs(OUT, exist_ok=True)
 
 LIC = {
@@ -86,6 +89,10 @@ with sync_playwright() as p:
         svg = re.sub(r'\s(width|height)="[^"]*"', "", svg, count=2)
         svg = re.sub(r'viewBox="[^"]*"', f'viewBox="{vb}"', svg, count=1) if "viewBox" in svg[:300] else svg.replace("<svg", f'<svg viewBox="{vb}"', 1)
         open(os.path.join(OUT, aid + ".svg"), "w").write(svg)
+        # パレットに寄せたカラー版（assets/sci-c/）
+        os.makedirs(OUTC, exist_ok=True)
+        csvg = svg if aid in KEEP_COLOR else recolor(svg, RECOLOR.get(aid) or auto_mapping(svg), sat=1.05)
+        open(os.path.join(OUTC, aid + ".svg"), "w").write(csvg)
         if own:
             reg.append({
                 "id": aid, "name": ja, "aliases": alias, "category": cat, "categoryName": CAT[cat], "tags": tags, "feature": feat,
@@ -104,7 +111,7 @@ with sync_playwright() as p:
             "replaces": repl, "anchors": anchors,
             "source": {"collection": "Bioicons", "collectionUrl": "https://bioicons.com/", "original": f"https://github.com/duerrsimon/bioicons/blob/main/static/icons/{path}.svg",
                        "originalName": name, "author": an, "authorUrl": au or "", "license": LIC[lic][0], "licenseUrl": LIC[lic][1]},
-            "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない",
+            "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。カラー版（assets/sci-c/）は配色を ELIGŌ のパレットに変更。形は変更していない",
         })
     b.close()
 json.dump({"version": 1, "categories": CAT, "assets": reg}, open(os.path.join(R, "data/sci_assets.json"), "w"), ensure_ascii=False, indent=1)
