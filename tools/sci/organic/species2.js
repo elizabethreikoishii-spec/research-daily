@@ -117,25 +117,40 @@ function drPetal(c, a0, hw, r0, R, sq, rot, col, r) {
 }
 
 function drFlower(c, R, r, o = {}) {
-  const out = [], sq = o.sq ?? .8, rot = o.rot ?? 0, bases = [];
-  // 外側から内側へ7重。花びらは幅広く重ね、すき間を作らない。内側ほど濃く、立ち上がって（つぶれが少なく）見える
-  const rings = [[1, 5, DR.inner, .85], [.8, 5, DR.mid, .8], [.6, 5, DR.outer, .78], [.4, 5, mix(DR.outer, DR.rim, .55), .8]];
-  rings.forEach(([s, n, col, hw], k) => {
-    const off = r() * 6.28, order = Array.from({ length: n }, (_, i) => i).sort(() => r() - .5);
-    for (const i of order) {
-      const a0 = off + i / n * 6.28 + r.range(-.08, .08);
-      const ps = drPetal(c, a0, hw * r.range(.9, 1.15), R * .03, R * s * (k === 0 ? r.range(.8, 1.12) : r.range(.92, 1.05)), sq * (1 + k * .04), rot, mix(col, r() < .5 ? DR.rim : DR.mid, r.range(0, .12)), r);
-      out.push(...ps); if (k < 2) bases.push(ps.base);
+  // 花びらを「輪」に並べない。黄金角で1枚ずつ回しながら、外から内へ、少しずつずらして重ねる
+  const out = [], sq = o.sq ?? .8, rot = o.rot ?? 0, N = o.n ?? 34, GA = 2.39996;
+  const T = (x, y) => [c[0] + x * Math.cos(rot) - y * sq * Math.sin(rot), c[1] + x * Math.sin(rot) + y * sq * Math.cos(rot)];
+  const a0 = r() * 6.28, bases = [];
+  for (let i = 0; i < N; i++) {
+    const t = i / (N - 1);
+    const th = a0 + i * GA + r.range(-.25, .25);
+    const rho = R * .4 * Math.pow(1 - t, .85) * r.range(.88, 1.1);     // 花びらの中心の位置（外側ほど遠い）
+    const size = R * (.52 * Math.pow(1 - t, .6) + .22) * r.range(.88, 1.12);
+    const w = size * r.range(1.05, 1.3), h = size * r.range(.6, .75);    // 横長の貝殻形
+    const ph = r() * 6.28, n = 40, pts = [];
+    for (let q = 0; q < n; q++) {
+      const u = q / n * 6.28;
+      // 外側の縁（u が 0 付近）はゆるく波打ち、内側（付け根）は細くすぼまる
+      const out = Math.cos(u);
+      const ww = w * (1 + .06 * Math.sin(3 * u + ph)) * (out < 0 ? 1 + .35 * out : 1);
+      const x = Math.cos(u) * h, y = Math.sin(u) * ww * .5;
+      const xr = x * Math.cos(th) - y * Math.sin(th), yr = x * Math.sin(th) + y * Math.cos(th);
+      pts.push(T(Math.cos(th) * rho + xr, Math.sin(th) * rho + yr));
     }
-  });
-  // 花全体の立体感：外形をまとめ、右下に陰、左上に光、中心にくぼみの陰
-  let sil = bases[0].clone({ insert: false }); for (const b of bases.slice(1)) { const u = sil.unite(b, { insert: false }); sil = u; }
-  const sh = sil.subtract(sil.clone({ insert: false }).translate(V(-R * .25, -R * .22 * sq)), { insert: false }); sh.fillColor = DR.deep; sh.opacity = .12; out.push(sh);
-  // 中心：花びらのたたみと、少しのぞく雄しべ
-  for (let k = 0; k < 3; k++) { const a = r() * 6.28, d = r.range(0, R * .1); out.push(...blobPetalFold([c[0] + Math.cos(a) * d, c[1] + Math.sin(a) * d * sq], R * r.range(.05, .08), r)); }
-  for (let k = 0; k < 8; k++) { const a = r() * 6.28, d = Math.sqrt(r()) * R * .08; out.push(shape(Array.from({ length: 10 }, (_, j) => { const t = j / 10 * 6.28; return [c[0] + Math.cos(a) * d + Math.cos(t) * .9, c[1] + Math.sin(a) * d * sq + Math.sin(t) * .9]; }), mix('#e9b94a', '#c9913a', r()), { opacity: .85 })); }
-  // 花びらの重なりを示す、やわらかい陰の弧（内側の数か所だけ）
-  for (let k = 0; k < 3; k++) { const a0 = r() * 6.28, rad = R * r.range(.45, .75); const arc = []; for (let i = 0; i <= 12; i++) { const a = a0 + i / 12 * r.range(.6, 1.1); arc.push([c[0] + Math.cos(a) * rad, c[1] + Math.sin(a) * rad * sq, Math.sin(Math.PI * i / 12)]); } const bb = brush(arc, DR.inner, { size: R * .05, thinning: .7, taperStart: 4, taperEnd: 4, opacity: .3 }); if (bb) out.push(bb); }
+    // 色：外側の花びらほど濃く、内側ほど淡く（光は中央に）
+    const col = mix(DR.inner, mix(DR.outer, DR.rim, .6), Math.pow(t, .8) * r.range(.85, 1.1));
+    const p = shape(pts, col); out.push(p);
+    const dx = Math.cos(th), dy = Math.sin(th) * sq;
+    // 付け根側（中心寄り）を少し暗く、外の縁を明るく：どちらも花びら自身をずらして作る
+    const dk = p.subtract(p.clone({ insert: false }).translate(V(-dx * size * .35, -dy * size * .35)), { insert: false }); dk.fillColor = DR.deep; dk.opacity = .16; out.push(dk);
+    const lt = p.subtract(p.clone({ insert: false }).translate(V(dx * size * .14, dy * size * .14)), { insert: false }); lt.fillColor = DR.rim; lt.opacity = .4; out.push(lt);
+    if (i < 8) bases.push(p);
+  }
+  // 花全体：右下にだけ、ごく弱い陰
+  let sil = bases[0].clone({ insert: false }); for (const b of bases.slice(1)) sil = sil.unite(b, { insert: false });
+  const sh = sil.subtract(sil.clone({ insert: false }).translate(V(-R * .25, -R * .22 * sq)), { insert: false }); sh.fillColor = DR.deep; sh.opacity = .1; out.push(sh);
+  // 中心：少しのぞく雄しべ
+  for (let k = 0; k < 8; k++) { const a = r() * 6.28, d = Math.sqrt(r()) * R * .07; out.push(shape(Array.from({ length: 10 }, (_, j) => { const u = j / 10 * 6.28; const p0 = T(Math.cos(a) * d, Math.sin(a) * d); return [p0[0] + Math.cos(u) * .9, p0[1] + Math.sin(u) * .9]; }), mix('#e9b94a', '#c9913a', r()), { opacity: .85 })); }
   return out;
 }
 function blobPetalFold(c, R, r) {
