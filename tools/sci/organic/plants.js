@@ -22,8 +22,8 @@ function sepalPts(neck, dir, s, k, r, curl) {
   const b = [neck[0] + nx * off - dx * s.R * .25, neck[1] + ny * off - dy * s.R * .25];
   const spread = k * r.range(.48, .56);
   const ang = Math.atan2(dy, dx) + spread;
-  const len = s.R * r.range(1.1, 1.3) * (1 - Math.abs(k) * .05);
-  return leafPts(b, ang, len, s.R * r.range(.36, .44), r, { kind: 'ovate', bend: curl * .5 * Math.sign(k || 1), wobble: .03 });
+  const len = s.R * r.range(1.3, 1.5) * (1 - Math.abs(k) * .05);
+  return leafPts(b, ang, len, s.R * r.range(.42, .5), r, { kind: 'ovate', bend: curl * .5 * Math.sign(k || 1), wobble: .03 });
 }
 
 function headPts(c, R, r, sq = 1, rot = 0) {
@@ -61,7 +61,7 @@ function cloveA(s, r, pal = CL) {
   const fi = r() < .5 ? 1 : 2; const back = sep.filter((_, i) => i !== fi), front = [sep[fi]];
   for (const [i, sp] of back.entries()) { const p = shape(sp.outline, i === 1 || (fi === 1 && i === 1) ? pal.sepD : pal.sep); o.push(p, crescent(p, 1.2, pal.sepD, .85)); }
   const head = shape(headPts(hc, s.R, r, s.sq ?? 1, Math.atan2(g.dir[1], g.dir[0])), pal.head);
-  o.push(head, crescent(head, s.R * .2, pal.headD, .85), glow(head, .55, s.R * .25, pal.headL, .7));
+  o.push(head, crescent(head, s.R * .24, pal.headD, .85), glow(head, .62, s.R * .2, mix(pal.head, pal.headL, .5), .8), glow(head, .3, s.R * .42, pal.headL, .9));
   // 花びらの重なり：頭の上を横切る2本の弧
   for (let k = 0; k < 2; k++) {
     const a0 = Math.atan2(g.dir[1], g.dir[0]) + (k ? 1 : -1) * r.range(.9, 1.3);
@@ -160,7 +160,7 @@ function thymeStructure(r, o = {}) {
   // 側枝：中ほどの節から短い枝
   const side = [];
   for (const s of stems) {
-    const k = 1 + Math.floor(r() * 2);
+    const k = r() < (o.sideRate ?? 1) ? 1 + Math.floor(r() * 2) : 0;
     for (let j = 0; j < k; j++) {
       const t = r.range(.3, .62), i = Math.floor(t * 60), p = s.pts[i], [tx, ty] = tangentAt(s.pts, i);
       const sgn = r() < .5 ? -1 : 1, a = Math.atan2(ty, tx) + sgn * r.range(.4, .7), L = s.len * r.range(.25, .42);
@@ -281,7 +281,7 @@ function flowerHead(tip, a, r, F, depth) {
   return out;
 }
 
-export function thyme1(seed = 21) { return drawThyme(rng(seed), 'shape', { stems: 5, vein: true, leaf: 12, spread: 1.0, len: 160, axil: .4 }); }
+export function thyme1(seed = 21) { return drawThyme(rng(seed), 'shape', { stems: 5, vein: true, leaf: 12, spread: 1.0, len: 160, axil: .2, sideRate: .55 }); }
 export function thyme2(seed = 22) { return drawThyme(rng(seed), 'cut', { stems: 6, leaf: 12.5, spread: 1.1, len: 160, axil: .45 }); }
 export function thyme3(seed = 23) {
   const F = { calyx: '#8a6a7f', back: '#d9b0dc', front: '#f6e2f1', shade: '#b98bc2', eye: '#9b5a98' };
