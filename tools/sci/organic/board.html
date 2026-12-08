@@ -1,0 +1,24 @@
+<html><head><meta charset=utf-8><style>
+body{font:13px sans-serif;margin:12px;background:#fff}h3{margin:6px 0}
+.row{display:flex;gap:12px;margin-bottom:14px}.card{border:1px solid #e3e3e3;border-radius:8px;padding:6px;text-align:center}
+.big svg{width:300px;height:300px}.ref{display:flex;align-items:center;gap:10px;margin:0 0 8px}.ref img{width:90px}.sm{display:flex;gap:6px;justify-content:center;align-items:end}.sm svg{width:64px;height:64px}
+</style></head><body><canvas id=c width=200 height=200 style="display:none"></canvas><div class=ref><img src=ref_mouse.svg><span>← 並べる基準：Servier の質感（マウス）。下の小さい絵はスマホでの表示サイズ</span></div><div id=out></div>
+<script type=module>
+import { P } from './organic.js';
+import * as PL from './plants.js';
+P.setup(document.getElementById('c'));
+const V = [['clove1','クローブ A：陰影のある色面'],['clove2','クローブ B：切り絵の色面'],['clove3','クローブ C：構図から（生のつぼみ＋乾燥）'],
+           ['thyme1','タイム A：陰影のある色面'],['thyme2','タイム B：切り絵の色面'],['thyme3','タイム C：構図から（花の咲く株）']];
+const svgs = {}; let html='';
+try{
+for (const [k] of V) {
+  P.project.clear(); const items = PL[k](); 
+  const g = new P.Group(items.filter(Boolean)); const b = g.bounds.expand(4);
+  let s = P.project.exportSVG({asString:true});
+  s = s.replace(/<svg([^>]*?)width="[^"]*"([^>]*?)height="[^"]*"/,'<svg$1$2').replace('<svg',`<svg viewBox="${b.x.toFixed(1)} ${b.y.toFixed(1)} ${b.width.toFixed(1)} ${b.height.toFixed(1)}"`);
+  svgs[k]=s;
+}
+for (let i=0;i<2;i++){ html+='<div class=row>'; for (const [k,t] of V.slice(i*3,i*3+3)) html+=`<div class=card><h3>${t}</h3><div class=big>${svgs[k]}</div><div class=sm>${svgs[k]}${svgs[k].replace('<svg','<svg style="width:40px;height:40px"')}</div></div>`; html+='</div>'; }
+document.getElementById('out').innerHTML=html; window.SVGS=svgs; window.OUT='ok';
+}catch(e){ window.OUT='ERR '+e.stack }
+</script></body></html>

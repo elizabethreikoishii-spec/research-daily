@@ -1,0 +1,9 @@
+<html><head><meta charset=utf-8><style>body{margin:0;display:flex;flex-wrap:wrap}svg{width:560px;height:560px;border:1px solid #eee}</style></head><body><canvas id=c width=200 height=200 style="display:none"></canvas><div id=out style="display:flex;flex-wrap:wrap"></div>
+<script type=module>
+import { P } from './organic.js'; import * as PL from './plants.js';
+P.setup(document.getElementById('c'));
+const ks = new URLSearchParams(location.search).get('k').split(','); let h='';
+try{ for (const k of ks){ P.project.clear(); const g=new P.Group(PL[k]().filter(Boolean)); const b=g.bounds.expand(4);
+ let s=P.project.exportSVG({asString:true}).replace(/<svg([^>]*?)width="[^"]*"([^>]*?)height="[^"]*"/,'<svg$1$2').replace('<svg',`<svg viewBox="${b.x} ${b.y} ${b.width} ${b.height}"`); h+=s; }
+ document.getElementById('out').innerHTML=h; window.OUT='ok'; }catch(e){window.OUT='ERR '+e.stack}
+</script></body></html>
