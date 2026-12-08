@@ -27,13 +27,44 @@ export function peppermint(seed = 32) {
     tip: (p, a, st, r) => st.side ? [] : spike([p[0] - Math.cos(a) * 4, p[1] - Math.sin(a) * 4], a, r, { len: 22, width: 3, fr: 1.7, whorls: 8, per: 5, crowd: .9, cols: ['#c39bd3', '#e6d0ec', '#9a73ad'], axis: '#7a6688' }) });
 }
 
-// ローズマリー：木質の茎、裏が白っぽい針状の葉が密に、淡い青の小花
+// ローズマリー：細くまっすぐな葉が、節ごとに角度と長さを変えてつく（向きをそろえない）。葉のつけ根に薄紫の小花
 export function rosemary(seed = 33) {
-  const r = rng(seed);
-  const sts = structure(r, { n: 4, spread: .9, len: 160, base: [100, 192], sideRate: .5, bow: .7 });
-  return grow(r, sts, { cols: DARK, leaf: 17, phyllo: 'dense', kinds: ['needle'], wr: .1, angle: [.45, .85], gap: .042, gapSide: .06, petiole: 0, underside: '#d3e3d8', stemW: 2.3, wood: '#8a6c58', woodTo: .65, bend: .15,
-    sizeProfile: t => .75 + .25 * Math.sin(Math.PI * t) - t * .3,
-    tip: (p, a, st, r) => { const o = []; for (let k = 0; k < (st.side ? 1 : 3); k++) { const tt = r.range(.55, .85), i = Math.floor(tt * (st.pts.length - 1)), q = st.pts[i]; const s = r() < .5 ? -1 : 1; const [tx, ty] = tangentAt(st.pts, i); o.push(...flower5([q[0] - ty * 5 * s, q[1] + tx * 5 * s], r.range(2.6, 3.4), r, ['#a9bde9', '#7f97cf', '#e8eefb'])); } return o; } });
+  const r = rng(seed), out = [];
+  const C = { a: '#3f7556', b: '#5b9068', c: '#7aa87c', under: '#c9dcc8' };
+  const stems = [
+    { ctrl: [[96, 196], [92, 150], [70, 100], [46, 52]], len: 160, depth: .3 },
+    { ctrl: [[100, 196], [108, 140], [118, 80], [122, 14]], len: 190, depth: .7 },
+  ];
+  for (const st of stems) {
+    const pts = sampleCurve(st.ctrl, 80), N = 80;
+    out.push(brush(pts.map((q, i) => [q[0], q[1], 1 - i / N * .7]), mix('#8a6c58', '#6f8a5a', .55), { size: 1.4, thinning: .5, taperEnd: 16 }));
+    // 葉は奥（茎の後ろ）と手前に分けて重ねる
+    const back = [], front = [];
+    let t = .06;
+    while (t < .99) {
+      const i = Math.floor(t * N), q = pts[i], [tx, ty] = tangentAt(pts, i), a0 = Math.atan2(ty, tx);
+      const k = 2 + Math.floor(r() * 2);
+      for (let j = 0; j < k; j++) {
+        const s = r() < .5 ? -1 : 1;
+        // 開く角度：上へ立つ葉から、横へ大きく開く葉まで
+        const ang = a0 + s * r.range(.25, 1.45);
+        const L = r.range(15, 26) * (1 - t * .4), W = L * r.range(.065, .085);
+        const g = leafGeom(q, ang, L, W, r, { kind: 'needle', bend: r.range(-.05, .05), asym: .3, wobble: .01 });
+        const col = mix(C.a, r() < .5 ? C.b : C.c, r.range(0, .7));
+        (r() < .4 ? back : front).push([g, col]);
+      }
+      t += r.range(.026, .045) * (1.1 - t * .3);
+    }
+    const paint = ([g, col]) => paintLeaf(g, r, { base: col, shade: darken(col, .18), light: C.c, vein: darken(col, .3) }, { underside: C.under, glow: false, halfOpacity: .35 });
+    out.splice(out.length - 1, 0, ...back.flatMap(paint));
+    out.push(...front.flatMap(paint));
+    // 葉のつけ根に咲く薄紫の小花（2〜4輪ずつ）
+    for (let c = 0; c < 4; c++) {
+      const i = Math.floor(r.range(.3, .85) * N), q = pts[i];
+      for (let j = 0; j < 2 + Math.floor(r() * 3); j++) out.push(...flower5([q[0] + r.range(-5, 5), q[1] + r.range(-4, 3)], r.range(2.6, 3.4), r, ['#b7a3e6', '#9580d2', '#6f58b0']));
+    }
+  }
+  return out.filter(Boolean);
 }
 
 // ティーツリー：細い線形の葉が密につく枝と、白いブラシ状の花穂
