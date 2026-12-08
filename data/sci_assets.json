@@ -3313,22 +3313,22 @@
    ],
    "feature": "幅広い卵形で鋸歯の粗い、やわらかな濃い緑の葉が対生",
    "file": "assets/sci/patchouli.svg",
-   "ratio": 0.657,
-   "bytes": 81625,
+   "ratio": 0.897,
+   "bytes": 125062,
    "replaces": null,
    "anchors": null,
    "part": "葉（乾燥・発酵）",
    "source": {
     "collection": "ELIGŌ 科学イラスト",
     "collectionUrl": "",
-    "original": "tools/sci/eligo/plants.py",
+    "original": "tools/sci/organic/plants.js",
     "originalName": "plant-patchouli",
     "author": "ELIGŌ（Daily Research）",
     "authorUrl": "",
     "license": "オリジナル",
     "licenseUrl": ""
    },
-   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
   },
   {
    "id": "frankincense",
@@ -3416,22 +3416,22 @@
    ],
    "feature": "花びらが重なったカップ形の花と、鋸歯のある葉・とげのある茎",
    "file": "assets/sci/rose.svg",
-   "ratio": 0.517,
-   "bytes": 63802,
+   "ratio": 0.675,
+   "bytes": 33175,
    "replaces": null,
    "anchors": null,
    "part": "花びら",
    "source": {
     "collection": "ELIGŌ 科学イラスト",
     "collectionUrl": "",
-    "original": "tools/sci/eligo/plants.py",
+    "original": "tools/sci/organic/plants.js",
     "originalName": "plant-rose",
     "author": "ELIGŌ（Daily Research）",
     "authorUrl": "",
     "license": "オリジナル",
     "licenseUrl": ""
    },
-   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
   },
   {
    "id": "ginger",
@@ -3519,22 +3519,22 @@
    ],
    "feature": "赤みのある茎に丸みのある卵形の葉が対生し、枝先にピンクの小花の房",
    "file": "assets/sci/oregano.svg",
-   "ratio": 0.77,
-   "bytes": 71516,
+   "ratio": 0.819,
+   "bytes": 160942,
    "replaces": null,
    "anchors": null,
    "part": "葉と花のついた枝先",
    "source": {
     "collection": "ELIGŌ 科学イラスト",
     "collectionUrl": "",
-    "original": "tools/sci/eligo/plants.py",
+    "original": "tools/sci/organic/plants.js",
     "originalName": "plant-oregano",
     "author": "ELIGŌ（Daily Research）",
     "authorUrl": "",
     "license": "オリジナル",
     "licenseUrl": ""
    },
-   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
   },
   {
    "id": "geranium",
@@ -3552,22 +3552,22 @@
    ],
    "feature": "深く切れ込んだ手のひら形の葉と、濃い筋のあるピンクの小花が傘状に集まる",
    "file": "assets/sci/geranium.svg",
-   "ratio": 0.937,
-   "bytes": 32400,
+   "ratio": 1.097,
+   "bytes": 82071,
    "replaces": null,
    "anchors": null,
    "part": "葉",
    "source": {
     "collection": "ELIGŌ 科学イラスト",
     "collectionUrl": "",
-    "original": "tools/sci/eligo/plants.py",
+    "original": "tools/sci/organic/plants.js",
     "originalName": "plant-geranium",
     "author": "ELIGŌ（Daily Research）",
     "authorUrl": "",
     "license": "オリジナル",
     "licenseUrl": ""
    },
-   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
   },
   {
    "id": "basil",
@@ -3586,22 +3586,22 @@
    ],
    "feature": "つやのある大きな卵形の葉が対生し、先に白い小花の穂",
    "file": "assets/sci/basil.svg",
-   "ratio": 0.624,
-   "bytes": 54053,
+   "ratio": 0.595,
+   "bytes": 71781,
    "replaces": null,
    "anchors": null,
    "part": "葉と花のついた枝先",
    "source": {
     "collection": "ELIGŌ 科学イラスト",
     "collectionUrl": "",
-    "original": "tools/sci/eligo/plants.py",
+    "original": "tools/sci/organic/plants.js",
     "originalName": "plant-basil",
     "author": "ELIGŌ（Daily Research）",
     "authorUrl": "",
     "license": "オリジナル",
     "licenseUrl": ""
    },
-   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
   },
   {
    "id": "bergamot",
