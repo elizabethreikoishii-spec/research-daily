@@ -28,7 +28,7 @@ CAT = {
 }
 
 # 精油を取る部位（ELIGŌ の植物）
-PART = {"lavender": "花穂", "thyme": "葉と花のついた枝先", "clove": "花のつぼみ（乾燥）", "peppermint": "葉", "rosemary": "葉", "tea-tree": "葉と枝先",
+PART = {"lavender": "花穂", "thyme": "葉と花のついた枝先", "clove": "花のつぼみ（乾燥）", "thyme-whole": "葉と花のついた枝先", "clove-whole": "花のつぼみ（乾燥）", "peppermint": "葉", "rosemary": "葉", "tea-tree": "葉と枝先",
         "eucalyptus": "葉", "patchouli": "葉（乾燥・発酵）", "frankincense": "樹脂", "orange-fruit": "果皮", "rose": "花びら", "ginger": "根茎",
         "cinnamon": "樹皮", "oregano": "葉と花のついた枝先", "geranium": "葉", "basil": "葉と花のついた枝先", "bergamot": "果皮", "ylang-ylang": "花",
         "turmeric": "根茎", "litsea": "果実", "myrrh": "樹脂", "cardamom": "種"}
@@ -140,8 +140,10 @@ ITEMS = [
 
     # --- ELIGŌ オリジナルの植物（精油の原料）。tools/sci/eligo/plants.py で描画 ---
     ("eligo:plant-lavender", "lavender", "ラベンダー", ["真正ラベンダー", "Lavandula angustifolia"], "plant", ["精油の原料", "シソ科", "花"], "灰緑の細長い葉と、長い花茎の先の紫の花穂", "lavender", None),
-    ("eligo:plant-thyme", "thyme", "タイム", ["タチジャコウソウ", "Thymus vulgaris"], "plant", ["精油の原料", "シソ科", "葉"], "細い茎が上へ枝分かれし、先のとがった小さな卵形の葉が対生。節と枝先に葉が集まる", "thyme", None),
-    ("eligo:plant-clove", "clove", "クローブ", ["チョウジ", "丁子", "Syzygium aromaticum"], "plant", ["精油の原料", "フトモモ科", "つぼみ", "スパイス"], "乾燥した花のつぼみ。細長い花托の先に4枚のがくと、丸い花びらの頭（釘の形）", "clove", None),
+    ("eligo:plant-thyme", "thyme", "タイム", ["タチジャコウソウ", "Thymus vulgaris"], "plant", ["精油の原料", "シソ科", "葉"], "細い茎が根元から扇形に広がり、外側ほどしなる。先のとがった小さな葉が十字対生し、枝先ほど小さく詰まる", "thyme", None),
+    ("eligo:plant-clove", "clove", "クローブ", ["チョウジ", "丁子", "Syzygium aromaticum"], "plant", ["精油の原料", "フトモモ科", "つぼみ", "スパイス"], "乾燥した花のつぼみ。根元へ細る軸の先に、頭を包むように開く4枚のがくと、丸い花びらの頭（釘の形）。1本ずつ長さや曲がりが違う", "clove", None),
+    ("eligo:plant-clove-whole", "clove-whole", "クローブ（つぼみの房と乾燥）", ["チョウジ", "丁子", "クローブの木", "Syzygium aromaticum"], "plant", ["精油の原料", "フトモモ科", "つぼみ", "植物全体"], "枝先に房になってつく赤いつぼみと、それを乾燥させたクローブ。原料がつぼみであることを示す", None, None),
+    ("eligo:plant-thyme-whole", "thyme-whole", "タイム（花の咲く株）", ["タチジャコウソウ", "Thymus vulgaris", "タイムの花"], "plant", ["精油の原料", "シソ科", "花", "植物全体"], "根元から細い枝が広がる株。枝先に淡いピンクの小さな花が穂のように集まる", None, None),
     ("eligo:plant-peppermint", "peppermint", "ペパーミント", ["西洋ハッカ", "ミント", "Mentha × piperita"], "plant", ["精油の原料", "シソ科", "葉"], "紫がかった四角い茎に、鋸歯と目立つ葉脈のある葉が対生。先に淡い紫の花穂", "mint", None),
     ("eligo:plant-rosemary", "rosemary", "ローズマリー", ["マンネンロウ", "Salvia rosmarinus"], "plant", ["精油の原料", "シソ科", "葉"], "木質の茎に、裏が白っぽい針状の葉が密につき、淡い青の小花", "rosemary", None),
     ("eligo:plant-tea-tree", "tea-tree", "ティーツリー", ["メラレウカ", "Melaleuca alternifolia"], "plant", ["精油の原料", "フトモモ科", "葉"], "細長い線形の葉が密につく枝と、白いブラシ状の花穂", None, None),
@@ -246,6 +248,6 @@ RECOLOR = {
     "rbc": {8: "#e27488"}, "intestine": {347: "#e38393"}, "lung": {340: "#f6c3af", 50: "#fbe7ab", 190: "#a3ddcc"},
     "lemon": {48: "#f9d65a", 35: "#d38e68"}, "dish": {197: "#62b5c9", 57: "#f8d897", 28: "#f2a377", 345: "#e27488"},
     "tube": {192: "#62b5c9", 45: "#f5c374"},
-    "lavender": {264: "#9b6fd0", 103: "#72c2a5"}, "thyme": {100: "#72c2a5", 140: "#72c2a5", 30: "#b0697e"}, "clove": {24: "#d38e68"},
+    "lavender": {264: "#9b6fd0", 103: "#72c2a5"}, "clove": {24: "#d38e68"},
 }
-KEEP_COLOR = {"dna", "clove"}   # clove＝乾燥したつぼみの茶色が見分けに必要   # 塗り替えない素材
+KEEP_COLOR = {"dna", "clove", "thyme", "clove-whole", "thyme-whole"}   # clove＝乾燥したつぼみの茶色が見分けに必要   # 塗り替えない素材

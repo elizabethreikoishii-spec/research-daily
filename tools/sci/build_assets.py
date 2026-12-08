@@ -98,9 +98,9 @@ with sync_playwright() as p:
                 "id": aid, "name": ja, "aliases": alias, "category": cat, "categoryName": CAT[cat], "tags": tags, "feature": feat,
                 "file": f"assets/sci/{aid}.svg", "ratio": round(w / h, 3) if h else 1, "bytes": len(svg.encode()),
                 "replaces": repl, "anchors": anchors, "part": PART.get(aid, ""),
-                "source": {"collection": "ELIGŌ 科学イラスト", "collectionUrl": "", "original": f"tools/sci/eligo/plants.py", "originalName": path[6:],
+                "source": {"collection": "ELIGŌ 科学イラスト", "collectionUrl": "", "original": ("tools/sci/organic/plants.js" if path[6:] in ("plant-clove", "plant-thyme", "plant-clove-whole", "plant-thyme-whole") else "tools/sci/eligo/plants.py"), "originalName": path[6:],
                            "author": "ELIGŌ（Daily Research）", "authorUrl": "", "license": "オリジナル", "licenseUrl": ""},
-                "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）",
+                "modified": ("オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）" if path[6:] in ("plant-clove", "plant-thyme", "plant-clove-whole", "plant-thyme-whole") else "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"),
             })
             continue
         lic, cat_src, auth, name = path.split("/")

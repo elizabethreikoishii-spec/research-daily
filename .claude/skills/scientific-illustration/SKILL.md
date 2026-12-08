@@ -8,6 +8,9 @@ description: Daily Research の VISUAL SCIENCE（論文ごとの図解）で、�
 ## 画風（2026年12月8日に本人が決定）
 **画風は「Servier の質感＋本人のパレット」が正式**（本人確認済み）。Servier Medical Art や bioicons の写実的な形と陰影はそのまま使い、色だけ本人のパレットに寄せる（`assets/sci-c/`、`tools/sci/recolor.py`）。デフォルメしすぎない。
 自前で描く素材（`tools/sci/eligo/`）も同じ描き方にそろえる。**線はカクつかせない**：外形は点を多く取り、`tools/sci/curves.py` の `fit_path`（Paper.js の simplify と同じ Schneider 法）でベジェに当てはめる。入り抜きのある線は `stroke_path`（perfect-freehand の移植）。小さい部品ほど輪郭を細くする。開発用の道具は本番に置かず、完成した SVG だけを assets に置く。
+
+**植物の描き方（クローブ・タイムで決定。ほかの植物は順に移行）**：輪郭線は使わず、色面だけで形を出す（基本色 → 右下の影 → 左上の明るい面）。同じ形を回転・拡大して並べない。1枚・1本ずつ形と大きさを変え、葉序（十字対生など）は守りながら、枝のしなり・葉の向き・密度に変化をつける。部品は `tools/sci/organic/`（Paper.js で形の合体・差分、Perfect Freehand で茎や脈の線）。
+**構図の使い分け**：精油の原料部分を見せる図解は部分の構図（`clove`・`thyme`）、植物全体や「原料がつぼみ・花であること」を伝える図解は全体の構図（`clove-whole`・`thyme-whole`）。
 目標は「分かりやすくて、おしゃれで、親しみやすい」。描画技術の複雑さではなく、形・配色・構図で美しさを出す。グラデーション・粒子・フィルターは使わない。
 （手描きフラット tools/sci/flat とエディトリアル調 tools/sci/editorial は試作として残すが、使わない）
 

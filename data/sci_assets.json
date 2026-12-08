@@ -3039,24 +3039,24 @@
     "シソ科",
     "葉"
    ],
-   "feature": "細い茎が上へ枝分かれし、先のとがった小さな卵形の葉が対生。節と枝先に葉が集まる",
+   "feature": "細い茎が根元から扇形に広がり、外側ほどしなる。先のとがった小さな葉が十字対生し、枝先ほど小さく詰まる",
    "file": "assets/sci/thyme.svg",
-   "ratio": 0.611,
-   "bytes": 130238,
+   "ratio": 0.866,
+   "bytes": 82452,
    "replaces": "thyme",
    "anchors": null,
    "part": "葉と花のついた枝先",
    "source": {
     "collection": "ELIGŌ 科学イラスト",
     "collectionUrl": "",
-    "original": "tools/sci/eligo/plants.py",
+    "original": "tools/sci/organic/plants.js",
     "originalName": "plant-thyme",
     "author": "ELIGŌ（Daily Research）",
     "authorUrl": "",
     "license": "オリジナル",
     "licenseUrl": ""
    },
-   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
   },
   {
    "id": "clove",
@@ -3074,24 +3074,95 @@
     "つぼみ",
     "スパイス"
    ],
-   "feature": "乾燥した花のつぼみ。細長い花托の先に4枚のがくと、丸い花びらの頭（釘の形）",
+   "feature": "乾燥した花のつぼみ。根元へ細る軸の先に、頭を包むように開く4枚のがくと、丸い花びらの頭（釘の形）。1本ずつ長さや曲がりが違う",
    "file": "assets/sci/clove.svg",
-   "ratio": 0.829,
-   "bytes": 20574,
+   "ratio": 0.821,
+   "bytes": 25079,
    "replaces": "clove",
    "anchors": null,
    "part": "花のつぼみ（乾燥）",
    "source": {
     "collection": "ELIGŌ 科学イラスト",
     "collectionUrl": "",
-    "original": "tools/sci/eligo/plants.py",
+    "original": "tools/sci/organic/plants.js",
     "originalName": "plant-clove",
     "author": "ELIGŌ（Daily Research）",
     "authorUrl": "",
     "license": "オリジナル",
     "licenseUrl": ""
    },
-   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
+  },
+  {
+   "id": "clove-whole",
+   "name": "クローブ（つぼみの房と乾燥）",
+   "aliases": [
+    "チョウジ",
+    "丁子",
+    "クローブの木",
+    "Syzygium aromaticum"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "精油の原料",
+    "フトモモ科",
+    "つぼみ",
+    "植物全体"
+   ],
+   "feature": "枝先に房になってつく赤いつぼみと、それを乾燥させたクローブ。原料がつぼみであることを示す",
+   "file": "assets/sci/clove-whole.svg",
+   "ratio": 0.806,
+   "bytes": 55991,
+   "replaces": null,
+   "anchors": null,
+   "part": "花のつぼみ（乾燥）",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/organic/plants.js",
+    "originalName": "plant-clove-whole",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
+  },
+  {
+   "id": "thyme-whole",
+   "name": "タイム（花の咲く株）",
+   "aliases": [
+    "タチジャコウソウ",
+    "Thymus vulgaris",
+    "タイムの花"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "精油の原料",
+    "シソ科",
+    "花",
+    "植物全体"
+   ],
+   "feature": "根元から細い枝が広がる株。枝先に淡いピンクの小さな花が穂のように集まる",
+   "file": "assets/sci/thyme-whole.svg",
+   "ratio": 1.169,
+   "bytes": 283640,
+   "replaces": null,
+   "anchors": null,
+   "part": "葉と花のついた枝先",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/organic/plants.js",
+    "originalName": "plant-thyme-whole",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
   },
   {
    "id": "peppermint",

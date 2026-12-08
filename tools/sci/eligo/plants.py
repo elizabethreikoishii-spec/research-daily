@@ -542,9 +542,13 @@ PLANTS = {
     "turmeric": turmeric, "litsea": litsea, "myrrh": myrrh, "cardamom": cardamom,
 }
 
+# クローブとタイムは tools/sci/organic（Paper.js 版）で描く。ここでは書き出さない
+ORGANIC = {"clove", "thyme"}
+
 if __name__ == "__main__":
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "svg")
     os.makedirs(out, exist_ok=True)
     for k, fn in PLANTS.items():
+        if k in ORGANIC: continue
         open(os.path.join(out, f"plant-{k}.svg"), "w").write(fn())
     print(len(PLANTS), "枚")
