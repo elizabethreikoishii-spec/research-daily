@@ -32,7 +32,7 @@
 
   // VISUAL SCIENCE：図解データは別ファイル。最初に開いたときに1回だけ読み込む
   let visual = null, visualLoading = null;
-  const vsHTML = e => (visual && visual[e.id] && window.VisualScience) ? window.VisualScience.render(visual[e.id]) : "";
+  const vsHTML = (e, kind) => (visual && visual[e.id] && window.VisualScience) ? window.VisualScience.render(visual[e.id], {...e, _kind: kind || (state.data.yugai.includes(e) ? "yugai" : "seiyu")}) : "";
   const loadVisual = () => visualLoading || (visualLoading = fetch("data/visual.json?v=" + Date.now().toString().slice(0,-5))
     .then(r => r.ok ? r.json() : {}).catch(() => ({})).then(v => {
       visual = v;
