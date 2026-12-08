@@ -88,59 +88,108 @@ export function geranium(seed = 44) {
   return out.filter(Boolean);
 }
 
-// ローズ：花びらが重なったカップ形の花と、鋸歯のある複葉・とげのある茎
-function roseBloom(c, R, r) {
-  // 花びらを奥から手前へ重ねる。色は同じピンクの中で少しずつ変え、1枚ずつ付け根を暗く・縁を明るく
-  const out = [], BASE = '#e27488', DEEP = '#c55a76', LIGHT = '#f2a2b1', EDGE = '#fbd0d8';
-  const petal = (cx, cy, w, h, rot, cupped) => {
-    const pts = []; for (let q = 0; q < 48; q++) { const t = q / 48 * 6.28; const x = Math.cos(t) * w * (1 + .07 * Math.cos(3 * t + rot * 3)); const y = Math.sin(t) * h * (Math.sin(t) > 0 ? 1 : (cupped ? .55 : .9)); pts.push([cx + x * Math.cos(rot) - y * Math.sin(rot), cy + x * Math.sin(rot) + y * Math.cos(rot)]); }
-    const col = mix(BASE, r() < .5 ? LIGHT : DEEP, r.range(0, .25));
-    const p = shape(pts, col);
-    const o = [p, crescent(p, Math.max(.8, h * .22), DEEP, .55)];
-    // 縁（反り返り）だけ明るく：上へずらした自分との差
-    const rim = p.subtract(p.clone({ insert: false }).translate(V(0, h * .22))); rim.fillColor = EDGE; rim.opacity = .55; o.push(rim);
-    return o;
-  };
-  // 奥の花びら（大きく開く）
-  for (const [dx, dy, w, h, rt] of [[-.42, -.1, .5, .4, -.45], [.42, -.12, .5, .4, .45], [0, -.32, .52, .36, 0], [-.6, .12, .36, .34, -.9], [.6, .1, .36, .34, .9]]) out.push(...petal(c[0] + dx * R, c[1] + dy * R, w * R, h * R, rt, false));
-  // 中心：小さく巻いた花びら
-  for (let k = 0; k < 7; k++) { const a = k / 7 * 6.28 + r.range(-.2, .2), d = R * .13 * (1 - k / 9); out.push(...petal(c[0] + Math.cos(a) * d, c[1] - R * .16 + Math.sin(a) * d * .6, R * (.28 - k * .025), R * (.17 - k * .013), a * .3, true)); }
-  // 手前の花びら（器の形）
-  for (const [dx, dy, w, h, rt] of [[-.34, .14, .44, .36, .3], [.36, .12, .44, .36, -.3], [0, .26, .52, .34, 0]]) out.push(...petal(c[0] + dx * R, c[1] + dy * R, w * R, h * R, rt, true));
+// ダマスクローズ：淡いピンクの花びらが何重にも重なる、ゆるく開いた平たいカップ形の花。枝先に数輪かたまって咲く
+const DR = { outer: '#f7c3cf', mid: '#f0a2b5', inner: '#e5859e', deep: '#cf6684', rim: '#fde3e9', leaf: { back: '#5f8f78', mid: '#78a88a', front: '#9cc4a2', shade: '#557f6b', light: '#cfe3cc', vein: '#4f7a64' } };
+
+// 花びら1枚：中心から外へ広がる扇形。外の縁は中央が少しへこみ（ハート形）、細かく波打つ
+function drPetal(c, a0, hw, r0, R, sq, rot, col, r) {
+  const pts = [], ph = r() * 6.28, n = 30;
+  const P = (ang, rad) => { const x = Math.cos(ang) * rad, y = Math.sin(ang) * rad * sq; return [c[0] + x * Math.cos(rot) - y * Math.sin(rot), c[1] + x * Math.sin(rot) + y * Math.cos(rot)]; };
+  // 側面はまっすぐにせず、外へふくらむ曲線にする
+  const side = (from, to, sgn) => { for (let i = 0; i <= 8; i++) { const u = i / 8; pts.push(P(a0 + sgn * (hw * .45 + (hw - hw * .45) * Math.pow(u, .7)) * (from < to ? 1 : 1), r0 + (R * .9 - r0) * u)); } };
+  pts.push(P(a0 - hw * .45, r0));
+  for (let i = 1; i <= 7; i++) { const u = i / 8; pts.push(P(a0 - (hw * .45 + hw * .55 * Math.pow(u, .6)), r0 + (R * .88 - r0) * u)); }
+  for (let i = 0; i <= n; i++) { const u = i / n, ang = a0 - hw + 2 * hw * u; const notch = 1 - .07 * Math.exp(-Math.pow((u - .5) / .09, 2)); const ruff = 1 + .03 * Math.sin(u * 9 + ph); pts.push(P(ang, R * notch * ruff * (.9 + .1 * Math.sin(Math.PI * u)))); }
+  for (let i = 7; i >= 1; i--) { const u = i / 8; pts.push(P(a0 + (hw * .45 + hw * .55 * Math.pow(u, .6)), r0 + (R * .88 - r0) * u)); }
+  pts.push(P(a0 + hw * .45, r0));
+  const p = shape(pts, col);
+  const out = [p];
+  // 付け根側を暗く（重なりの奥）、外の縁を明るく（反り返り）
+  const inner = shape(Array.from({ length: 40 }, (_, i) => { const t = i / 40 * 6.28; return P(t, r0 + (R - r0) * .45); }), null);
+  const d = p.intersect(inner); inner.remove(); d.fillColor = DR.deep; d.opacity = .28; out.push(d);
+  // 明るい面は外の縁だけ（側面に線のような帯を出さない）
+  const ring = shape(Array.from({ length: 48 }, (_, i) => { const t = i / 48 * 6.28; return P(t, R * .86); }), null);
+  const rim = p.subtract(ring); ring.remove(); rim.fillColor = DR.rim; rim.opacity = .5; out.push(rim);
+  return out;
+}
+
+function drFlower(c, R, r, o = {}) {
+  const out = [], sq = o.sq ?? .78, rot = o.rot ?? 0;
+  // 外側から内側へ、5〜6重の花びら。内側ほど小さく、色が濃く、枚数が多く立ち上がる
+  const rings = [[1, 5, DR.outer, .62], [.86, 6, DR.outer, .55], [.72, 7, DR.mid, .48], [.56, 8, DR.mid, .42], [.4, 8, DR.inner, .38], [.26, 7, DR.inner, .4]];
+  rings.forEach(([s, n, col, hw], k) => {
+    const off = r() * 6.28;
+    const order = Array.from({ length: n }, (_, i) => i).sort(() => r() - .5);   // 重なり順をばらばらに
+    for (const i of order) {
+      const a0 = off + i / n * 6.28 + r.range(-.12, .12);
+      out.push(...drPetal(c, a0, hw * r.range(.9, 1.15), R * .04, R * s * r.range(.92, 1.05), sq, rot, mix(col, r() < .5 ? DR.rim : DR.deep, r.range(0, .18)), r));
+    }
+  });
+  // 中心：たたまれた花びらのすき間と、少しのぞく黄色い雄しべ
+  for (let k = 0; k < 9; k++) { const a = r() * 6.28, d = r.range(0, R * .12); out.push(...blobPetalFold([c[0] + Math.cos(a) * d, c[1] + Math.sin(a) * d * sq], R * r.range(.05, .08), r)); }
+  for (let k = 0; k < 10; k++) { const a = r() * 6.28, d = Math.sqrt(r()) * R * .1; out.push(shape(Array.from({ length: 10 }, (_, j) => { const t = j / 10 * 6.28; return [c[0] + Math.cos(a) * d + Math.cos(t) * 1, c[1] + Math.sin(a) * d * sq + Math.sin(t) * 1]; }), mix('#f2c94c', '#e0a93a', r()), { opacity: .9 })); }
+  return out;
+}
+function blobPetalFold(c, R, r) {
+  const p = shape(Array.from({ length: 16 }, (_, j) => { const t = j / 16 * 6.28; return [c[0] + Math.cos(t) * R * 1.6, c[1] + Math.sin(t) * R]; }), DR.deep, { opacity: .45 });
+  return [p];
+}
+
+// つぼみ：ふくらんだピンクの先と、細く長く伸びる萼片
+function drBud(base, a, L, r, open = 0) {
+  const out = [], dx = Math.cos(a), dy = Math.sin(a), c = [base[0] + dx * L * .5, base[1] + dy * L * .5];
+  const pts = []; for (let i = 0; i < 40; i++) { const t = i / 40 * 6.28; const x = Math.cos(t) * L * .5, y = Math.sin(t) * L * (.3 + open * .12) * (Math.cos(t) > 0 ? .7 : 1); pts.push([c[0] + x * dx - y * dy, c[1] + x * dy + y * dx]); }
+  const p = shape(pts, mix(DR.inner, DR.mid, open)); out.push(p, crescent(p, L * .08, DR.deep, .6), glow(p, .5, L * .08, DR.rim, .5));
+  // 萼片：付け根から先へ、細く長く（先が羽状に分かれる）
+  for (const s of [-1, -.35, .35, 1]) {
+    const ang = a + s * r.range(.3, .55);
+    const g = leafGeom([base[0] - dx * 1, base[1] - dy * 1], ang, L * r.range(.85, 1.25), L * .1, r, { kind: 'linear', bend: s * .25 });
+    out.push(shape(g.outline, mix('#6f9a74', '#8ab58c', r())));
+    const tip = g.tip; for (let k = 0; k < 2; k++) { const t2 = r.range(.5, .85), q = g.mid[Math.floor(t2 * (g.mid.length - 1))]; out.push(brush([[q[0], q[1], .6], [q[0] + Math.cos(ang + s * 1.1) * 3, q[1] + Math.sin(ang + s * 1.1) * 3, .2]], '#6f9a74', { size: .8, thinning: .4 })); }
+  }
+  // がく筒（丸いふくらみ）
+  const hip = shape(Array.from({ length: 24 }, (_, j) => { const t = j / 24 * 6.28; return [base[0] - dx * 3 + Math.cos(t) * 3.4, base[1] - dy * 3 + Math.sin(t) * 3.4]; }), '#6f9a74');
+  out.push(hip);
+  return out;
+}
+
+// 羽状複葉（小葉5枚、灰色がかった緑、細かい鋸歯）
+function drLeaf(q, a, L, r) {
+  const out = [], C = DR.leaf;
+  const end = [q[0] + Math.cos(a) * L, q[1] + Math.sin(a) * L];
+  const rach = sampleCurve([q, [q[0] + Math.cos(a + .15) * L * .5, q[1] + Math.sin(a + .15) * L * .5], end], 30);
+  out.push(brush(rach.map((p, j) => [p[0], p[1], 1 - j / 40]), '#6f8a5e', { size: 1.2, thinning: .3 }));
+  for (const [t, side, sc] of [[.3, -1, .82], [.3, 1, .8], [.62, -1, .95], [.62, 1, .92], [1, 0, 1.1]]) {
+    const j = Math.min(30, Math.floor(t * 30)), p = rach[j], [ux, uy] = tangentAt(rach, j), b = Math.atan2(uy, ux) + side * r.range(.85, 1.1);
+    const g = leafGeom(p, b, 19 * sc * r.range(.9, 1.1), 7.5 * sc, r, { kind: 'elliptic', teeth: 12, tdepth: .07, bend: r.range(-.06, .06) });
+    out.push(...paintLeaf(g, r, { base: mix(C.mid, C.front, r()), shade: C.shade, light: C.light, vein: C.vein }, { veins: 4, glow: false }));
+  }
   return out;
 }
 
 export function rose(seed = 45) {
   const r = rng(seed), out = [];
-  const stem = sampleCurve([[104, 196], [100, 150], [96, 100], [92, 64]], 50);
-  out.push(brush(stem.map((q, i) => [q[0], q[1], 1 - i / 70]), ROSE.stem, { size: 3, thinning: .3 }));
-  // とげ
-  for (let k = 0; k < 7; k++) { const i = 6 + Math.floor(r() * 40), q = stem[i], [tx, ty] = tangentAt(stem, i), s = r() < .5 ? -1 : 1;
-    const b1 = [q[0] - ty * s * 1.2 + tx * 1.6, q[1] + tx * s * 1.2 + ty * 1.6], b2 = [q[0] - ty * s * 1.2 - tx * 1.6, q[1] + tx * s * 1.2 - ty * 1.6], tip = [q[0] - ty * s * 4.6 - tx * 2.2, q[1] + tx * s * 4.6 - ty * 2.2];
-    out.push(shape(sampleCurve([b1, [q[0] - ty * s * 3, q[1] + tx * s * 3], tip], 8).concat([b2]), '#8a5a4a')); }
-  // 複葉（小葉5枚）を2本
-  for (const [i, s] of [[22, -1], [34, 1]]) {
-    const q = stem[i], [tx, ty] = tangentAt(stem, i), a = Math.atan2(ty, tx) + s * .9;
-    const L = r.range(48, 58), end = [q[0] + Math.cos(a) * L, q[1] + Math.sin(a) * L];
-    const rach = sampleCurve([q, [q[0] + Math.cos(a - s * .2) * L * .5, q[1] + Math.sin(a - s * .2) * L * .5], end], 30);
-    out.push(brush(rach.map((p, j) => [p[0], p[1], 1 - j / 40]), ROSE.stem, { size: 1.3, thinning: .3 }));
-    const lfs = [[.35, -1], [.35, 1], [.65, -1], [.65, 1], [1, 0]];
-    for (const [t, side] of lfs) {
-      const j = Math.min(30, Math.floor(t * 30)), p = rach[j], [ux, uy] = tangentAt(rach, j), b = Math.atan2(uy, ux) + side * 1.0;
-      const g = leafGeom(p, b, r.range(17, 22) * (side ? 1 : 1.12), r.range(8, 10) * .5 * 1.8 * .55, r, { kind: 'ovate', teeth: 10, tdepth: .1, bend: r.range(-.08, .08) });
-      const col = mix(ROSE.mid, ROSE.front, r());
-      out.push(...paintLeaf(g, r, { base: col, shade: ROSE.shade, light: ROSE.light, vein: ROSE.vein }, { veins: 3 }));
-    }
-  }
-  // 萼と花
-  const top = stem[stem.length - 1];
-  for (let k = 0; k < 5; k++) { const a = Math.PI / 2 + (k - 2) * .5; const g = leafGeom([top[0], top[1] + 2], a, r.range(10, 14), 2.6, r, { kind: 'lanceolate' }); out.push(shape(g.outline, '#4f8a62')); }
-  out.push(...roseBloom([top[0], top[1] - 14], 34, r));
-  // つぼみ
-  const bq = stem[30], bud = [bq[0] + 30, bq[1] - 46];
-  out.push(brush(sampleCurve([bq, [bq[0] + 20, bq[1] - 14], bud], 16).map((p, j) => [p[0], p[1], 1 - j / 22]), ROSE.stem, { size: 1.6, thinning: .3 }));
-  const bd = shape(Array.from({ length: 30 }, (_, j) => { const t = j / 30 * 6.28; return [bud[0] + Math.cos(t) * 5.5, bud[1] - 5 + Math.sin(t) * 8 * (Math.sin(t) < 0 ? 1.15 : .8)]; }), '#d9677e');
-  out.push(bd, crescent(bd, 1.6, '#b64d68', .7), glow(bd, .5, 1.6, '#f3a9b5', .6));
-  for (let k = 0; k < 3; k++) { const a = Math.PI / 2 + (k - 1) * .7 + Math.PI; const g = leafGeom([bud[0], bud[1] + 2], -a, 9, 2.2, r, { kind: 'lanceolate' }); out.push(shape(g.outline, '#4f8a62')); }
+  // 弓なりの枝と、枝先の花のかたまりへ分かれる花柄
+  const stem = sampleCurve([[150, 198], [138, 150], [112, 110], [86, 92]], 50);
+  // 葉（枝の後ろ）
+  out.push(...drLeaf(stem[12], -.4, 46, r), ...drLeaf(stem[24], 2.7, 44, r), ...drLeaf(stem[36], .2, 40, r));
+  out.push(brush(stem.map((q, i) => [q[0], q[1], 1 - i / 70]), '#6f8a5e', { size: 2.8, thinning: .3 }));
+  for (let k = 0; k < 8; k++) { const i = 4 + Math.floor(r() * 42), q = stem[i], [tx, ty] = tangentAt(stem, i), s = r() < .5 ? -1 : 1;
+    const b1 = [q[0] - ty * s * 1.1 + tx * 1.3, q[1] + tx * s * 1.1 + ty * 1.3], b2 = [q[0] - ty * s * 1.1 - tx * 1.3, q[1] + tx * s * 1.1 - ty * 1.3], tip = [q[0] - ty * s * 3.8 - tx * 1.8, q[1] + tx * s * 3.8 - ty * 1.8];
+    out.push(shape([b1, [q[0] - ty * s * 2.4, q[1] + tx * s * 2.4], tip, b2], '#9a6a5a')); }
+  const hub = stem[49];
+  const heads = [
+    { end: [98, 50], kind: 'flower', R: 42, rot: -.08, sq: .8 },
+    { end: [36, 74], kind: 'half', R: 24 },
+    { end: [150, 50], kind: 'bud', L: 24, a: -.8 },
+    { end: [52, 24], kind: 'bud', L: 18, a: -2.3 },
+  ];
+  for (const h of heads) out.push(brush(sampleCurve([hub, [(hub[0] + h.end[0]) / 2 + r.range(-6, 6), (hub[1] + h.end[1]) / 2 + 6], h.end], 16).map((p, j) => [p[0], p[1], 1 - j / 24]), '#6f8a5e', { size: 1.5, thinning: .3 }));
+  for (const h of heads.filter(h => h.kind === 'bud')) out.push(...drBud(h.end, h.a, h.L, r));
+  const half = heads[1]; out.push(...drBud(half.end, -2.0, half.R * 1.1, r, 1), ...drFlower([half.end[0] - 9, half.end[1] - 12], half.R * .7, r, { sq: .45, rot: -.5 }));
+  const f = heads[0];
+  // 花の下に、うしろへ反った萼片
+  for (const s of [-1, 0, 1]) { const g = leafGeom([f.end[0], f.end[1] + 4], Math.PI / 2 + s * .9, 16, 2.2, r, { kind: 'linear', bend: s * .2 }); out.push(shape(g.outline, '#6f9a74')); }
+  out.push(...drFlower(f.end, f.R, r, { sq: f.sq, rot: f.rot }));
   return out.filter(Boolean);
 }

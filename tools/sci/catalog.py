@@ -151,7 +151,7 @@ ITEMS = [
     ("eligo:plant-patchouli", "patchouli", "パチョリ", ["パチュリ", "Pogostemon cablin"], "plant", ["精油の原料", "シソ科", "葉"], "幅広い卵形で鋸歯の粗い、やわらかな濃い緑の葉が対生", None, None),
     ("eligo:plant-frankincense", "frankincense", "フランキンセンス（乳香）", ["乳香", "オリバナム", "Boswellia"], "plant", ["精油の原料", "カンラン科", "樹脂"], "幹の傷から出て固まった、淡い琥珀色の樹脂の粒（表面が白くくもる）", None, None),
     ("eligo:plant-orange-fruit", "orange-fruit", "オレンジ（果実）", ["ワイルドオレンジ", "スイートオレンジ", "Citrus sinensis"], "plant", ["精油の原料", "ミカン科", "果皮", "柑橘"], "丸い果実と葉。果皮の小さな点が精油をためる油胞", None, None),
-    ("eligo:plant-rose", "rose", "ローズ", ["バラ", "ダマスクローズ", "Rosa × damascena"], "plant", ["精油の原料", "バラ科", "花びら"], "花びらが重なったカップ形の花と、鋸歯のある葉・とげのある茎", None, None),
+    ("eligo:plant-rose", "rose", "ローズ（ダマスクローズ）", ["バラ", "ダマスクローズ", "Rosa × damascena"], "plant", ["精油の原料", "バラ科", "花びら"], "淡いピンクの花びらが何重にも重なる、ゆるく開いた平たいカップ形の花。枝先に数輪かたまって咲き、つぼみには細く長い萼片。灰緑の5枚の小葉と、とげのある枝", None, None),
     ("eligo:plant-ginger", "ginger", "ジンジャー", ["ショウガ", "生姜", "Zingiber officinale"], "plant", ["精油の原料", "ショウガ科", "根茎"], "節のある淡い茶色の根茎がこぶ状に連なり、切り口は淡い黄色", None, None),
 
     ("eligo:plant-cinnamon", "cinnamon", "シナモン（樹皮）", ["シナモンバーク", "セイロンシナモン", "カシア", "Cinnamomum"], "plant", ["精油の原料", "クスノキ科", "樹皮", "スパイス"], "巻いて乾燥させた樹皮（スティック）と、3本の縦脈がある葉", None, None),
