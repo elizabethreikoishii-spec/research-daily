@@ -46,7 +46,7 @@
         ${art(it.art, it.artTint === false ? null : it.tint, "big")}
         <div class="vz-label">${esc(it.label)}</div>
         ${it.sub ? `<div class="vz-sub">${esc(it.sub)}</div>` : ""}
-        ${it.value ? `<div class="vz-value ${it.muted ? "muted" : ""} ${String(it.value).length > 5 ? "long" : ""}">${esc(it.value)}</div>` : ""}
+        ${it.value ? `<div class="vz-value ${it.muted ? "muted" : ""} ${String(it.value).length > 4 ? "long" : ""}">${esc(it.value)}</div>` : ""}
         ${it.valueNote ? `<div class="vz-vnote">${esc(it.valueNote)}</div>` : ""}
         ${it.winner ? `<div class="vz-win">${art(it.winner.art, it.winner.tint || null, "mid")}<div class="vz-win-name ${String(it.winner.name).length > 5 ? "long" : ""}">${esc(it.winner.name)}</div>${it.winner.note ? `<div class="vz-win-note">${esc(it.winner.note)}</div>` : ""}</div>` : ""}
       </div>`;
@@ -244,7 +244,7 @@
   const highlight = h => `<div class="vz-hl">
       ${h.title ? `<div class="vz-btitle">${esc(h.title)}</div>` : ""}
       <div class="vz-hl-row">
-        <div class="vz-hl-main" style="--t:${tint(h.tint || "coral")};--s:${soft(h.tint || "coral", .88)}"><small>${esc(h.label)}</small><b>${esc(h.value)}</b><span>${esc(h.meaning)}</span></div>
+        <div class="vz-hl-main" style="--t:${tint(h.tint || "coral")};--s:${soft(h.tint || "coral", .88)}"><small>${esc(h.label)}</small><b${String(h.value).length > 5 ? ' class="long"' : ""}>${esc(h.value)}</b><span>${esc(h.meaning)}</span></div>
         ${h.others && h.others.length ? `<div class="vz-hl-side"><ul>${h.others.map(o => `<li>${esc(o)}</li>`).join("")}</ul>${h.othersNote ? `<small>${esc(h.othersNote)}</small>` : ""}</div>` : ""}
       </div>
       ${h.note ? `<p class="vz-note">${esc(h.note)}</p>` : ""}
