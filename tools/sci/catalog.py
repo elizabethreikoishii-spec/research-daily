@@ -27,6 +27,12 @@ CAT = {
     "people": "人",
 }
 
+# 精油を取る部位（ELIGŌ の植物）
+PART = {"lavender": "花穂", "thyme": "葉と花のついた枝先", "clove": "花のつぼみ（乾燥）", "peppermint": "葉", "rosemary": "葉", "tea-tree": "葉と枝先",
+        "eucalyptus": "葉", "patchouli": "葉（乾燥・発酵）", "frankincense": "樹脂", "orange-fruit": "果皮", "rose": "花びら", "ginger": "根茎",
+        "cinnamon": "樹皮", "oregano": "葉と花のついた枝先", "geranium": "葉", "basil": "葉と花のついた枝先", "bergamot": "果皮", "ylang-ylang": "花",
+        "turmeric": "根茎", "litsea": "果実", "myrrh": "樹脂", "cardamom": "種"}
+
 ITEMS = [
     # ===== 人体・臓器・組織 =====
     (S.format("Human_physiology", "liver"), "liver", "肝臓", ["かんぞう", "肝"], "body", ["臓器", "代謝", "解毒", "脂肪肝"], "右上腹部にある最大の臓器。前から見た形（右葉が大きい）", "liver", None),
@@ -131,6 +137,31 @@ ITEMS = [
     (S.format("General_items", "mushroom"), "mushroom", "キノコ", ["きのこ"], "plant", ["食品", "真菌"], "かさと柄のあるキノコ", None, None),
     (S.format("General_items", "herb-jar-1"), "herb-jar", "乾燥ハーブのびん", ["ハーブ", "タイム（乾燥）"], "plant", ["ハーブ", "スパイス", "食品"], "乾燥ハーブを入れたガラスびん（ラベル「Thyme」）", None, None),
     (S.format("General_items", "spices-1"), "spices", "スパイス", ["香辛料"], "plant", ["スパイス", "食品"], "袋に入った粉のスパイス", None, None),
+
+    # --- ELIGŌ オリジナルの植物（精油の原料）。tools/sci/eligo/plants.py で描画 ---
+    ("eligo:plant-lavender", "lavender", "ラベンダー", ["真正ラベンダー", "Lavandula angustifolia"], "plant", ["精油の原料", "シソ科", "花"], "灰緑の細長い葉と、長い花茎の先の紫の花穂", "lavender", None),
+    ("eligo:plant-thyme", "thyme", "タイム", ["タチジャコウソウ", "Thymus vulgaris"], "plant", ["精油の原料", "シソ科", "葉"], "細い木質の枝に小さな楕円の葉が対生し、枝先に淡いピンクの小花", "thyme", None),
+    ("eligo:plant-clove", "clove", "クローブ", ["チョウジ", "丁子", "Syzygium aromaticum"], "plant", ["精油の原料", "フトモモ科", "つぼみ", "スパイス"], "乾燥した花のつぼみ。細長い花托の先に4枚のがくと、丸い花びらの頭（釘の形）", "clove", None),
+    ("eligo:plant-peppermint", "peppermint", "ペパーミント", ["西洋ハッカ", "ミント", "Mentha × piperita"], "plant", ["精油の原料", "シソ科", "葉"], "紫がかった四角い茎に、鋸歯と目立つ葉脈のある葉が対生。先に淡い紫の花穂", "mint", None),
+    ("eligo:plant-rosemary", "rosemary", "ローズマリー", ["マンネンロウ", "Salvia rosmarinus"], "plant", ["精油の原料", "シソ科", "葉"], "木質の茎に、裏が白っぽい針状の葉が密につき、淡い青の小花", "rosemary", None),
+    ("eligo:plant-tea-tree", "tea-tree", "ティーツリー", ["メラレウカ", "Melaleuca alternifolia"], "plant", ["精油の原料", "フトモモ科", "葉"], "細長い線形の葉が密につく枝と、白いブラシ状の花穂", None, None),
+    ("eligo:plant-eucalyptus", "eucalyptus", "ユーカリ", ["ユーカリプタス", "Eucalyptus globulus"], "plant", ["精油の原料", "フトモモ科", "葉"], "赤みのある葉柄から垂れ下がる、鎌形で青緑の葉", None, None),
+    ("eligo:plant-patchouli", "patchouli", "パチョリ", ["パチュリ", "Pogostemon cablin"], "plant", ["精油の原料", "シソ科", "葉"], "幅広い卵形で鋸歯の粗い、やわらかな濃い緑の葉が対生", None, None),
+    ("eligo:plant-frankincense", "frankincense", "フランキンセンス（乳香）", ["乳香", "オリバナム", "Boswellia"], "plant", ["精油の原料", "カンラン科", "樹脂"], "幹の傷から出て固まった、淡い琥珀色の樹脂の粒（表面が白くくもる）", None, None),
+    ("eligo:plant-orange-fruit", "orange-fruit", "オレンジ（果実）", ["ワイルドオレンジ", "スイートオレンジ", "Citrus sinensis"], "plant", ["精油の原料", "ミカン科", "果皮", "柑橘"], "丸い果実と葉。果皮の小さな点が精油をためる油胞", None, None),
+    ("eligo:plant-rose", "rose", "ローズ", ["バラ", "ダマスクローズ", "Rosa × damascena"], "plant", ["精油の原料", "バラ科", "花びら"], "花びらが重なったカップ形の花と、鋸歯のある葉・とげのある茎", None, None),
+    ("eligo:plant-ginger", "ginger", "ジンジャー", ["ショウガ", "生姜", "Zingiber officinale"], "plant", ["精油の原料", "ショウガ科", "根茎"], "節のある淡い茶色の根茎がこぶ状に連なり、切り口は淡い黄色", None, None),
+
+    ("eligo:plant-cinnamon", "cinnamon", "シナモン（樹皮）", ["シナモンバーク", "セイロンシナモン", "カシア", "Cinnamomum"], "plant", ["精油の原料", "クスノキ科", "樹皮", "スパイス"], "巻いて乾燥させた樹皮（スティック）と、3本の縦脈がある葉", None, None),
+    ("eligo:plant-oregano", "oregano", "オレガノ", ["ハナハッカ", "Origanum vulgare"], "plant", ["精油の原料", "シソ科", "葉"], "赤みのある茎に丸みのある卵形の葉が対生し、枝先にピンクの小花の房", None, None),
+    ("eligo:plant-geranium", "geranium", "ゼラニウム（ローズゼラニウム）", ["ペラルゴニウム", "Pelargonium graveolens"], "plant", ["精油の原料", "フウロソウ科", "葉"], "深く切れ込んだ手のひら形の葉と、濃い筋のあるピンクの小花が傘状に集まる", None, None),
+    ("eligo:plant-basil", "basil", "バジル", ["スイートバジル", "メボウキ", "Ocimum basilicum"], "plant", ["精油の原料", "シソ科", "葉"], "つやのある大きな卵形の葉が対生し、先に白い小花の穂", None, None),
+    ("eligo:plant-bergamot", "bergamot", "ベルガモット", ["Citrus bergamia"], "plant", ["精油の原料", "ミカン科", "果皮", "柑橘"], "黄緑色の丸い果実と葉。果皮の小さな点が油胞", None, None),
+    ("eligo:plant-ylang-ylang", "ylang-ylang", "イランイラン", ["Cananga odorata"], "plant", ["精油の原料", "バンレイシ科", "花"], "細長くねじれて垂れ下がる、黄色い6枚の花びら", None, None),
+    ("eligo:plant-turmeric", "turmeric", "ターメリック", ["ウコン", "Curcuma longa"], "plant", ["精油の原料", "ショウガ科", "根茎", "スパイス"], "節のある橙褐色の根茎。切り口は鮮やかなオレンジ", None, None),
+    ("eligo:plant-litsea", "litsea", "リツェア", ["メイチャン", "Litsea cubeba"], "plant", ["精油の原料", "クスノキ科", "果実"], "細長い葉と、こしょうの粒のような小さな球形の実の房", None, None),
+    ("eligo:plant-myrrh", "myrrh", "ミルラ（没薬）", ["没薬", "Commiphora myrrha"], "plant", ["精油の原料", "カンラン科", "樹脂"], "赤褐色で不規則な形の樹脂の粒", None, None),
+    ("eligo:plant-cardamom", "cardamom", "カルダモン", ["ショウズク", "Elettaria cardamomum"], "plant", ["精油の原料", "ショウガ科", "種", "スパイス"], "3つの稜がある緑のさやと、中の黒い種", None, None),
 
     # ===== 魚・食品 =====
     (S.format("Animals", "fish-1"), "fish", "魚", ["さかな"], "food", ["魚", "食品", "水産物"], "横から見た魚", None, None),

@@ -54,9 +54,9 @@
 (async () => {
   const reg = await (await fetch("data/sci_assets.json?v=" + Date.now())).json();
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  let cat = "all";
+  let cat = "taste";
   const cats = document.getElementById("cats");
-  cats.innerHTML = [["all", "すべて"], ["cmp", "旧イラストと比べる"], ...Object.entries(reg.categories), ["code", "コード描画のみ"]].map(([k, v]) => `<button data-c="${k}" class="${k === "all" ? "on" : ""}">${v}</button>`).join(" ");
+  cats.innerHTML = [["taste", "テイスト確認"], ["all", "すべて"], ["cmp", "旧イラストと比べる"], ...Object.entries(reg.categories), ["code", "コード描画のみ"]].map(([k, v]) => `<button data-c="${k}" class="${k === "taste" ? "on" : ""}">${v}</button>`).join(" ");
   cats.onclick = e => { const b = e.target.closest("button"); if (!b) return; cat = b.dataset.c; cats.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); draw(); };
   document.getElementById("q").oninput = draw;
   const card = a => `<div class="g-card">
@@ -70,6 +70,16 @@
     const q = document.getElementById("q").value.trim();
     const hit = a => !q || [a.id, a.name, ...a.aliases, ...a.tags, a.feature].join(" ").includes(q);
     const out = document.getElementById("out");
+    if (cat === "taste") {
+      // 同じ大きさの枠に、ELIGŌ の植物と、ほかのカテゴリーの素材を並べて画風のばらつきを見る
+      const own = reg.assets.filter(a => a.source.collection.startsWith("ELIGŌ"));
+      const mix = ["liver", "brain", "heart", "skin", "cell", "cancer-cell", "macrophage", "rbc", "bacteria", "virus", "mouse", "rat", "zebrafish", "lemon", "fish", "dish", "capsule", "lotion"].map(i => reg.assets.find(a => a.id === i)).filter(Boolean);
+      const box = a => `<div class="g-card" style="align-items:center;text-align:center"><div class="g-img" style="width:100%;height:150px"><img src="${a.file}" alt="" style="max-width:88%;max-height:136px"></div><div class="g-name">${esc(a.name)}</div><div class="g-meta">${a.part ? "精油：" + esc(a.part) : esc(a.source.author)}</div></div>`;
+      out.innerHTML = `<h2>ELIGŌ 科学イラスト（精油の原料植物 ${own.length}種）</h2><div class="g-grid">${own.map(box).join("")}</div>
+        <h2>同じ大きさで並べたほかの素材（Servier Medical Art ほか）</h2><div class="g-grid">${mix.map(box).join("")}</div>
+        <h2>混ぜて並べる</h2><div class="g-grid">${own.slice(0, 9).flatMap((a, i) => [a, mix[i * 2], mix[i * 2 + 1]]).filter(Boolean).map(box).join("")}</div>`;
+      return;
+    }
     if (cat === "cmp") {
       VisualScience.setAssets(reg);
       const L = window.Illus;

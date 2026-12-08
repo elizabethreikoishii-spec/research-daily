@@ -2993,6 +2993,745 @@
    "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
   },
   {
+   "id": "lavender",
+   "name": "ラベンダー",
+   "aliases": [
+    "真正ラベンダー",
+    "Lavandula angustifolia"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "精油の原料",
+    "シソ科",
+    "花"
+   ],
+   "feature": "灰緑の細長い葉と、長い花茎の先の紫の花穂",
+   "file": "assets/sci/lavender.svg",
+   "ratio": 0.591,
+   "bytes": 123772,
+   "replaces": "lavender",
+   "anchors": null,
+   "part": "花穂",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/eligo/plants.py",
+    "originalName": "plant-lavender",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+  },
+  {
+   "id": "thyme",
+   "name": "タイム",
+   "aliases": [
+    "タチジャコウソウ",
+    "Thymus vulgaris"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "精油の原料",
+    "シソ科",
+    "葉"
+   ],
+   "feature": "細い木質の枝に小さな楕円の葉が対生し、枝先に淡いピンクの小花",
+   "file": "assets/sci/thyme.svg",
+   "ratio": 0.915,
+   "bytes": 289596,
+   "replaces": "thyme",
+   "anchors": null,
+   "part": "葉と花のついた枝先",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/eligo/plants.py",
+    "originalName": "plant-thyme",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+  },
+  {
+   "id": "clove",
+   "name": "クローブ",
+   "aliases": [
+    "チョウジ",
+    "丁子",
+    "Syzygium aromaticum"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "精油の原料",
+    "フトモモ科",
+    "つぼみ",
+    "スパイス"
+   ],
+   "feature": "乾燥した花のつぼみ。細長い花托の先に4枚のがくと、丸い花びらの頭（釘の形）",
+   "file": "assets/sci/clove.svg",
+   "ratio": 1.315,
+   "bytes": 17693,
+   "replaces": "clove",
+   "anchors": null,
+   "part": "花のつぼみ（乾燥）",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/eligo/plants.py",
+    "originalName": "plant-clove",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+  },
+  {
+   "id": "peppermint",
+   "name": "ペパーミント",
+   "aliases": [
+    "西洋ハッカ",
+    "ミント",
+    "Mentha × piperita"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "精油の原料",
+    "シソ科",
+    "葉"
+   ],
+   "feature": "紫がかった四角い茎に、鋸歯と目立つ葉脈のある葉が対生。先に淡い紫の花穂",
+   "file": "assets/sci/peppermint.svg",
+   "ratio": 0.587,
+   "bytes": 124645,
+   "replaces": "mint",
+   "anchors": null,
+   "part": "葉",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/eligo/plants.py",
+    "originalName": "plant-peppermint",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+  },
+  {
+   "id": "rosemary",
+   "name": "ローズマリー",
+   "aliases": [
+    "マンネンロウ",
+    "Salvia rosmarinus"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "精油の原料",
+    "シソ科",
+    "葉"
+   ],
+   "feature": "木質の茎に、裏が白っぽい針状の葉が密につき、淡い青の小花",
+   "file": "assets/sci/rosemary.svg",
+   "ratio": 0.62,
+   "bytes": 242144,
+   "replaces": "rosemary",
+   "anchors": null,
+   "part": "葉",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/eligo/plants.py",
+    "originalName": "plant-rosemary",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+  },
+  {
+   "id": "tea-tree",
+   "name": "ティーツリー",
+   "aliases": [
+    "メラレウカ",
+    "Melaleuca alternifolia"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "精油の原料",
+    "フトモモ科",
+    "葉"
+   ],
+   "feature": "細長い線形の葉が密につく枝と、白いブラシ状の花穂",
+   "file": "assets/sci/tea-tree.svg",
+   "ratio": 0.768,
+   "bytes": 257850,
+   "replaces": null,
+   "anchors": null,
+   "part": "葉と枝先",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/eligo/plants.py",
+    "originalName": "plant-tea-tree",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+  },
+  {
+   "id": "eucalyptus",
+   "name": "ユーカリ",
+   "aliases": [
+    "ユーカリプタス",
+    "Eucalyptus globulus"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "精油の原料",
+    "フトモモ科",
+    "葉"
+   ],
+   "feature": "赤みのある葉柄から垂れ下がる、鎌形で青緑の葉",
+   "file": "assets/sci/eucalyptus.svg",
+   "ratio": 1.336,
+   "bytes": 88057,
+   "replaces": null,
+   "anchors": null,
+   "part": "葉",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/eligo/plants.py",
+    "originalName": "plant-eucalyptus",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+  },
+  {
+   "id": "patchouli",
+   "name": "パチョリ",
+   "aliases": [
+    "パチュリ",
+    "Pogostemon cablin"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "精油の原料",
+    "シソ科",
+    "葉"
+   ],
+   "feature": "幅広い卵形で鋸歯の粗い、やわらかな濃い緑の葉が対生",
+   "file": "assets/sci/patchouli.svg",
+   "ratio": 0.658,
+   "bytes": 99706,
+   "replaces": null,
+   "anchors": null,
+   "part": "葉（乾燥・発酵）",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/eligo/plants.py",
+    "originalName": "plant-patchouli",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+  },
+  {
+   "id": "frankincense",
+   "name": "フランキンセンス（乳香）",
+   "aliases": [
+    "乳香",
+    "オリバナム",
+    "Boswellia"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "精油の原料",
+    "カンラン科",
+    "樹脂"
+   ],
+   "feature": "幹の傷から出て固まった、淡い琥珀色の樹脂の粒（表面が白くくもる）",
+   "file": "assets/sci/frankincense.svg",
+   "ratio": 1.105,
+   "bytes": 13751,
+   "replaces": null,
+   "anchors": null,
+   "part": "樹脂",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/eligo/plants.py",
+    "originalName": "plant-frankincense",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+  },
+  {
+   "id": "orange-fruit",
+   "name": "オレンジ（果実）",
+   "aliases": [
+    "ワイルドオレンジ",
+    "スイートオレンジ",
+    "Citrus sinensis"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "精油の原料",
+    "ミカン科",
+    "果皮",
+    "柑橘"
+   ],
+   "feature": "丸い果実と葉。果皮の小さな点が精油をためる油胞",
+   "file": "assets/sci/orange-fruit.svg",
+   "ratio": 0.798,
+   "bytes": 23215,
+   "replaces": null,
+   "anchors": null,
+   "part": "果皮",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/eligo/plants.py",
+    "originalName": "plant-orange-fruit",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+  },
+  {
+   "id": "rose",
+   "name": "ローズ",
+   "aliases": [
+    "バラ",
+    "ダマスクローズ",
+    "Rosa × damascena"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "精油の原料",
+    "バラ科",
+    "花びら"
+   ],
+   "feature": "花びらが重なったカップ形の花と、鋸歯のある葉・とげのある茎",
+   "file": "assets/sci/rose.svg",
+   "ratio": 0.517,
+   "bytes": 92061,
+   "replaces": null,
+   "anchors": null,
+   "part": "花びら",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/eligo/plants.py",
+    "originalName": "plant-rose",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+  },
+  {
+   "id": "ginger",
+   "name": "ジンジャー",
+   "aliases": [
+    "ショウガ",
+    "生姜",
+    "Zingiber officinale"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "精油の原料",
+    "ショウガ科",
+    "根茎"
+   ],
+   "feature": "節のある淡い茶色の根茎がこぶ状に連なり、切り口は淡い黄色",
+   "file": "assets/sci/ginger.svg",
+   "ratio": 1.225,
+   "bytes": 16264,
+   "replaces": null,
+   "anchors": null,
+   "part": "根茎",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/eligo/plants.py",
+    "originalName": "plant-ginger",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+  },
+  {
+   "id": "cinnamon",
+   "name": "シナモン（樹皮）",
+   "aliases": [
+    "シナモンバーク",
+    "セイロンシナモン",
+    "カシア",
+    "Cinnamomum"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "精油の原料",
+    "クスノキ科",
+    "樹皮",
+    "スパイス"
+   ],
+   "feature": "巻いて乾燥させた樹皮（スティック）と、3本の縦脈がある葉",
+   "file": "assets/sci/cinnamon.svg",
+   "ratio": 1.084,
+   "bytes": 18131,
+   "replaces": null,
+   "anchors": null,
+   "part": "樹皮",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/eligo/plants.py",
+    "originalName": "plant-cinnamon",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+  },
+  {
+   "id": "oregano",
+   "name": "オレガノ",
+   "aliases": [
+    "ハナハッカ",
+    "Origanum vulgare"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "精油の原料",
+    "シソ科",
+    "葉"
+   ],
+   "feature": "赤みのある茎に丸みのある卵形の葉が対生し、枝先にピンクの小花の房",
+   "file": "assets/sci/oregano.svg",
+   "ratio": 0.77,
+   "bytes": 73349,
+   "replaces": null,
+   "anchors": null,
+   "part": "葉と花のついた枝先",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/eligo/plants.py",
+    "originalName": "plant-oregano",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+  },
+  {
+   "id": "geranium",
+   "name": "ゼラニウム（ローズゼラニウム）",
+   "aliases": [
+    "ペラルゴニウム",
+    "Pelargonium graveolens"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "精油の原料",
+    "フウロソウ科",
+    "葉"
+   ],
+   "feature": "深く切れ込んだ手のひら形の葉と、濃い筋のあるピンクの小花が傘状に集まる",
+   "file": "assets/sci/geranium.svg",
+   "ratio": 0.937,
+   "bytes": 32327,
+   "replaces": null,
+   "anchors": null,
+   "part": "葉",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/eligo/plants.py",
+    "originalName": "plant-geranium",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+  },
+  {
+   "id": "basil",
+   "name": "バジル",
+   "aliases": [
+    "スイートバジル",
+    "メボウキ",
+    "Ocimum basilicum"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "精油の原料",
+    "シソ科",
+    "葉"
+   ],
+   "feature": "つやのある大きな卵形の葉が対生し、先に白い小花の穂",
+   "file": "assets/sci/basil.svg",
+   "ratio": 0.624,
+   "bytes": 88148,
+   "replaces": null,
+   "anchors": null,
+   "part": "葉と花のついた枝先",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/eligo/plants.py",
+    "originalName": "plant-basil",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+  },
+  {
+   "id": "bergamot",
+   "name": "ベルガモット",
+   "aliases": [
+    "Citrus bergamia"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "精油の原料",
+    "ミカン科",
+    "果皮",
+    "柑橘"
+   ],
+   "feature": "黄緑色の丸い果実と葉。果皮の小さな点が油胞",
+   "file": "assets/sci/bergamot.svg",
+   "ratio": 0.724,
+   "bytes": 22648,
+   "replaces": null,
+   "anchors": null,
+   "part": "果皮",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/eligo/plants.py",
+    "originalName": "plant-bergamot",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+  },
+  {
+   "id": "ylang-ylang",
+   "name": "イランイラン",
+   "aliases": [
+    "Cananga odorata"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "精油の原料",
+    "バンレイシ科",
+    "花"
+   ],
+   "feature": "細長くねじれて垂れ下がる、黄色い6枚の花びら",
+   "file": "assets/sci/ylang-ylang.svg",
+   "ratio": 1.522,
+   "bytes": 61587,
+   "replaces": null,
+   "anchors": null,
+   "part": "花",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/eligo/plants.py",
+    "originalName": "plant-ylang-ylang",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+  },
+  {
+   "id": "turmeric",
+   "name": "ターメリック",
+   "aliases": [
+    "ウコン",
+    "Curcuma longa"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "精油の原料",
+    "ショウガ科",
+    "根茎",
+    "スパイス"
+   ],
+   "feature": "節のある橙褐色の根茎。切り口は鮮やかなオレンジ",
+   "file": "assets/sci/turmeric.svg",
+   "ratio": 1.737,
+   "bytes": 13207,
+   "replaces": null,
+   "anchors": null,
+   "part": "根茎",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/eligo/plants.py",
+    "originalName": "plant-turmeric",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+  },
+  {
+   "id": "litsea",
+   "name": "リツェア",
+   "aliases": [
+    "メイチャン",
+    "Litsea cubeba"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "精油の原料",
+    "クスノキ科",
+    "果実"
+   ],
+   "feature": "細長い葉と、こしょうの粒のような小さな球形の実の房",
+   "file": "assets/sci/litsea.svg",
+   "ratio": 1.312,
+   "bytes": 116620,
+   "replaces": null,
+   "anchors": null,
+   "part": "果実",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/eligo/plants.py",
+    "originalName": "plant-litsea",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+  },
+  {
+   "id": "myrrh",
+   "name": "ミルラ（没薬）",
+   "aliases": [
+    "没薬",
+    "Commiphora myrrha"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "精油の原料",
+    "カンラン科",
+    "樹脂"
+   ],
+   "feature": "赤褐色で不規則な形の樹脂の粒",
+   "file": "assets/sci/myrrh.svg",
+   "ratio": 1.075,
+   "bytes": 12577,
+   "replaces": null,
+   "anchors": null,
+   "part": "樹脂",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/eligo/plants.py",
+    "originalName": "plant-myrrh",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+  },
+  {
+   "id": "cardamom",
+   "name": "カルダモン",
+   "aliases": [
+    "ショウズク",
+    "Elettaria cardamomum"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "精油の原料",
+    "ショウガ科",
+    "種",
+    "スパイス"
+   ],
+   "feature": "3つの稜がある緑のさやと、中の黒い種",
+   "file": "assets/sci/cardamom.svg",
+   "ratio": 1.375,
+   "bytes": 13912,
+   "replaces": null,
+   "anchors": null,
+   "part": "種",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/eligo/plants.py",
+    "originalName": "plant-cardamom",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）"
+  },
+  {
    "id": "fish",
    "name": "魚",
    "aliases": [

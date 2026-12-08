@@ -11,6 +11,10 @@
 import json, os, re, sys, hashlib
 sys.path.insert(0, os.path.dirname(__file__))
 from catalog import ITEMS, CAT
+try:
+    from catalog import PART
+except ImportError:
+    PART = {}
 
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC = os.path.join(sys.argv[1] if len(sys.argv) > 1 else "/tmp/bioicons", "static/icons")
@@ -66,7 +70,8 @@ reg, miss = [], []
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page()
     for path, aid, ja, alias, cat, tags, feat, repl, anchors in ITEMS:
-        f = os.path.join(SRC, path + ".svg")
+        own = path.startswith("eligo:")   # ELIGŌ オリジナル（tools/sci/eligo/svg/）
+        f = os.path.join(R, "tools/sci/eligo/svg", path[6:] + ".svg") if own else os.path.join(SRC, path + ".svg")
         if not os.path.exists(f): miss.append(path); continue
         raw = open(f, encoding="utf-8").read()
         pre = "s" + hashlib.md5(aid.encode()).hexdigest()[:5] + "_"
@@ -81,6 +86,16 @@ with sync_playwright() as p:
         svg = re.sub(r'\s(width|height)="[^"]*"', "", svg, count=2)
         svg = re.sub(r'viewBox="[^"]*"', f'viewBox="{vb}"', svg, count=1) if "viewBox" in svg[:300] else svg.replace("<svg", f'<svg viewBox="{vb}"', 1)
         open(os.path.join(OUT, aid + ".svg"), "w").write(svg)
+        if own:
+            reg.append({
+                "id": aid, "name": ja, "aliases": alias, "category": cat, "categoryName": CAT[cat], "tags": tags, "feature": feat,
+                "file": f"assets/sci/{aid}.svg", "ratio": round(w / h, 3) if h else 1, "bytes": len(svg.encode()),
+                "replaces": repl, "anchors": anchors, "part": PART.get(aid, ""),
+                "source": {"collection": "ELIGŌ 科学イラスト", "collectionUrl": "", "original": f"tools/sci/eligo/plants.py", "originalName": path[6:],
+                           "author": "ELIGŌ（Daily Research）", "authorUrl": "", "license": "オリジナル", "licenseUrl": ""},
+                "modified": "オリジナル（tools/sci/eligo/DESIGN.md のデザインルールでコードから描画）",
+            })
+            continue
         lic, cat_src, auth, name = path.split("/")
         an, au = AUTH.get(auth, (auth.replace("_", " ").replace("--", " (").replace("-", " "), authors.get(auth.replace("_", " "), "")))
         reg.append({
