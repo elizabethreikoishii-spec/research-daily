@@ -27,7 +27,17 @@
     const h = location.hash.replace("#","");
     if (h === "yugai") state.kind = "yugai";
     renderAll(false);
+    loadVisual();
   };
+
+  // VISUAL SCIENCE：図解データは別ファイル。最初に開いたときに1回だけ読み込む
+  let visual = null, visualLoading = null;
+  const vsHTML = e => (visual && visual[e.id] && window.VisualScience) ? window.VisualScience.render(visual[e.id]) : "";
+  const loadVisual = () => visualLoading || (visualLoading = fetch("data/visual.json?v=" + Date.now().toString().slice(0,-5))
+    .then(r => r.ok ? r.json() : {}).catch(() => ({})).then(v => {
+      visual = v;
+      document.querySelectorAll(".vs-slot").forEach(el => { if (!el.innerHTML.trim()) { const e = [...state.data.seiyu, ...state.data.yugai].find(x => x.id === el.dataset.id); if (e) el.innerHTML = vsHTML(e); } });
+    }));
 
   const items = e => e[KIND[state.kind].item] || [];
   const titleOf = e => e.title || `${items(e).join("・")} ×「${e.topic}」`;
@@ -111,7 +121,7 @@
       <div class="date-big">${fmtDate(e.date)}${isHero ? " の日報" : ""}</div>
       <h2 class="hero-title" ${isHero ? "" : 'id="mTitle"'}>${esc(titleOf(e))}</h2>
       <div class="meta">${cat}${its}${st}</div>
-      ${sum}${det}
+      ${sum}<div class="vs-slot" data-id="${e.id}">${vsHTML(e)}</div>${det}
       ${link}
       ${e.cite ? `<p class="cite">${esc(e.cite)}${e.doi ? `<br>doi: ${esc(e.doi)}` : ""}</p>` : ""}`;
   };
