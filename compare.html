@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>図解の描画方式の比較（開発用）</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body{background:#efedf5;margin:0;font-family:"Noto Sans JP",system-ui,sans-serif;color:#1d1a29}
+  .c-wrap{padding:16px;max-width:1240px;margin:0 auto}
+  h1{font-size:1.15rem;margin:0 0 6px}.c-lead{font-size:.8rem;color:#6c6880;margin:0 0 14px}
+  .c-row{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,390px));gap:16px;margin-bottom:30px;justify-content:center}
+  .c-col h2{font-size:.82rem;margin:0 0 6px;color:#4a4660}
+  .c-col .box{background:#fff;border-radius:16px;overflow:hidden}
+  .c-title{grid-column:1/-1;font-size:.95rem;font-weight:800;margin:0}
+</style>
+</head>
+<body>
+<div class="c-wrap">
+  <h1>図解の描画方式の比較</h1>
+  <p class="c-lead">同じ図解データを、方式A（これまで：コードで描いたイラスト）と方式B（科学イラスト素材＋コードの引き出し線・拡大図）で描いています。?ids=… で論文を選べます。</p>
+  <div id="out"></div>
+</div>
+<script src="illus.js"></script>
+<script src="visual.js"></script>
+<script>
+(async () => {
+  const q = new URLSearchParams(location.search);
+  const ids = (q.get("ids") || "9d3d4885d9,110904d5ca,7f42a26d5a,e0b491be3a,a944624df7,85a7e09322").split(",");
+  const only = q.get("only");
+  const [vis, reg, s, y] = await Promise.all(["data/visual.json", "data/sci_assets.json", "data/seiyu.json", "data/yugai.json"].map(u => fetch(u + "?v=" + Date.now()).then(r => r.json())));
+  const cards = Object.fromEntries([...s.map(e => [e.id, { ...e, _kind: "seiyu" }]), ...y.map(e => [e.id, { ...e, _kind: "yugai" }])]);
+  const VS = window.VisualScience; VS.setAssets(reg);
+  const modes = [["A", "方式A：これまで（コード描画）", false], ["B", "方式B：素材＋引き出し線・拡大図", true]].filter(m => !only || only === m[0]);
+  document.getElementById("out").innerHTML = ids.filter(i => vis[i]).map(id => {
+    const cols = modes.map(([k, label, use]) => { VS.useAssets = use; return `<div class="c-col" data-mode="${k}"><h2>${label}</h2><div class="box">${VS.render(vis[id], cards[id] || {})}</div></div>`; }).join("");
+    return `<div class="c-row" id="r-${id}" style="--n:${modes.length}"><p class="c-title">${(cards[id] || {}).title || id}</p>${cols}</div>`;
+  }).join("");
+  VS.useAssets = true;
+  document.body.dataset.ready = "1";
+})();
+</script>
+</body>
+</html>

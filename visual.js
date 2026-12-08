@@ -2,15 +2,29 @@
    v2：「一番面白い発見」を大きなイラストで先頭に → 実験のしくみ → もう一歩深く。
    データは毎朝の更新で論文の要旨（Abstract）から作る。論文に無い数字・順位・仕組みは入れない決まり。 */
 (() => {
+  const VS = window.VisualScience = window.VisualScience || {};
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const IL = () => window.Illus;
   // 色は意味で選ぶ（天然＝緑・合成＝赤のような安全性を連想させる色分けはしない）
   const TINT = { teal:"#2f9c8f", blue:"#3a7fd0", violet:"#8a5cc8", amber:"#d08a2a", rose:"#c8487a", coral:"#d8664a", olive:"#7a9a3a", brown:"#8a5a3e", slate:"#8a88a0", sea:"#3a86c0" };
   const tint = t => TINT[t] || (/^#[0-9a-f]{6}$/i.test(t || "") ? t : TINT.violet);
+  // 科学イラスト素材（data/sci_assets.json）。プロのイラスト（Servier Medical Art など）を基本の素材にし、
+  // 強調・引き出し線・拡大図・数値などはコードで重ねる。素材が無いもの（精油の植物など）は illus.js のイラストを使う。
+  let REG = { byId: {}, byOld: {} }, USED = null;
+  const setAssets = d => { REG = { byId: {}, byOld: {} }; ((d && d.assets) || []).forEach(a => { REG.byId[a.id] = a; if (a.replaces && !REG.byOld[a.replaces]) REG.byOld[a.replaces] = a; }); };
+  const asset = n => (VS.useAssets === false ? null : (REG.byId[n] || REG.byOld[n] || null));
+  const one = (n, t, codeOnly) => {
+    const a = codeOnly ? null : asset(n);
+    if (a) { if (USED) USED.add(a.id); return `<img class="vz-art sci" src="${esc(a.file)}" alt="${esc(a.name)}" loading="lazy" decoding="async" style="aspect-ratio:${a.ratio}">`; }
+    const L = IL(); return L ? L.ART(n, t ? tint(t) : undefined) : "";
+  };
   const art = (names, t, cls = "") => {
-    const L = IL(); if (!L) return "";
-    const list = Array.isArray(names) ? names : [names];
-    return `<div class="vz-arts n${Math.min(list.length, 3)} ${cls}">${list.slice(0, 3).map(n => L.ART(n, t ? tint(t) : undefined)).join("")}</div>`;
+    const list = (Array.isArray(names) ? names : [names]).filter(Boolean);
+    if (!list.length) return "";
+    // 並べる絵の画風をそろえる：素材が無いものが混ざるなら、全部コード描画にする（旧名でコード描画があるものだけ）
+    const L = IL(), sl = list.slice(0, 3);
+    const mixed = sl.length > 1 && sl.some(n => !asset(n)) && sl.every(n => !asset(n) || (L && L.names.includes(n)));
+    return `<div class="vz-arts n${Math.min(sl.length, 3)} ${cls}">${sl.map(n => one(n, t, mixed)).join("")}</div>`;
   };
   const soft = (t, k = .86) => IL() ? IL().lt(tint(t), k) : "#f4f2fa";
 
@@ -67,28 +81,70 @@
     </div>`;
   };
 
-  // bodymap：人体のシルエットに、測った場所・項目を番号で置く（イラストが情報を持つ）
-  // 人体シルエット（illus.js の body）上の位置（%）
+  /* ---------- 引き出し線つきの図（scene / cellmap / bodymap 共通） ----------
+     左に大きなイラスト、右に短い見出し。点から見出しへ細い引き出し線を引く（科学図鑑の注釈の形）。
+     ・位置は素材の anchors（部位名）か x,y（%）。
+     ・status:"proposed"（論文が考えている可能性）は点線。
+     ・zoom:{art,label} を付けた点は、右下に円形の拡大図を出し、点から線で結ぶ。
+     細かい説明（値・注記）は図の下の番号つきリストに置く。 */
+  const FW = 56;                       // 図の幅（全体を 100 としたとき）
+  const ratioOf = n => { const a = asset(n); return a ? a.ratio : 1; };
+  const callout = (figArt, figTint, pts, opt = {}) => {
+    const r = Math.max(.45, Math.min(2.4, opt.ratio || ratioOf(figArt)));
+    const n = pts.length, zp = pts.find(p => p.zoom), ZD = 34;
+    const figH = FW / r;
+    const H = Math.max(figH, n * 15 + (zp ? ZD + 6 : 0), 40);
+    const top = (H - figH) / 2;
+    const P = pts.map((p, i) => ({ ...p, i, X: p.X * FW / 100, Y: top + p.Y / 100 * figH }));
+    // 見出しの縦位置：点の高さの順に並べ、重ならないように詰める
+    const avail = H - (zp ? ZD + 6 : 0), gap = Math.min(15, avail / Math.max(n, 1));
+    const ord = [...P].sort((a, b) => a.Y - b.Y);
+    let y = -Infinity; ord.forEach(p => { p.LY = Math.max(p.Y, y + gap, gap / 2); y = p.LY; });
+    const over = y - (avail - gap / 2); if (over > 0) ord.forEach(p => { p.LY -= over; });
+    ord.forEach((p, k) => { if (k && p.LY < ord[k - 1].LY + gap) p.LY = ord[k - 1].LY + gap; });
+    const pct = v => (v / H * 100).toFixed(2);
+    const LX = 61;
+    const lines = P.map(p => `<path d="M${p.X.toFixed(1)} ${p.Y.toFixed(1)} L${(FW + 2).toFixed(1)} ${p.LY.toFixed(1)} L${LX - 1} ${p.LY.toFixed(1)}" class="${p.status === "proposed" ? "maybe" : ""}" style="--t:${p._c}"/>`).join("");
+    let zoom = "";
+    if (zp) {
+      const zp2 = P.find(p => p.zoom), cx = 100 - ZD / 2 - 1, cy = H - ZD / 2 - 1;
+      zoom = `<div class="vz-zoom" style="left:${100 - ZD - 1}%;top:${pct(H - ZD - 1)}%;width:${ZD}%;--t:${zp2._c}">${one(zp2.zoom.art)}</div>
+        ${zp2.zoom.label ? `<div class="vz-zlabel" style="left:${100 - ZD - 1}%;width:${ZD}%;top:${pct(H)}%">${esc(zp2.zoom.label)}</div>` : ""}`;
+      zoom += `<svg class="vz-cl zl" viewBox="0 0 100 ${H.toFixed(1)}" preserveAspectRatio="none" aria-hidden="true"><path d="M${zp2.X.toFixed(1)} ${zp2.Y.toFixed(1)} L${cx - ZD / 2 * .72} ${cy - ZD / 2 * .7}" style="--t:${zp2._c}"/></svg>`;
+    }
+    return `<div class="vz-call ${zp && zp.zoom.label ? "zl-pad" : ""}" style="aspect-ratio:100/${H.toFixed(1)}">
+      <div class="vz-cfig2" style="top:${pct(top)}%;width:${FW}%">${opt.figHTML || art(figArt, figTint, "fig")}${opt.figExtra || ""}</div>
+      <svg class="vz-cl" viewBox="0 0 100 ${H.toFixed(1)}" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>
+      ${zoom}
+      ${P.map(p => `<span class="vz-bdot sm ${p.status === "proposed" ? "maybe" : ""}" style="left:${p.X.toFixed(2)}%;top:${pct(p.Y)}%;--t:${p._c}">${p.i + 1}</span>`).join("")}
+      ${P.map(p => `<div class="vz-clab ${p.status === "proposed" ? "maybe" : ""}" style="left:${LX}%;top:${pct(p.LY)}%;--t:${p._c}">${p.thumb ? `<span class="th">${one(p.thumb)}</span>` : ""}<b>${esc(p.label)}</b></div>`).join("")}
+    </div>`;
+  };
+  const listOf = (pts, colorOf) => `<ol class="vz-blist">${pts.map((p, i) => `<li class="${p.status === "proposed" ? "maybe" : ""}" style="--t:${colorOf(p)}"><span class="n">${i + 1}</span><div><b>${esc(p.label)}</b>${p.at === "whole" ? `<small class="w">全身の指標</small>` : ""}${p.value ? `<em>${esc(p.value)}</em>` : ""}${p.note ? `<small>${esc(p.note)}</small>` : ""}</div></li>`).join("")}</ol>`;
+  const legend = pts => pts.some(p => p.status === "proposed") ? `<div class="vz-legend"><span class="ok"><i></i>実験で観察された</span><span class="maybe"><i></i>論文が考えている可能性</span></div>` : "";
+
+  // bodymap：人体のシルエットに、測った場所を引き出し線で示す。臓器の素材があれば見出しに小さく添える
+  // 人体シルエット（illus.js の body / child / pregnant）上の位置（%）
   const BODY = { head: [50, 13], brain: [50, 10], eye: [46, 14], mouth: [50, 20], neck: [50, 26], lung: [44, 36], heart: [53, 37], chest: [50, 35], liver: [44, 43], stomach: [56, 43], kidney: [50, 47], gut: [50, 52], waist: [50, 50], abdomen: [50, 52], arm: [68, 46], hand: [73, 64], skin: [33, 46], blood: [32, 40], hip: [50, 62], leg: [55, 84], bone: [45, 84], uterus: [50, 58], whole: [50, 50] };
+  const ORGAN = { brain: "brain", eye: "eye", mouth: "mouth", lung: "lung", heart: "heart", liver: "liver", stomach: "stomach", kidney: "kidney", gut: "intestine", skin: "skin-layers", blood: "rbc", hand: "hand" };
   const bodymap = m => {
     const pts = (m.points || []).slice(0, 6);
-    return `<div class="vz-body">
-      <div class="vz-bfig">${art("body", m.tint || "slate", "fig")}${pts.some(p => p.at === "whole") ? `<span class="vz-bwhole"></span>` : ""}${(() => { let w = 0; return pts.map((p, i) => { const [x, y] = p.at === "whole" ? [88, 12 + (w++) * 13] : (BODY[p.at] || BODY.whole); return `<span class="vz-bdot ${p.at === "whole" ? "whole" : ""}" style="left:${x}%;top:${y}%;--t:${tint(p.tint || m.tint || "rose")}">${i + 1}</span>`; }).join(""); })()}</div>
-      <ol class="vz-blist">${pts.map((p, i) => `<li style="--t:${tint(p.tint || m.tint || "rose")}"><span class="n">${i + 1}</span><div><b>${esc(p.label)}</b>${p.at === "whole" ? `<small class="w">全身の指標</small>` : ""}${p.value ? `<em>${esc(p.value)}</em>` : ""}${p.note ? `<small>${esc(p.note)}</small>` : ""}</div></li>`).join("")}</ol>
-    </div>`;
+    const c = p => tint(p.tint || m.tint || "rose");
+    let w = 0;
+    const P = pts.map(p => { const [x, y] = p.at === "whole" ? [50, 30 + (w++) * 8] : (BODY[p.at] || BODY.whole); return { ...p, X: x, Y: y, _c: c(p), thumb: ORGAN[p.at] && asset(ORGAN[p.at]) ? ORGAN[p.at] : null }; });
+    const whole = pts.some(p => p.at === "whole") ? `<span class="vz-bwhole"></span>` : "";
+    return `<div class="vz-body2">${callout(m.art || "body", m.tint || "slate", P, { ratio: 1, figExtra: whole })}${listOf(pts, c)}</div>`;
   };
 
   // cellmap：細胞のどこで何が観察されたか（observed=実線、proposed=点線）
   const CELLPOS = { membrane: [10, 50], nucleus: [52, 50], dna: [52, 50], mitochondria: [33, 33], cytoplasm: [70, 70], surface: [86, 30], protein: [72, 34], outside: [96, 92] };
+  const anchorOf = (figArt, at, fallback) => { const a = asset(figArt); return (a && a.anchors && a.anchors[at]) || fallback; };
   const cellmap = m => {
-    const pts = (m.points || []).slice(0, 5);
-    return `<div class="vz-cellmap">
-      <div class="vz-cfig">${art(m.art || "cell", m.tint || null, "fig")}${pts.map((p, i) => { const [x, y] = CELLPOS[p.at] || CELLPOS.cytoplasm; return `<span class="vz-bdot ${p.status === "proposed" ? "maybe" : ""}" style="left:${x}%;top:${y}%;--t:${tint(p.tint || "blue")}">${i + 1}</span>`; }).join("")}</div>
-      <ol class="vz-blist">${pts.map((p, i) => `<li class="${p.status === "proposed" ? "maybe" : ""}" style="--t:${tint(p.tint || "blue")}"><span class="n">${i + 1}</span><div><b>${esc(p.label)}</b>${p.note ? `<small>${esc(p.note)}</small>` : ""}</div></li>`).join("")}</ol>
-      ${pts.some(p => p.status === "proposed") ? `<div class="vz-legend"><span class="ok"><i></i>実験で観察された</span><span class="maybe"><i></i>論文が考えている可能性</span></div>` : ""}
-    </div>`;
+    const pts = (m.points || []).slice(0, 5), fa = m.art || "cell";
+    const c = p => tint(p.tint || "blue");
+    const P = pts.map(p => { const [x, y] = anchorOf(fa, p.at, CELLPOS[p.at] || CELLPOS.cytoplasm); return { ...p, X: x, Y: y, _c: c(p) }; });
+    return `<div class="vz-cellmap2">${callout(fa, m.tint || null, P)}${listOf(pts, c)}${legend(pts)}</div>`;
   };
-
   // pathway：遺伝子の発現・経路の変化。↑↓は論文に向きが書かれているときだけ
   const pathway = m => `<div class="vz-path">
       ${m.title ? `<div class="vz-btitle">${esc(m.title)}</div>` : ""}
@@ -104,11 +160,14 @@
       ${c.note ? `<p class="vz-note">${esc(c.note)}</p>` : ""}
     </div>`;
 
-  // scene：大きな1枚のイラストに、観察されたことを番号で書き添える
-  const scene = s => `<div class="vz-scene">
-      <div class="vz-sfig">${art(s.art, s.tint || null, "fig")}${(s.points || []).map((p, i) => `<span class="vz-bdot ${p.status === "proposed" ? "maybe" : ""}" style="left:${(p.x ?? 50)}%;top:${(p.y ?? 50)}%;--t:${tint(p.tint || s.tint || "rose")}">${i + 1}</span>`).join("")}</div>
-      <ol class="vz-blist">${(s.points || []).map((p, i) => `<li class="${p.status === "proposed" ? "maybe" : ""}" style="--t:${tint(p.tint || s.tint || "rose")}"><span class="n">${i + 1}</span><div><b>${esc(p.label)}</b>${p.value ? `<em>${esc(p.value)}</em>` : ""}${p.note ? `<small>${esc(p.note)}</small>` : ""}</div></li>`).join("")}</ol>
-    </div>`;
+  // scene：大きな1枚のイラストに、観察されたことを引き出し線で書き添える
+  //  位置は points の at（素材の anchors の部位名）か x,y（%）
+  const scene = s => {
+    const pts = (s.points || []).slice(0, 6);
+    const c = p => tint(p.tint || s.tint || "rose");
+    const P = pts.map(p => { const [x, y] = p.at ? anchorOf(s.art, p.at, [p.x ?? 50, p.y ?? 50]) : [p.x ?? 50, p.y ?? 50]; return { ...p, X: x, Y: y, _c: c(p) }; });
+    return `<div class="vz-scene2">${callout(s.art, s.tint || null, P)}${listOf(pts, c)}${legend(pts)}</div>`;
+  };
 
   // bignum：文字主体。1つの数をとても大きく（箱なし）
   const bignum = n => `<div class="vz-big" style="--t:${tint(n.tint || "violet")}">
@@ -195,10 +254,20 @@
   const PART = { pair, bars, ranking, route, cohort, review, mechanism, explainer, method, highlight, scale, bodymap, cellmap, pathway, conditions, scene, bignum };
   const part = b => (b && PART[b.kind] ? PART[b.kind](b) : "");
 
+  // クレジット：この図解で使った素材の作者とライセンス（CC BY は表示が条件）
+  const credits = ids => {
+    const by = {};
+    [...ids].map(i => REG.byId[i]).filter(Boolean).forEach(a => { const k = a.source.author + "｜" + a.source.license; (by[k] = by[k] || { a, n: [] }).n.push(a.name); });
+    return Object.values(by).map(({ a }) => ({ author: a.source.author, license: a.source.license, licenseUrl: a.source.licenseUrl, authorUrl: a.source.authorUrl }));
+  };
+  const creditHTML = list => list.length ? `<p class="vz-credit">イラスト：${list.map(c => `${esc(c.author)}（<a href="${esc(c.licenseUrl)}" target="_blank" rel="noopener">${esc(c.license)}</a>）`).join("、")}。余白などを調整して使用。<a href="credits.html" target="_blank" rel="noopener">素材の一覧</a></p>` : "";
+
   const renderV2 = (v, e) => {
+    USED = new Set();
     const hero = part(v.hero) && `<div class="vz-hero k-${esc(v.hero.kind)}">${part(v.hero)}</div>`;
-    if (!hero) return "";
+    if (!hero) { USED = null; return ""; }
     const more = (v.blocks || []).map(part).filter(Boolean).map(h => `<div class="vz-sec">${h}</div>`).join("");
+    const used = USED; USED = null;
     const src = [e && e.cite ? e.cite.split(")")[0] + ")" : "", v.source === "本文" ? "論文本文に基づく図解イメージ" : "要旨（Abstract）に基づく図解イメージ"].filter(Boolean).join("／");
     return `<div class="box vz">
       <div class="vz-kicker">VISUAL SCIENCE<span>・${esc(KIND[e && e._kind] || "")}</span></div>
@@ -208,6 +277,7 @@
       ${v.heroNote ? `<p class="vz-hnote">${esc(v.heroNote)}</p>` : ""}
       ${more}
       <p class="vz-foot">${esc(src)}${v.caution ? `。${esc(v.caution)}` : ""}</p>
+      ${creditHTML(credits(used))}
     </div>`;
   };
 
@@ -215,5 +285,6 @@
   const renderV1 = () => "";
 
   const render = (v, e) => (!v ? "" : v.v === 2 ? renderV2(v, e) : renderV1(v, e));
-  window.VisualScience = { render, tints: Object.keys(TINT), parts: Object.keys(PART) };
+  // 使った素材の一覧（共有ページ・保存用の画像にクレジットを入れるとき用）
+  Object.assign(VS, { render, setAssets, asset, credits: v => { const prev = VS.useAssets; const ids = new Set(); USED = ids; [v.hero, ...(v.blocks || [])].forEach(part); USED = null; return credits(ids); }, tints: Object.keys(TINT), parts: Object.keys(PART), ART: one });
 })();

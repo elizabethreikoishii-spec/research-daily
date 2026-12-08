@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>科学イラスト素材ギャラリー（開発用）</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body{background:#f6f5fa;color:#1d1a29;font-family:"Noto Sans JP",system-ui,sans-serif;margin:0}
+  .g-wrap{max-width:1200px;margin:0 auto;padding:20px 16px 60px}
+  h1{font-size:1.3rem;margin:0 0 4px}
+  .g-lead{font-size:.82rem;color:#6c6880;margin:0 0 14px;line-height:1.7}
+  .g-bar{position:sticky;top:0;z-index:5;background:#f6f5fa;padding:8px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .g-bar input{flex:1 1 220px;padding:8px 12px;border-radius:10px;border:1px solid #d8d5e4;font-size:.9rem}
+  .g-bar button{border:1px solid #d8d5e4;background:#fff;border-radius:999px;padding:6px 12px;font-size:.78rem;cursor:pointer}
+  .g-bar button.on{background:#1d1a29;color:#fff;border-color:#1d1a29}
+  h2{font-size:1rem;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid #e3e0ec}
+  .g-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+  .g-card{background:#fff;border-radius:12px;padding:10px;box-shadow:0 1px 3px rgba(27,21,48,.06);display:flex;flex-direction:column;gap:4px}
+  .g-img{position:relative;height:130px;display:grid;place-items:center;background:#fbfaff;border-radius:8px}
+  .g-img img{max-width:92%;max-height:120px}
+  .g-img .an{position:absolute;width:8px;height:8px;border-radius:50%;background:#c8487a;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #fff}
+  .g-img .anw{position:absolute;inset:0;margin:auto}
+  .g-name{font-weight:700;font-size:.86rem}
+  .g-id{font-family:ui-monospace,monospace;font-size:.72rem;color:#3a7fd0}
+  .g-meta{font-size:.68rem;color:#6c6880;line-height:1.5}
+  .g-tags{display:flex;flex-wrap:wrap;gap:3px}
+  .g-tags span{font-size:.62rem;background:#f0eef7;border-radius:6px;padding:1px 6px}
+  .g-cmp{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+  .g-pair{background:#fff;border-radius:12px;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
+  .g-pair > div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.68rem;color:#6c6880}
+  .g-pair .box{height:110px;width:100%;display:grid;place-items:center;background:#fbfaff;border-radius:8px}
+  .g-pair .box svg,.g-pair .box img{max-height:104px;max-width:100%;width:auto;height:104px}
+  .g-pair .box img{height:auto}
+  .g-pair h4{grid-column:1/-1;margin:0;font-size:.82rem}
+  .g-code{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+  .g-code div{background:#fff;border-radius:10px;padding:6px;text-align:center;font-size:.66rem;color:#6c6880}
+  .g-code svg{width:84px;height:84px}
+  .g-anchor{position:absolute;inset:0}
+</style>
+</head>
+<body>
+<div class="g-wrap">
+  <h1>科学イラスト素材ギャラリー</h1>
+  <p class="g-lead">VISUAL SCIENCE の図解で使う素材の一覧（開発用・検索エンジンには載せない）。素材は <code>data/sci_assets.json</code> に登録。ピンクの点は cellmap / scene が使う部位の位置（anchors）。<br>
+  「旧イラストと比べる」では、これまでのコード描画（左）と新しい素材（右）を並べています。素材が無い対象（精油の植物など）は、コード描画をそのまま使います。</p>
+  <div class="g-bar"><input id="q" placeholder="名前・別名・タグで検索（例：肝臓、ウイルス、皮膚）"><span id="cats"></span></div>
+  <div id="out"></div>
+</div>
+<script src="illus.js"></script>
+<script src="visual.js"></script>
+<script>
+(async () => {
+  const reg = await (await fetch("data/sci_assets.json?v=" + Date.now())).json();
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  let cat = "all";
+  const cats = document.getElementById("cats");
+  cats.innerHTML = [["all", "すべて"], ["cmp", "旧イラストと比べる"], ...Object.entries(reg.categories), ["code", "コード描画のみ"]].map(([k, v]) => `<button data-c="${k}" class="${k === "all" ? "on" : ""}">${v}</button>`).join(" ");
+  cats.onclick = e => { const b = e.target.closest("button"); if (!b) return; cat = b.dataset.c; cats.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); draw(); };
+  document.getElementById("q").oninput = draw;
+  const card = a => `<div class="g-card">
+      <div class="g-img"><div style="position:relative;${a.ratio * 120 > 150 ? `width:150px;height:${(150 / a.ratio).toFixed(0)}px` : `height:120px;width:${(120 * a.ratio).toFixed(0)}px`}"><img src="${a.file}" alt="" style="width:100%;height:100%;display:block">${a.anchors ? Object.entries(a.anchors).map(([k, [x, y]]) => `<span class="an" title="${k}" style="left:${x}%;top:${y}%"></span>`).join("") : ""}</div></div>
+      <div class="g-name">${esc(a.name)}</div><div class="g-id">${esc(a.id)}${a.replaces ? ` ← ${esc(a.replaces)}` : ""}</div>
+      <div class="g-meta">${esc(a.feature)}</div>
+      <div class="g-tags">${[...a.aliases, ...a.tags].map(t => `<span>${esc(t)}</span>`).join("")}</div>
+      <div class="g-meta">${esc(a.source.author)}・${esc(a.source.license)}・${Math.round(a.bytes / 1024)}KB<br><a href="${esc(a.source.original)}" target="_blank" rel="noopener">元の素材</a>${a.anchors ? `<br>部位：${Object.keys(a.anchors).join(" / ")}` : ""}</div>
+    </div>`;
+  function draw() {
+    const q = document.getElementById("q").value.trim();
+    const hit = a => !q || [a.id, a.name, ...a.aliases, ...a.tags, a.feature].join(" ").includes(q);
+    const out = document.getElementById("out");
+    if (cat === "cmp") {
+      VisualScience.setAssets(reg);
+      const L = window.Illus;
+      out.innerHTML = `<h2>旧イラスト（コード描画）と新しい素材</h2><div class="g-cmp">${reg.assets.filter(a => a.replaces && hit(a)).map(a => `<div class="g-pair"><h4>${esc(a.name)}</h4><div><div class="box">${L.ART(a.replaces)}</div>旧：${esc(a.replaces)}</div><div><div class="box"><img src="${a.file}" alt=""></div>新：${esc(a.source.author)}</div></div>`).join("")}</div>`;
+      return;
+    }
+    if (cat === "code") {
+      const L = window.Illus, rep = new Set(reg.assets.map(a => a.replaces).filter(Boolean));
+      out.innerHTML = `<h2>素材が無いためコード描画を使うイラスト（${L.names.filter(n => !rep.has(n)).length}種）</h2><div class="g-code">${L.names.filter(n => !rep.has(n) && (!q || n.includes(q))).map(n => `<div>${L.ART(n)}<br>${n}</div>`).join("")}</div>`;
+      return;
+    }
+    const groups = Object.entries(reg.categories).filter(([k]) => cat === "all" || cat === k);
+    out.innerHTML = groups.map(([k, v]) => { const xs = reg.assets.filter(a => a.category === k && hit(a)); return xs.length ? `<h2>${v}（${xs.length}）</h2><div class="g-grid">${xs.map(card).join("")}</div>` : ""; }).join("");
+  }
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -503,3 +503,35 @@ body[data-kind="seiyu"] .m-flip .face{box-shadow:0 20px 40px -20px rgba(30,20,80
 .vz-big span{display:block;font-size:.9rem;font-weight:700;margin-top:4px;color:var(--vt)}
 .vz-big small{display:block;font-size:.74rem;color:var(--vm);margin-top:2px}
 @media (max-width:350px){.vz-body,.vz-cellmap,.vz-scene{grid-template-columns:1fr}.vz-bfig{max-width:140px}}
+
+/* ===== 科学イラスト素材＋引き出し線の図（visual.js の callout） ===== */
+.vz-art.sci{width:100%;height:auto;display:block;object-fit:contain}
+.vz-arts.big .vz-art.sci{max-height:100%;width:auto;max-width:100%;margin:auto}
+.vz-arts.mid .vz-art.sci,.vz-arts.small .vz-art.sci,.vz-arts.tiny .vz-art.sci{max-height:78px;width:auto;max-width:100%;margin:auto}
+.vz-arts.tiny .vz-art.sci{max-height:28px}
+.vz-arts.small .vz-art.sci{max-height:52px}
+.vz-call{position:relative;width:100%;margin:2px 0 14px}
+.vz-call.zl-pad{margin-bottom:58px}
+.vz-cfig2{position:absolute;left:0}
+.vz-cfig2 .vz-arts.fig{width:100%}
+.vz-cl{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.vz-cl path{fill:none;stroke:var(--t);stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-linejoin:round;opacity:.9}
+.vz-cl path.maybe{stroke-dasharray:4 3}
+.vz-cl.zl path{stroke-dasharray:2 3;stroke-width:1.4}
+.vz-bdot.sm{width:18px;height:18px;font-size:.64rem;box-shadow:0 0 0 2.5px #fff,0 1px 6px rgba(0,0,0,.18)}
+.vz-clab{position:absolute;transform:translateY(-50%);right:0;display:flex;align-items:center;gap:6px;padding-left:7px;border-left:2px solid var(--t)}
+.vz-clab.maybe{border-left-style:dashed}
+.vz-clab b{font-size:clamp(.7rem,3.1vw,.8rem);line-height:1.35;color:var(--vt);font-weight:700}
+.vz-clab.maybe b{color:#5a5670}
+.vz-clab .th{flex:0 0 26px;width:26px;height:26px;display:grid;place-items:center}
+.vz-clab .th .vz-art.sci{max-width:26px;max-height:26px;width:auto}
+.vz-zoom{position:absolute;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 2px var(--t),0 6px 18px rgba(27,21,48,.16);display:grid;place-items:center}
+.vz-zoom .vz-art{width:118%;max-width:none;height:auto}
+.vz-zlabel{position:absolute;text-align:center;font-size:.66rem;color:var(--vm);margin-top:4px;line-height:1.35}
+.vz-body2 .vz-bwhole{inset:6% 22%}
+.vz-credit{font-size:.62rem!important;color:var(--vm);line-height:1.6;margin-top:6px!important}
+.vz-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+/* 素材のイラストを2〜3枚並べるとき：重ねずに並べる（素材は余白が無いので、コード描画用の重ね配置だと食い込む） */
+.vz-arts.n2:has(.sci),.vz-arts.n3:has(.sci){gap:4%;align-items:center}
+.vz-arts.n2:has(.sci) .vz-art,.vz-arts.n3:has(.sci) .vz-art{margin-left:0!important;flex:1 1 0;min-width:0;width:auto;max-height:100%;object-fit:contain}
+.vz-arts.big:has(.sci){padding:6% 4%;box-sizing:border-box}

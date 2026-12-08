@@ -1,0 +1,4832 @@
+{
+ "version": 1,
+ "categories": {
+  "body": "人体・臓器・組織",
+  "cell": "細胞・細胞内小器官",
+  "membrane": "細胞膜・受容体",
+  "immune": "免疫細胞・血液",
+  "microbe": "細菌・ウイルス・真菌",
+  "molecule": "DNA・タンパク質・分子",
+  "animal": "実験動物",
+  "plant": "植物・果実",
+  "food": "魚・食品",
+  "lab": "実験器具",
+  "daily": "日用品・暮らし",
+  "people": "人"
+ },
+ "assets": [
+  {
+   "id": "liver",
+   "name": "肝臓",
+   "aliases": [
+    "かんぞう",
+    "肝"
+   ],
+   "category": "body",
+   "categoryName": "人体・臓器・組織",
+   "tags": [
+    "臓器",
+    "代謝",
+    "解毒",
+    "脂肪肝"
+   ],
+   "feature": "右上腹部にある最大の臓器。前から見た形（右葉が大きい）",
+   "file": "assets/sci/liver.svg",
+   "ratio": 1.195,
+   "bytes": 3408,
+   "replaces": "liver",
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/liver.svg",
+    "originalName": "liver",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "liver-cirrhosis",
+   "name": "肝硬変の肝臓",
+   "aliases": [
+    "線維化した肝臓"
+   ],
+   "category": "body",
+   "categoryName": "人体・臓器・組織",
+   "tags": [
+    "臓器",
+    "肝臓",
+    "病気"
+   ],
+   "feature": "表面がでこぼこに硬くなった肝臓",
+   "file": "assets/sci/liver-cirrhosis.svg",
+   "ratio": 1.604,
+   "bytes": 88874,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/cirrhosis.svg",
+    "originalName": "cirrhosis",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "kidney",
+   "name": "腎臓",
+   "aliases": [
+    "じんぞう"
+   ],
+   "category": "body",
+   "categoryName": "人体・臓器・組織",
+   "tags": [
+    "臓器",
+    "尿",
+    "ろ過"
+   ],
+   "feature": "そら豆形の臓器。くぼみから尿管が出る",
+   "file": "assets/sci/kidney.svg",
+   "ratio": 0.557,
+   "bytes": 58115,
+   "replaces": "kidney",
+   "anchors": {
+    "cortex": [
+     22,
+     30
+    ],
+    "glomerulus": [
+     28,
+     18
+    ],
+    "medulla": [
+     44,
+     44
+    ],
+    "tubule": [
+     34,
+     62
+    ],
+    "hilum": [
+     80,
+     52
+    ],
+    "ureter": [
+     88,
+     72
+    ]
+   },
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/kidney-1.svg",
+    "originalName": "kidney-1",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "brain",
+   "name": "脳",
+   "aliases": [
+    "大脳",
+    "脳の横から見た図"
+   ],
+   "category": "body",
+   "categoryName": "人体・臓器・組織",
+   "tags": [
+    "臓器",
+    "神経",
+    "行動",
+    "記憶"
+   ],
+   "feature": "大脳を横から見た図。しわ（脳回）と小脳",
+   "file": "assets/sci/brain.svg",
+   "ratio": 0.981,
+   "bytes": 113609,
+   "replaces": "brain",
+   "anchors": {
+    "frontal": [
+     16,
+     36
+    ],
+    "prefrontal": [
+     10,
+     42
+    ],
+    "cortex": [
+     40,
+     18
+    ],
+    "temporal": [
+     44,
+     52
+    ],
+    "hippocampus": [
+     56,
+     48
+    ],
+    "cerebellum": [
+     50,
+     66
+    ],
+    "brainstem": [
+     55,
+     84
+    ]
+   },
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/brain-2.svg",
+    "originalName": "brain-2",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "brain-gray",
+   "name": "脳（灰色）",
+   "aliases": [
+    "脳"
+   ],
+   "category": "body",
+   "categoryName": "人体・臓器・組織",
+   "tags": [
+    "臓器",
+    "神経"
+   ],
+   "feature": "大脳を横から見た図（色を抑えた版）",
+   "file": "assets/sci/brain-gray.svg",
+   "ratio": 1.415,
+   "bytes": 23507,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/brain-1.svg",
+    "originalName": "brain-1",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "olfactory-bulb",
+   "name": "嗅球と嗅上皮",
+   "aliases": [
+    "においを感じる場所",
+    "嗅覚"
+   ],
+   "category": "body",
+   "categoryName": "人体・臓器・組織",
+   "tags": [
+    "香り",
+    "嗅覚",
+    "神経",
+    "拡大図"
+   ],
+   "feature": "鼻の奥の嗅上皮から嗅球へ神経がつながる断面",
+   "file": "assets/sci/olfactory-bulb.svg",
+   "ratio": 1.268,
+   "bytes": 148414,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/olfactory-bulb.svg",
+    "originalName": "olfactory-bulb",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "nasal-cavity",
+   "name": "鼻腔",
+   "aliases": [
+    "鼻の中"
+   ],
+   "category": "body",
+   "categoryName": "人体・臓器・組織",
+   "tags": [
+    "香り",
+    "吸入",
+    "呼吸"
+   ],
+   "feature": "鼻の中の空間を横から見た断面",
+   "file": "assets/sci/nasal-cavity.svg",
+   "ratio": 0.836,
+   "bytes": 59932,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/nasal-cavity.svg",
+    "originalName": "nasal-cavity",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "lung",
+   "name": "肺",
+   "aliases": [
+    "はい",
+    "気管と肺"
+   ],
+   "category": "body",
+   "categoryName": "人体・臓器・組織",
+   "tags": [
+    "臓器",
+    "呼吸",
+    "吸入"
+   ],
+   "feature": "気管が左右に分かれ、左右の肺につながる",
+   "file": "assets/sci/lung.svg",
+   "ratio": 0.877,
+   "bytes": 55282,
+   "replaces": "lung",
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/healthy-lung.svg",
+    "originalName": "healthy-lung",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "heart",
+   "name": "心臓",
+   "aliases": [
+    "しんぞう"
+   ],
+   "category": "body",
+   "categoryName": "人体・臓器・組織",
+   "tags": [
+    "臓器",
+    "循環",
+    "血管"
+   ],
+   "feature": "前から見た心臓と大血管",
+   "file": "assets/sci/heart.svg",
+   "ratio": 0.747,
+   "bytes": 25911,
+   "replaces": "heart",
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/heart-front.svg",
+    "originalName": "heart-front",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "aorta",
+   "name": "大動脈",
+   "aliases": [
+    "血管"
+   ],
+   "category": "body",
+   "categoryName": "人体・臓器・組織",
+   "tags": [
+    "血管",
+    "循環"
+   ],
+   "feature": "心臓から出る太い動脈",
+   "file": "assets/sci/aorta.svg",
+   "ratio": 0.266,
+   "bytes": 13334,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/aorta.svg",
+    "originalName": "aorta",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "capillary",
+   "name": "毛細血管",
+   "aliases": [
+    "血管"
+   ],
+   "category": "body",
+   "categoryName": "人体・臓器・組織",
+   "tags": [
+    "血管",
+    "血液"
+   ],
+   "feature": "赤血球が一列に通る細い血管",
+   "file": "assets/sci/capillary.svg",
+   "ratio": 1.749,
+   "bytes": 20174,
+   "replaces": "vessel",
+   "anchors": {
+    "wall": [
+     36,
+     74
+    ],
+    "lumen": [
+     55,
+     66
+    ],
+    "endothelium": [
+     72,
+     78
+    ],
+    "rbc": [
+     64,
+     70
+    ],
+    "outside": [
+     92,
+     30
+    ]
+   },
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/capillary.svg",
+    "originalName": "capillary",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "stomach",
+   "name": "胃",
+   "aliases": [
+    "い"
+   ],
+   "category": "body",
+   "categoryName": "人体・臓器・組織",
+   "tags": [
+    "臓器",
+    "消化"
+   ],
+   "feature": "J字形の袋状の臓器",
+   "file": "assets/sci/stomach.svg",
+   "ratio": 0.975,
+   "bytes": 3296,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/stomach.svg",
+    "originalName": "stomach",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "intestine",
+   "name": "小腸",
+   "aliases": [
+    "腸"
+   ],
+   "category": "body",
+   "categoryName": "人体・臓器・組織",
+   "tags": [
+    "臓器",
+    "消化",
+    "腸内細菌"
+   ],
+   "feature": "折りたたまれた長い管",
+   "file": "assets/sci/intestine.svg",
+   "ratio": 1.013,
+   "bytes": 17794,
+   "replaces": "gut",
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/small-intestine.svg",
+    "originalName": "small-intestine",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "pancreas",
+   "name": "膵臓",
+   "aliases": [
+    "すいぞう"
+   ],
+   "category": "body",
+   "categoryName": "人体・臓器・組織",
+   "tags": [
+    "臓器",
+    "インスリン",
+    "血糖"
+   ],
+   "feature": "胃の後ろにある細長い臓器",
+   "file": "assets/sci/pancreas.svg",
+   "ratio": 2.377,
+   "bytes": 18978,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/pancreas.svg",
+    "originalName": "pancreas",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "bladder",
+   "name": "膀胱",
+   "aliases": [
+    "ぼうこう"
+   ],
+   "category": "body",
+   "categoryName": "人体・臓器・組織",
+   "tags": [
+    "尿",
+    "臓器"
+   ],
+   "feature": "尿をためる袋。左右から尿管が入る",
+   "file": "assets/sci/bladder.svg",
+   "ratio": 0.615,
+   "bytes": 50166,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/bladder.svg",
+    "originalName": "bladder",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "skin",
+   "name": "皮膚（断面）",
+   "aliases": [
+    "肌",
+    "表皮と真皮"
+   ],
+   "category": "body",
+   "categoryName": "人体・臓器・組織",
+   "tags": [
+    "皮膚",
+    "塗布",
+    "化粧品",
+    "断面"
+   ],
+   "feature": "表皮・真皮・皮下組織と毛・汗腺の立体断面",
+   "file": "assets/sci/skin.svg",
+   "ratio": 1.046,
+   "bytes": 133909,
+   "replaces": "skin",
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/skin.svg",
+    "originalName": "skin",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "skin-layers",
+   "name": "皮膚の層",
+   "aliases": [
+    "肌"
+   ],
+   "category": "body",
+   "categoryName": "人体・臓器・組織",
+   "tags": [
+    "皮膚",
+    "断面"
+   ],
+   "feature": "表皮・真皮・皮下脂肪の重なり",
+   "file": "assets/sci/skin-layers.svg",
+   "ratio": 0.987,
+   "bytes": 23179,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/skin-normal.svg",
+    "originalName": "skin-normal",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "fat-tissue",
+   "name": "脂肪組織",
+   "aliases": [
+    "皮下脂肪"
+   ],
+   "category": "body",
+   "categoryName": "人体・臓器・組織",
+   "tags": [
+    "脂肪",
+    "肥満",
+    "組織"
+   ],
+   "feature": "脂肪細胞が集まった組織のブロック",
+   "file": "assets/sci/fat-tissue.svg",
+   "ratio": 0.755,
+   "bytes": 36389,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/fat-tissue.svg",
+    "originalName": "fat-tissue",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "eye",
+   "name": "目",
+   "aliases": [
+    "眼"
+   ],
+   "category": "body",
+   "categoryName": "人体・臓器・組織",
+   "tags": [
+    "目",
+    "視覚"
+   ],
+   "feature": "正面から見た目",
+   "file": "assets/sci/eye.svg",
+   "ratio": 1.279,
+   "bytes": 22631,
+   "replaces": "eye",
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/eye.svg",
+    "originalName": "eye",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "hand",
+   "name": "手",
+   "aliases": [
+    "て"
+   ],
+   "category": "body",
+   "categoryName": "人体・臓器・組織",
+   "tags": [
+    "手",
+    "皮膚"
+   ],
+   "feature": "手のひら",
+   "file": "assets/sci/hand.svg",
+   "ratio": 0.539,
+   "bytes": 15807,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/hand.svg",
+    "originalName": "hand",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "muscle",
+   "name": "筋肉",
+   "aliases": [
+    "骨格筋"
+   ],
+   "category": "body",
+   "categoryName": "人体・臓器・組織",
+   "tags": [
+    "筋肉",
+    "運動"
+   ],
+   "feature": "筋線維の束",
+   "file": "assets/sci/muscle.svg",
+   "ratio": 0.254,
+   "bytes": 6259,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/muscle-1.svg",
+    "originalName": "muscle-1",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "bloodstream",
+   "name": "全身の血管",
+   "aliases": [
+    "血流",
+    "循環"
+   ],
+   "category": "body",
+   "categoryName": "人体・臓器・組織",
+   "tags": [
+    "血液",
+    "血管",
+    "全身"
+   ],
+   "feature": "全身を巡る動脈（赤）と静脈（青）",
+   "file": "assets/sci/bloodstream.svg",
+   "ratio": 0.544,
+   "bytes": 98696,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/bloodstream.svg",
+    "originalName": "bloodstream",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "lymph-stomach",
+   "name": "胃とリンパ節",
+   "aliases": [
+    "リンパ"
+   ],
+   "category": "body",
+   "categoryName": "人体・臓器・組織",
+   "tags": [
+    "リンパ",
+    "免疫"
+   ],
+   "feature": "胃のまわりのリンパ管とリンパ節",
+   "file": "assets/sci/lymph-stomach.svg",
+   "ratio": 0.893,
+   "bytes": 48105,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/lymphatic-system.svg",
+    "originalName": "lymphatic-system",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "cell",
+   "name": "細胞",
+   "aliases": [
+    "ふつうの細胞",
+    "正常細胞"
+   ],
+   "category": "cell",
+   "categoryName": "細胞・細胞内小器官",
+   "tags": [
+    "細胞",
+    "核",
+    "培養細胞"
+   ],
+   "feature": "細胞膜に囲まれ、中央付近に核がある",
+   "file": "assets/sci/cell.svg",
+   "ratio": 0.961,
+   "bytes": 3950,
+   "replaces": "cell",
+   "anchors": {
+    "membrane": [
+     4,
+     50
+    ],
+    "nucleus": [
+     50,
+     48
+    ],
+    "dna": [
+     52,
+     52
+    ],
+    "mitochondria": [
+     80,
+     36
+    ],
+    "cytoplasm": [
+     74,
+     72
+    ],
+    "surface": [
+     86,
+     14
+    ],
+    "protein": [
+     28,
+     76
+    ],
+    "outside": [
+     97,
+     97
+    ]
+   },
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Oncology/Servier/normal-cell-1.svg",
+    "originalName": "normal-cell-1",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "cancer-cell",
+   "name": "がん細胞",
+   "aliases": [
+    "腫瘍細胞"
+   ],
+   "category": "cell",
+   "categoryName": "細胞・細胞内小器官",
+   "tags": [
+    "がん",
+    "細胞",
+    "増殖"
+   ],
+   "feature": "形がいびつで、核が大きい",
+   "file": "assets/sci/cancer-cell.svg",
+   "ratio": 0.912,
+   "bytes": 7055,
+   "replaces": "cancerCell",
+   "anchors": {
+    "membrane": [
+     7,
+     52
+    ],
+    "nucleus": [
+     56,
+     52
+    ],
+    "dna": [
+     56,
+     56
+    ],
+    "mitochondria": [
+     80,
+     30
+    ],
+    "cytoplasm": [
+     28,
+     78
+    ],
+    "surface": [
+     80,
+     10
+    ],
+    "protein": [
+     26,
+     30
+    ],
+    "outside": [
+     97,
+     97
+    ]
+   },
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Oncology/Servier/cancerous-cell-1.svg",
+    "originalName": "cancerous-cell-1",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "tumor",
+   "name": "腫瘍の断面",
+   "aliases": [
+    "がんのかたまり"
+   ],
+   "category": "cell",
+   "categoryName": "細胞・細胞内小器官",
+   "tags": [
+    "がん",
+    "組織"
+   ],
+   "feature": "細胞が増えてできたかたまりの断面",
+   "file": "assets/sci/tumor.svg",
+   "ratio": 1.019,
+   "bytes": 5942,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Oncology/Servier/tumor.svg",
+    "originalName": "tumor",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "mitochondria",
+   "name": "ミトコンドリア",
+   "aliases": [
+    "ミトコンドリア"
+   ],
+   "category": "cell",
+   "categoryName": "細胞・細胞内小器官",
+   "tags": [
+    "細胞小器官",
+    "エネルギー",
+    "酸化ストレス",
+    "膜電位"
+   ],
+   "feature": "二重膜と内側のひだ（クリステ）",
+   "file": "assets/sci/mitochondria.svg",
+   "ratio": 2.051,
+   "bytes": 17776,
+   "replaces": "mitochondria",
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Intracellular_components/Servier/mitochondrium-1.svg",
+    "originalName": "mitochondrium-1",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "nucleus",
+   "name": "核",
+   "aliases": [
+    "細胞核"
+   ],
+   "category": "cell",
+   "categoryName": "細胞・細胞内小器官",
+   "tags": [
+    "細胞小器官",
+    "DNA",
+    "遺伝子"
+   ],
+   "feature": "核膜に囲まれた球。核膜孔が点で見える",
+   "file": "assets/sci/nucleus.svg",
+   "ratio": 0.904,
+   "bytes": 18762,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Intracellular_components/Servier/nucleus-full-3d.svg",
+    "originalName": "nucleus-full-3d",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "er",
+   "name": "小胞体",
+   "aliases": [
+    "粗面小胞体"
+   ],
+   "category": "cell",
+   "categoryName": "細胞・細胞内小器官",
+   "tags": [
+    "細胞小器官",
+    "タンパク質",
+    "ストレス"
+   ],
+   "feature": "リボソームがついた平たい膜の重なり",
+   "file": "assets/sci/er.svg",
+   "ratio": 2.102,
+   "bytes": 25188,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Intracellular_components/Servier/endoplasmatic-reticulum-rough.svg",
+    "originalName": "endoplasmatic-reticulum-rough",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "golgi",
+   "name": "ゴルジ体",
+   "aliases": [
+    "ゴルジ装置"
+   ],
+   "category": "cell",
+   "categoryName": "細胞・細胞内小器官",
+   "tags": [
+    "細胞小器官",
+    "分泌"
+   ],
+   "feature": "平たい袋の重なりと小胞",
+   "file": "assets/sci/golgi.svg",
+   "ratio": 2.249,
+   "bytes": 22870,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Intracellular_components/Servier/golgi-3d-1.svg",
+    "originalName": "golgi-3d-1",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "fibroblast",
+   "name": "線維芽細胞",
+   "aliases": [
+    "歯ぐきの細胞",
+    "皮膚の細胞"
+   ],
+   "category": "cell",
+   "categoryName": "細胞・細胞内小器官",
+   "tags": [
+    "細胞",
+    "正常細胞",
+    "結合組織"
+   ],
+   "feature": "細長い紡錘形の細胞",
+   "file": "assets/sci/fibroblast.svg",
+   "ratio": 3.003,
+   "bytes": 6131,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Tissues/Servier/fibroblast-1.svg",
+    "originalName": "fibroblast-1",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "epithelium",
+   "name": "上皮細胞の列",
+   "aliases": [
+    "粘膜の細胞"
+   ],
+   "category": "cell",
+   "categoryName": "細胞・細胞内小器官",
+   "tags": [
+    "組織",
+    "上皮",
+    "腸"
+   ],
+   "feature": "円柱状の細胞が一列に並ぶ",
+   "file": "assets/sci/epithelium.svg",
+   "ratio": 2.39,
+   "bytes": 41612,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Tissues/Servier/epithelium-cell-column.svg",
+    "originalName": "epithelium-cell-column",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "tight-junction",
+   "name": "タイトジャンクション",
+   "aliases": [
+    "密着結合",
+    "細胞どうしのつなぎ目",
+    "腸のバリア"
+   ],
+   "category": "cell",
+   "categoryName": "細胞・細胞内小器官",
+   "tags": [
+    "腸",
+    "バリア",
+    "上皮",
+    "ZO-1",
+    "オクルディン",
+    "拡大図"
+   ],
+   "feature": "隣り合う上皮細胞の膜どうしを、タンパク質がすき間なく留めている模式図",
+   "file": "assets/sci/tight-junction.svg",
+   "ratio": 0.582,
+   "bytes": 46123,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Tissues/Servier/tight-junction.svg",
+    "originalName": "tight-junction",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "keratinocyte",
+   "name": "表皮の細胞（ケラチノサイト）",
+   "aliases": [
+    "角化細胞"
+   ],
+   "category": "cell",
+   "categoryName": "細胞・細胞内小器官",
+   "tags": [
+    "皮膚",
+    "細胞"
+   ],
+   "feature": "表皮をつくる細胞",
+   "file": "assets/sci/keratinocyte.svg",
+   "ratio": 0.505,
+   "bytes": 3001,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/keratinocyte-1.svg",
+    "originalName": "keratinocyte-1",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "melanocyte",
+   "name": "メラノサイト",
+   "aliases": [
+    "色素細胞"
+   ],
+   "category": "cell",
+   "categoryName": "細胞・細胞内小器官",
+   "tags": [
+    "皮膚",
+    "細胞",
+    "シミ",
+    "メラニン"
+   ],
+   "feature": "枝を伸ばしてメラニンを渡す細胞",
+   "file": "assets/sci/melanocyte.svg",
+   "ratio": 1.089,
+   "bytes": 111655,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/melanocyte.svg",
+    "originalName": "melanocyte",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "adipocyte",
+   "name": "脂肪細胞",
+   "aliases": [
+    "脂肪"
+   ],
+   "category": "cell",
+   "categoryName": "細胞・細胞内小器官",
+   "tags": [
+    "脂肪",
+    "肥満",
+    "細胞"
+   ],
+   "feature": "大きな脂肪滴で満たされた細胞",
+   "file": "assets/sci/adipocyte.svg",
+   "ratio": 0.983,
+   "bytes": 3464,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/adipocyte-1.svg",
+    "originalName": "adipocyte-1",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "cardiomyocyte",
+   "name": "心筋細胞",
+   "aliases": [
+    "心臓の細胞"
+   ],
+   "category": "cell",
+   "categoryName": "細胞・細胞内小器官",
+   "tags": [
+    "心臓",
+    "細胞"
+   ],
+   "feature": "枝分かれした心筋の細胞",
+   "file": "assets/sci/cardiomyocyte.svg",
+   "ratio": 1.979,
+   "bytes": 62804,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/cardiac-muscle-cell.svg",
+    "originalName": "cardiac-muscle-cell",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "neuron",
+   "name": "神経細胞",
+   "aliases": [
+    "ニューロン"
+   ],
+   "category": "cell",
+   "categoryName": "細胞・細胞内小器官",
+   "tags": [
+    "神経",
+    "脳",
+    "細胞"
+   ],
+   "feature": "細胞体から樹状突起と軸索が伸びる",
+   "file": "assets/sci/neuron.svg",
+   "ratio": 0.487,
+   "bytes": 208011,
+   "replaces": "neuron",
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-4.0/Human_physiology/DBCLS/Interneuron.svg",
+    "originalName": "Interneuron",
+    "author": "DBCLS TogoTV",
+    "authorUrl": "https://togotv.dbcls.jp/en/pics.html",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "phagocytosis",
+   "name": "取り込み（食作用）",
+   "aliases": [
+    "エンドサイトーシス"
+   ],
+   "category": "cell",
+   "categoryName": "細胞・細胞内小器官",
+   "tags": [
+    "細胞",
+    "取り込み",
+    "粒子"
+   ],
+   "feature": "細胞膜がへこんで粒子を包み込む",
+   "file": "assets/sci/phagocytosis.svg",
+   "ratio": 1.542,
+   "bytes": 36826,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Cell_membrane/Servier/phagocytosis.svg",
+    "originalName": "phagocytosis",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "membrane",
+   "name": "細胞膜（脂質二重層）",
+   "aliases": [
+    "細胞膜",
+    "リン脂質"
+   ],
+   "category": "membrane",
+   "categoryName": "細胞膜・受容体",
+   "tags": [
+    "細胞膜",
+    "脂質"
+   ],
+   "feature": "リン脂質が二層に並んだ膜",
+   "file": "assets/sci/membrane.svg",
+   "ratio": 3.03,
+   "bytes": 120167,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Cell_membrane/Servier/membrane-3d-red.svg",
+    "originalName": "membrane-3d-red",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "receptor-ligand",
+   "name": "受容体と結合する物質",
+   "aliases": [
+    "受容体",
+    "リガンド"
+   ],
+   "category": "membrane",
+   "categoryName": "細胞膜・受容体",
+   "tags": [
+    "受容体",
+    "ホルモン",
+    "結合"
+   ],
+   "feature": "膜にささった受容体に小さな分子がくっつく",
+   "file": "assets/sci/receptor-ligand.svg",
+   "ratio": 6.567,
+   "bytes": 145170,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Receptors_channels/Servier/receptor-membrane-ligand.svg",
+    "originalName": "receptor-membrane-ligand",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "gpcr",
+   "name": "7回膜貫通型受容体",
+   "aliases": [
+    "Gタンパク質共役受容体",
+    "においの受容体"
+   ],
+   "category": "membrane",
+   "categoryName": "細胞膜・受容体",
+   "tags": [
+    "受容体",
+    "嗅覚",
+    "細胞膜"
+   ],
+   "feature": "膜を7回つらぬくタンパク質",
+   "file": "assets/sci/gpcr.svg",
+   "ratio": 3.703,
+   "bytes": 182861,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Receptors_channels/Servier/7helix-receptor-membrane.svg",
+    "originalName": "7helix-receptor-membrane",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "ion-channel",
+   "name": "イオンチャネル",
+   "aliases": [
+    "チャネル"
+   ],
+   "category": "membrane",
+   "categoryName": "細胞膜・受容体",
+   "tags": [
+    "細胞膜",
+    "神経",
+    "イオン"
+   ],
+   "feature": "膜に開いたイオンの通り道",
+   "file": "assets/sci/ion-channel.svg",
+   "ratio": 4.741,
+   "bytes": 154643,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Receptors_channels/Servier/ionchannel-membrane.svg",
+    "originalName": "ionchannel-membrane",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "macrophage",
+   "name": "マクロファージ",
+   "aliases": [
+    "免疫細胞",
+    "貪食細胞"
+   ],
+   "category": "immune",
+   "categoryName": "免疫細胞・血液",
+   "tags": [
+    "免疫",
+    "炎症",
+    "細胞"
+   ],
+   "feature": "不定形で、異物を食べる大きな免疫細胞",
+   "file": "assets/sci/macrophage.svg",
+   "ratio": 0.925,
+   "bytes": 6652,
+   "replaces": "immuneCell",
+   "anchors": {
+    "membrane": [
+     9,
+     40
+    ],
+    "nucleus": [
+     52,
+     56
+    ],
+    "dna": [
+     52,
+     56
+    ],
+    "mitochondria": [
+     72,
+     30
+    ],
+    "cytoplasm": [
+     72,
+     82
+    ],
+    "surface": [
+     92,
+     22
+    ],
+    "protein": [
+     26,
+     78
+    ],
+    "outside": [
+     97,
+     97
+    ]
+   },
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Blood_Immunology/Servier/macrophage.svg",
+    "originalName": "macrophage",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "t-cell",
+   "name": "T細胞",
+   "aliases": [
+    "リンパ球"
+   ],
+   "category": "immune",
+   "categoryName": "免疫細胞・血液",
+   "tags": [
+    "免疫",
+    "リンパ球"
+   ],
+   "feature": "核が大きい丸い細胞",
+   "file": "assets/sci/t-cell.svg",
+   "ratio": 0.971,
+   "bytes": 3319,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Blood_Immunology/Servier/t-lymphocyte.svg",
+    "originalName": "t-lymphocyte",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "b-cell",
+   "name": "B細胞",
+   "aliases": [
+    "リンパ球"
+   ],
+   "category": "immune",
+   "categoryName": "免疫細胞・血液",
+   "tags": [
+    "免疫",
+    "抗体"
+   ],
+   "feature": "抗体をつくるリンパ球",
+   "file": "assets/sci/b-cell.svg",
+   "ratio": 1.028,
+   "bytes": 3830,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Blood_Immunology/Servier/b-lymphocyte.svg",
+    "originalName": "b-lymphocyte",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "neutrophil",
+   "name": "好中球",
+   "aliases": [
+    "白血球"
+   ],
+   "category": "immune",
+   "categoryName": "免疫細胞・血液",
+   "tags": [
+    "免疫",
+    "炎症",
+    "白血球"
+   ],
+   "feature": "核がいくつかに分かれた白血球",
+   "file": "assets/sci/neutrophil.svg",
+   "ratio": 0.966,
+   "bytes": 28351,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Blood_Immunology/Servier/neutrophil-granulocyte.svg",
+    "originalName": "neutrophil-granulocyte",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "nk-cell",
+   "name": "NK細胞",
+   "aliases": [
+    "ナチュラルキラー細胞"
+   ],
+   "category": "immune",
+   "categoryName": "免疫細胞・血液",
+   "tags": [
+    "免疫"
+   ],
+   "feature": "がん細胞などを攻撃するリンパ球",
+   "file": "assets/sci/nk-cell.svg",
+   "ratio": 0.89,
+   "bytes": 6327,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Blood_Immunology/Servier/nk-cell.svg",
+    "originalName": "nk-cell",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "dendritic-cell",
+   "name": "樹状細胞",
+   "aliases": [
+    "免疫細胞"
+   ],
+   "category": "immune",
+   "categoryName": "免疫細胞・血液",
+   "tags": [
+    "免疫"
+   ],
+   "feature": "枝のような突起をもつ免疫細胞",
+   "file": "assets/sci/dendritic-cell.svg",
+   "ratio": 1.058,
+   "bytes": 17246,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Blood_Immunology/Servier/dendritic-cell-1.svg",
+    "originalName": "dendritic-cell-1",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "rbc",
+   "name": "赤血球",
+   "aliases": [
+    "せっけっきゅう"
+   ],
+   "category": "immune",
+   "categoryName": "免疫細胞・血液",
+   "tags": [
+    "血液",
+    "貧血",
+    "ヘモグロビン"
+   ],
+   "feature": "中央がくぼんだ円盤形",
+   "file": "assets/sci/rbc.svg",
+   "ratio": 1.031,
+   "bytes": 2241,
+   "replaces": "rbc",
+   "anchors": {
+    "rim": [
+     10,
+     62
+    ],
+    "center": [
+     46,
+     52
+    ],
+    "surface": [
+     84,
+     22
+    ],
+    "outside": [
+     98,
+     98
+    ]
+   },
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Blood_Immunology/Servier/erythrocyte.svg",
+    "originalName": "erythrocyte",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "platelet",
+   "name": "血小板",
+   "aliases": [
+    "けっしょうばん"
+   ],
+   "category": "immune",
+   "categoryName": "免疫細胞・血液",
+   "tags": [
+    "血液",
+    "凝固"
+   ],
+   "feature": "小さな不定形の細胞のかけら",
+   "file": "assets/sci/platelet.svg",
+   "ratio": 1.086,
+   "bytes": 5064,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Blood_Immunology/Servier/platetelet-1.svg",
+    "originalName": "platetelet-1",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "antibody",
+   "name": "抗体（IgG）",
+   "aliases": [
+    "免疫グロブリン"
+   ],
+   "category": "immune",
+   "categoryName": "免疫細胞・血液",
+   "tags": [
+    "免疫",
+    "抗体"
+   ],
+   "feature": "Y字形のタンパク質",
+   "file": "assets/sci/antibody.svg",
+   "ratio": 0.719,
+   "bytes": 28083,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Blood_Immunology/Servier/igG-immunoglobulin.svg",
+    "originalName": "igG-immunoglobulin",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "bacteria",
+   "name": "細菌（桿菌）",
+   "aliases": [
+    "ばい菌",
+    "菌"
+   ],
+   "category": "microbe",
+   "categoryName": "細菌・ウイルス・真菌",
+   "tags": [
+    "細菌",
+    "抗菌",
+    "感染"
+   ],
+   "feature": "棒状の細菌。表面の線毛と1本の鞭毛",
+   "file": "assets/sci/bacteria.svg",
+   "ratio": 0.892,
+   "bytes": 112001,
+   "replaces": "bacteriaRod",
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Microbiology/Servier/bacterium.svg",
+    "originalName": "bacterium",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "bacteria-inside",
+   "name": "細菌の内部",
+   "aliases": [
+    "細菌の断面"
+   ],
+   "category": "microbe",
+   "categoryName": "細菌・ウイルス・真菌",
+   "tags": [
+    "細菌",
+    "断面",
+    "細胞壁",
+    "DNA"
+   ],
+   "feature": "細胞壁・細胞膜・中のDNA（核様体）が見える断面",
+   "file": "assets/sci/bacteria-inside.svg",
+   "ratio": 0.891,
+   "bytes": 92495,
+   "replaces": "bacteria",
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Microbiology/Servier/bacterium-interior.svg",
+    "originalName": "bacterium-interior",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "virus",
+   "name": "ウイルス（エンベロープ型）",
+   "aliases": [
+    "インフルエンザウイルス"
+   ],
+   "category": "microbe",
+   "categoryName": "細菌・ウイルス・真菌",
+   "tags": [
+    "ウイルス",
+    "感染",
+    "抗ウイルス"
+   ],
+   "feature": "脂質の膜（エンベロープ）に突起（スパイク）が並ぶ球形",
+   "file": "assets/sci/virus.svg",
+   "ratio": 0.936,
+   "bytes": 337932,
+   "replaces": "virus",
+   "anchors": {
+    "surface": [
+     79,
+     15
+    ],
+    "envelope": [
+     9,
+     62
+    ],
+    "inside": [
+     50,
+     52
+    ],
+    "outside": [
+     98,
+     98
+    ]
+   },
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Viruses/Servier/influenza-virus.svg",
+    "originalName": "influenza-virus",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "virus-inside",
+   "name": "ウイルスの内部",
+   "aliases": [
+    "ウイルスの断面"
+   ],
+   "category": "microbe",
+   "categoryName": "細菌・ウイルス・真菌",
+   "tags": [
+    "ウイルス",
+    "断面",
+    "遺伝子"
+   ],
+   "feature": "エンベロープの中にRNA（遺伝子）が収まる断面",
+   "file": "assets/sci/virus-inside.svg",
+   "ratio": 0.897,
+   "bytes": 314984,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Viruses/Servier/influenza-virus-interior.svg",
+    "originalName": "influenza-virus-interior",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "herpes-virus",
+   "name": "ヘルペスウイルス",
+   "aliases": [
+    "単純ヘルペス"
+   ],
+   "category": "microbe",
+   "categoryName": "細菌・ウイルス・真菌",
+   "tags": [
+    "ウイルス",
+    "口唇ヘルペス"
+   ],
+   "feature": "エンベロープに細かな突起が密に並ぶ",
+   "file": "assets/sci/herpes-virus.svg",
+   "ratio": 1.019,
+   "bytes": 67972,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Viruses/Servier/herpes-simplex-virus.svg",
+    "originalName": "herpes-simplex-virus",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "adenovirus",
+   "name": "アデノウイルス",
+   "aliases": [
+    "エンベロープのないウイルス"
+   ],
+   "category": "microbe",
+   "categoryName": "細菌・ウイルス・真菌",
+   "tags": [
+    "ウイルス"
+   ],
+   "feature": "正二十面体の殻と、角から伸びる繊維",
+   "file": "assets/sci/adenovirus.svg",
+   "ratio": 0.778,
+   "bytes": 283430,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Viruses/Servier/adeno-virus.svg",
+    "originalName": "adeno-virus",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "phage",
+   "name": "バクテリオファージ",
+   "aliases": [
+    "ファージ"
+   ],
+   "category": "microbe",
+   "categoryName": "細菌・ウイルス・真菌",
+   "tags": [
+    "ウイルス",
+    "細菌"
+   ],
+   "feature": "頭部・尾部・脚をもつ、細菌に感染するウイルス",
+   "file": "assets/sci/phage.svg",
+   "ratio": 0.568,
+   "bytes": 107122,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Viruses/Servier/phage-2.svg",
+    "originalName": "phage-2",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "yeast",
+   "name": "酵母・カンジダ",
+   "aliases": [
+    "真菌",
+    "カビ"
+   ],
+   "category": "microbe",
+   "categoryName": "細菌・ウイルス・真菌",
+   "tags": [
+    "真菌",
+    "カンジダ"
+   ],
+   "feature": "出芽している丸い細胞（顕微鏡の円形視野。画風が違うので主役には使わない）",
+   "file": "assets/sci/yeast.svg",
+   "ratio": 1.043,
+   "bytes": 34458,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-0/Microbiology/Ewa-Oz/Yeast.svg",
+    "originalName": "Yeast",
+    "author": "Ewa Oz",
+    "authorUrl": "https://linktr.ee/ehvah",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "mycelium",
+   "name": "菌糸",
+   "aliases": [
+    "カビ"
+   ],
+   "category": "microbe",
+   "categoryName": "細菌・ウイルス・真菌",
+   "tags": [
+    "真菌",
+    "カビ"
+   ],
+   "feature": "枝分かれした糸状の菌糸（顕微鏡で見た円形視野。画風が違うので主役には使わない）",
+   "file": "assets/sci/mycelium.svg",
+   "ratio": 0.996,
+   "bytes": 20337,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-4.0/Microbiology/Andi-Wilson/Mycelium_orange.svg",
+    "originalName": "Mycelium_orange",
+    "author": "Andi Wilson",
+    "authorUrl": "https://twitter.com/DrAndiWilson",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "dna",
+   "name": "DNA（二重らせん）",
+   "aliases": [
+    "遺伝子"
+   ],
+   "category": "molecule",
+   "categoryName": "DNA・タンパク質・分子",
+   "tags": [
+    "DNA",
+    "遺伝子",
+    "発現"
+   ],
+   "feature": "2本の鎖がらせん状にねじれる",
+   "file": "assets/sci/dna.svg",
+   "ratio": 0.524,
+   "bytes": 110164,
+   "replaces": "dna",
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-0/Nucleic_acids/James-Lloyd/DNA_double_helix.svg",
+    "originalName": "DNA_double_helix",
+    "author": "James Lloyd",
+    "authorUrl": "https://www.badgrammargoodsyntax.com/",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "chromosome",
+   "name": "染色体",
+   "aliases": [
+    "せんしょくたい"
+   ],
+   "category": "molecule",
+   "categoryName": "DNA・タンパク質・分子",
+   "tags": [
+    "DNA",
+    "遺伝子"
+   ],
+   "feature": "X字形の染色体",
+   "file": "assets/sci/chromosome.svg",
+   "ratio": 0.336,
+   "bytes": 3979,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Genetics/Servier/chromosome-blue.svg",
+    "originalName": "chromosome-blue",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "enzyme",
+   "name": "酵素",
+   "aliases": [
+    "タンパク質"
+   ],
+   "category": "molecule",
+   "categoryName": "DNA・タンパク質・分子",
+   "tags": [
+    "酵素",
+    "タンパク質",
+    "活性"
+   ],
+   "feature": "くぼみ（活性部位）をもつタンパク質の模式図",
+   "file": "assets/sci/enzyme.svg",
+   "ratio": 1.004,
+   "bytes": 4030,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Intracellular_components/Servier/enzyme-blue-3d.svg",
+    "originalName": "enzyme-blue-3d",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "protein",
+   "name": "タンパク質",
+   "aliases": [
+    "たんぱく質"
+   ],
+   "category": "molecule",
+   "categoryName": "DNA・タンパク質・分子",
+   "tags": [
+    "タンパク質"
+   ],
+   "feature": "丸みのあるタンパク質の模式図",
+   "file": "assets/sci/protein.svg",
+   "ratio": 0.445,
+   "bytes": 2613,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Intracellular_components/Servier/protein-1.svg",
+    "originalName": "protein-1",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "triglyceride",
+   "name": "中性脂肪",
+   "aliases": [
+    "トリグリセリド"
+   ],
+   "category": "molecule",
+   "categoryName": "DNA・タンパク質・分子",
+   "tags": [
+    "脂質",
+    "肥満"
+   ],
+   "feature": "グリセロールに3本の脂肪酸がつく",
+   "file": "assets/sci/triglyceride.svg",
+   "ratio": 1.057,
+   "bytes": 3344,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/triglyceride.svg",
+    "originalName": "triglyceride",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "mouse",
+   "name": "マウス",
+   "aliases": [
+    "ねずみ",
+    "ハツカネズミ"
+   ],
+   "category": "animal",
+   "categoryName": "実験動物",
+   "tags": [
+    "動物実験",
+    "マウス"
+   ],
+   "feature": "実験用の白いマウス",
+   "file": "assets/sci/mouse.svg",
+   "ratio": 1.093,
+   "bytes": 15290,
+   "replaces": "mouse",
+   "anchors": {
+    "head": [
+     72,
+     30
+    ],
+    "brain": [
+     68,
+     22
+    ],
+    "eye": [
+     78,
+     35
+    ],
+    "body": [
+     38,
+     36
+    ],
+    "lung": [
+     52,
+     38
+    ],
+    "heart": [
+     56,
+     44
+    ],
+    "liver": [
+     53,
+     44
+    ],
+    "stomach": [
+     46,
+     46
+    ],
+    "kidney": [
+     28,
+     38
+    ],
+    "gut": [
+     38,
+     52
+    ],
+    "abdomen": [
+     40,
+     55
+    ],
+    "skin": [
+     22,
+     30
+    ],
+    "blood": [
+     44,
+     42
+    ],
+    "leg": [
+     64,
+     66
+    ],
+    "tail": [
+     70,
+     90
+    ]
+   },
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Animals/Servier/mouse-gray.svg",
+    "originalName": "mouse-gray",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "rat",
+   "name": "ラット",
+   "aliases": [
+    "ねずみ",
+    "ドブネズミ"
+   ],
+   "category": "animal",
+   "categoryName": "実験動物",
+   "tags": [
+    "動物実験",
+    "ラット"
+   ],
+   "feature": "実験用の白いラット（マウスより大きい）",
+   "file": "assets/sci/rat.svg",
+   "ratio": 2.697,
+   "bytes": 22560,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Animals/Servier/rat-white.svg",
+    "originalName": "rat-white",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "mouse-fat",
+   "name": "太ったマウス",
+   "aliases": [
+    "肥満マウス"
+   ],
+   "category": "animal",
+   "categoryName": "実験動物",
+   "tags": [
+    "動物実験",
+    "肥満"
+   ],
+   "feature": "体の丸い肥満モデルのマウス",
+   "file": "assets/sci/mouse-fat.svg",
+   "ratio": 1.139,
+   "bytes": 16888,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Animals/Servier/mouse-fat.svg",
+    "originalName": "mouse-fat",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "zebrafish",
+   "name": "ゼブラフィッシュ",
+   "aliases": [
+    "小型魚"
+   ],
+   "category": "animal",
+   "categoryName": "実験動物",
+   "tags": [
+    "動物実験",
+    "魚",
+    "発生"
+   ],
+   "feature": "体に青い縞のある小型の魚",
+   "file": "assets/sci/zebrafish.svg",
+   "ratio": 3.193,
+   "bytes": 30307,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-4.0/Animals/DBCLS/zebrafish_simplified.svg",
+    "originalName": "zebrafish_simplified",
+    "author": "DBCLS TogoTV",
+    "authorUrl": "https://togotv.dbcls.jp/en/pics.html",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "monkey",
+   "name": "サル（チンパンジー）",
+   "aliases": [
+    "霊長類",
+    "チンパンジー"
+   ],
+   "category": "animal",
+   "categoryName": "実験動物",
+   "tags": [
+    "動物",
+    "霊長類",
+    "動物園"
+   ],
+   "feature": "座っている類人猿",
+   "file": "assets/sci/monkey.svg",
+   "ratio": 0.631,
+   "bytes": 53567,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Animals/Servier/monkey.svg",
+    "originalName": "monkey",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "rabbit",
+   "name": "ウサギ",
+   "aliases": [
+    "うさぎ"
+   ],
+   "category": "animal",
+   "categoryName": "実験動物",
+   "tags": [
+    "動物実験",
+    "皮膚刺激"
+   ],
+   "feature": "実験用のウサギ",
+   "file": "assets/sci/rabbit.svg",
+   "ratio": 1.253,
+   "bytes": 15851,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Animals/Servier/rabbit-brown.svg",
+    "originalName": "rabbit-brown",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "pig",
+   "name": "ブタ",
+   "aliases": [
+    "豚"
+   ],
+   "category": "animal",
+   "categoryName": "実験動物",
+   "tags": [
+    "動物",
+    "家畜"
+   ],
+   "feature": "家畜のブタ",
+   "file": "assets/sci/pig.svg",
+   "ratio": 1.694,
+   "bytes": 20598,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Animals/Servier/pig-pink.svg",
+    "originalName": "pig-pink",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "cow",
+   "name": "ウシ",
+   "aliases": [
+    "牛"
+   ],
+   "category": "animal",
+   "categoryName": "実験動物",
+   "tags": [
+    "家畜",
+    "乳",
+    "牛"
+   ],
+   "feature": "家畜のウシ",
+   "file": "assets/sci/cow.svg",
+   "ratio": 1.535,
+   "bytes": 27926,
+   "replaces": "cow",
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Animals/Servier/ox.svg",
+    "originalName": "ox",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "dog",
+   "name": "イヌ",
+   "aliases": [
+    "犬"
+   ],
+   "category": "animal",
+   "categoryName": "実験動物",
+   "tags": [
+    "動物",
+    "ペット"
+   ],
+   "feature": "イヌ",
+   "file": "assets/sci/dog.svg",
+   "ratio": 1.269,
+   "bytes": 19235,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Animals/Servier/dog.svg",
+    "originalName": "dog",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "cat",
+   "name": "ネコ",
+   "aliases": [
+    "猫"
+   ],
+   "category": "animal",
+   "categoryName": "実験動物",
+   "tags": [
+    "動物",
+    "ペット"
+   ],
+   "feature": "ネコ",
+   "file": "assets/sci/cat.svg",
+   "ratio": 1.526,
+   "bytes": 39577,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Animals/Servier/cat.svg",
+    "originalName": "cat",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "horse",
+   "name": "ウマ",
+   "aliases": [
+    "馬"
+   ],
+   "category": "animal",
+   "categoryName": "実験動物",
+   "tags": [
+    "動物"
+   ],
+   "feature": "ウマ",
+   "file": "assets/sci/horse.svg",
+   "ratio": 1.225,
+   "bytes": 42102,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Animals/Servier/horse.svg",
+    "originalName": "horse",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "lemon",
+   "name": "レモン",
+   "aliases": [
+    "柑橘",
+    "シトラス"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "柑橘",
+    "果実",
+    "精油の原料"
+   ],
+   "feature": "黄色い柑橘の実と切り口",
+   "file": "assets/sci/lemon.svg",
+   "ratio": 1.268,
+   "bytes": 119561,
+   "replaces": "citrus",
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Plants_Algae/Servier/lemon.svg",
+    "originalName": "lemon",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "orange",
+   "name": "オレンジ",
+   "aliases": [
+    "柑橘",
+    "ワイルドオレンジ"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "柑橘",
+    "果実",
+    "精油の原料"
+   ],
+   "feature": "オレンジの実と切り口",
+   "file": "assets/sci/orange.svg",
+   "ratio": 1.207,
+   "bytes": 175915,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Plants_Algae/Servier/orange.svg",
+    "originalName": "orange",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "olive",
+   "name": "オリーブ",
+   "aliases": [
+    "オリーブの実"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "果実",
+    "油"
+   ],
+   "feature": "オリーブの実と葉",
+   "file": "assets/sci/olive.svg",
+   "ratio": 0.895,
+   "bytes": 14804,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Plants_Algae/Servier/olive.svg",
+    "originalName": "olive",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "tomato",
+   "name": "トマト",
+   "aliases": [
+    "野菜"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "野菜",
+    "果実"
+   ],
+   "feature": "ヘタのついたトマト",
+   "file": "assets/sci/tomato.svg",
+   "ratio": 0.941,
+   "bytes": 14665,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Plants_Algae/Servier/tomato.svg",
+    "originalName": "tomato",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "strawberry",
+   "name": "イチゴ",
+   "aliases": [
+    "果物"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "果物"
+   ],
+   "feature": "イチゴの実",
+   "file": "assets/sci/strawberry.svg",
+   "ratio": 0.979,
+   "bytes": 59300,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Plants_Algae/Servier/strawberry.svg",
+    "originalName": "strawberry",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "cabbage",
+   "name": "キャベツ",
+   "aliases": [
+    "野菜"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "野菜"
+   ],
+   "feature": "葉が重なったキャベツ",
+   "file": "assets/sci/cabbage.svg",
+   "ratio": 0.936,
+   "bytes": 60825,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Plants_Algae/Servier/cabbage.svg",
+    "originalName": "cabbage",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "carrot",
+   "name": "ニンジン",
+   "aliases": [
+    "野菜"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "野菜",
+    "根"
+   ],
+   "feature": "オレンジの根と葉",
+   "file": "assets/sci/carrot.svg",
+   "ratio": 4.781,
+   "bytes": 14309,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Plants_Algae/Servier/carrot.svg",
+    "originalName": "carrot",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "seedling",
+   "name": "芽生え",
+   "aliases": [
+    "植物の芽"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "植物",
+    "成長"
+   ],
+   "feature": "双葉の芽生え",
+   "file": "assets/sci/seedling.svg",
+   "ratio": 0.72,
+   "bytes": 2695,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-0/Plants_Algae/Gina-Vong/DicotSeedling.svg",
+    "originalName": "DicotSeedling",
+    "author": "Gina Vong",
+    "authorUrl": "https://github.com/ginavong",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "mushroom",
+   "name": "キノコ",
+   "aliases": [
+    "きのこ"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "食品",
+    "真菌"
+   ],
+   "feature": "かさと柄のあるキノコ",
+   "file": "assets/sci/mushroom.svg",
+   "ratio": 1.227,
+   "bytes": 17657,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/General_items/Servier/mushroom.svg",
+    "originalName": "mushroom",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "herb-jar",
+   "name": "乾燥ハーブのびん",
+   "aliases": [
+    "ハーブ",
+    "タイム（乾燥）"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "ハーブ",
+    "スパイス",
+    "食品"
+   ],
+   "feature": "乾燥ハーブを入れたガラスびん（ラベル「Thyme」）",
+   "file": "assets/sci/herb-jar.svg",
+   "ratio": 0.708,
+   "bytes": 11163,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/General_items/Servier/herb-jar-1.svg",
+    "originalName": "herb-jar-1",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "spices",
+   "name": "スパイス",
+   "aliases": [
+    "香辛料"
+   ],
+   "category": "plant",
+   "categoryName": "植物・果実",
+   "tags": [
+    "スパイス",
+    "食品"
+   ],
+   "feature": "袋に入った粉のスパイス",
+   "file": "assets/sci/spices.svg",
+   "ratio": 0.898,
+   "bytes": 16778,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/General_items/Servier/spices-1.svg",
+    "originalName": "spices-1",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "fish",
+   "name": "魚",
+   "aliases": [
+    "さかな"
+   ],
+   "category": "food",
+   "categoryName": "魚・食品",
+   "tags": [
+    "魚",
+    "食品",
+    "水産物"
+   ],
+   "feature": "横から見た魚",
+   "file": "assets/sci/fish.svg",
+   "ratio": 3.599,
+   "bytes": 7088,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Animals/Servier/fish-1.svg",
+    "originalName": "fish-1",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "carp",
+   "name": "コイ",
+   "aliases": [
+    "淡水魚"
+   ],
+   "category": "food",
+   "categoryName": "魚・食品",
+   "tags": [
+    "魚",
+    "淡水"
+   ],
+   "feature": "コイの写実的な図",
+   "file": "assets/sci/carp.svg",
+   "ratio": 1.888,
+   "bytes": 234020,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-4.0/Animals/DBCLS/Common_carp.svg",
+    "originalName": "Common_carp",
+    "author": "DBCLS TogoTV",
+    "authorUrl": "https://togotv.dbcls.jp/en/pics.html",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "fish-cooked",
+   "name": "焼き魚",
+   "aliases": [
+    "調理した魚"
+   ],
+   "category": "food",
+   "categoryName": "魚・食品",
+   "tags": [
+    "魚",
+    "食品",
+    "料理"
+   ],
+   "feature": "皿の上の焼き魚とレモン",
+   "file": "assets/sci/fish-cooked.svg",
+   "ratio": 1.067,
+   "bytes": 28104,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/General_items/Servier/fish-cooked.svg",
+    "originalName": "fish-cooked",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "meat",
+   "name": "肉",
+   "aliases": [
+    "ステーキ",
+    "赤身肉"
+   ],
+   "category": "food",
+   "categoryName": "魚・食品",
+   "tags": [
+    "食品",
+    "肉"
+   ],
+   "feature": "生の赤身肉",
+   "file": "assets/sci/meat.svg",
+   "ratio": 2.603,
+   "bytes": 7454,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/General_items/Servier/steak.svg",
+    "originalName": "steak",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "chicken",
+   "name": "鶏肉（ロースト）",
+   "aliases": [
+    "チキン"
+   ],
+   "category": "food",
+   "categoryName": "魚・食品",
+   "tags": [
+    "食品",
+    "肉"
+   ],
+   "feature": "丸焼きの鶏",
+   "file": "assets/sci/chicken.svg",
+   "ratio": 1.705,
+   "bytes": 21390,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/General_items/Servier/chicken.svg",
+    "originalName": "chicken",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "egg",
+   "name": "卵",
+   "aliases": [
+    "たまご"
+   ],
+   "category": "food",
+   "categoryName": "魚・食品",
+   "tags": [
+    "食品"
+   ],
+   "feature": "鶏卵",
+   "file": "assets/sci/egg.svg",
+   "ratio": 0.658,
+   "bytes": 1410,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/General_items/Servier/egg.svg",
+    "originalName": "egg",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "milk",
+   "name": "牛乳",
+   "aliases": [
+    "乳製品"
+   ],
+   "category": "food",
+   "categoryName": "魚・食品",
+   "tags": [
+    "食品",
+    "乳"
+   ],
+   "feature": "牛乳パック",
+   "file": "assets/sci/milk.svg",
+   "ratio": 0.675,
+   "bytes": 4914,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/General_items/Servier/milk-carton.svg",
+    "originalName": "milk-carton",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "cheese",
+   "name": "チーズ",
+   "aliases": [
+    "乳製品"
+   ],
+   "category": "food",
+   "categoryName": "魚・食品",
+   "tags": [
+    "食品",
+    "乳"
+   ],
+   "feature": "チーズのかたまり",
+   "file": "assets/sci/cheese.svg",
+   "ratio": 1.269,
+   "bytes": 6074,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/General_items/Servier/cheese.svg",
+    "originalName": "cheese",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "rice",
+   "name": "ごはん",
+   "aliases": [
+    "米"
+   ],
+   "category": "food",
+   "categoryName": "魚・食品",
+   "tags": [
+    "食品",
+    "主食"
+   ],
+   "feature": "茶わんのごはんと箸",
+   "file": "assets/sci/rice.svg",
+   "ratio": 0.999,
+   "bytes": 163956,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/General_items/Servier/rice.svg",
+    "originalName": "rice",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "bread",
+   "name": "パン",
+   "aliases": [
+    "食パン"
+   ],
+   "category": "food",
+   "categoryName": "魚・食品",
+   "tags": [
+    "食品",
+    "主食"
+   ],
+   "feature": "パン",
+   "file": "assets/sci/bread.svg",
+   "ratio": 0.996,
+   "bytes": 33996,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/General_items/Servier/bread.svg",
+    "originalName": "bread",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "burger",
+   "name": "ハンバーガー",
+   "aliases": [
+    "ファストフード",
+    "超加工食品"
+   ],
+   "category": "food",
+   "categoryName": "魚・食品",
+   "tags": [
+    "食品",
+    "超加工食品",
+    "包装"
+   ],
+   "feature": "紙の箱に入ったハンバーガー",
+   "file": "assets/sci/burger.svg",
+   "ratio": 0.607,
+   "bytes": 52813,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/General_items/Servier/burger.svg",
+    "originalName": "burger",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "fries",
+   "name": "フライドポテト",
+   "aliases": [
+    "揚げ物",
+    "ファストフード"
+   ],
+   "category": "food",
+   "categoryName": "魚・食品",
+   "tags": [
+    "食品",
+    "超加工食品"
+   ],
+   "feature": "紙容器のフライドポテト",
+   "file": "assets/sci/fries.svg",
+   "ratio": 0.675,
+   "bytes": 52509,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/General_items/Servier/french-fries.svg",
+    "originalName": "french-fries",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "soda",
+   "name": "缶の炭酸飲料",
+   "aliases": [
+    "ジュース",
+    "缶"
+   ],
+   "category": "food",
+   "categoryName": "魚・食品",
+   "tags": [
+    "飲料",
+    "缶",
+    "超加工食品"
+   ],
+   "feature": "アルミ缶の炭酸飲料",
+   "file": "assets/sci/soda.svg",
+   "ratio": 0.452,
+   "bytes": 12267,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/General_items/Servier/can-soda.svg",
+    "originalName": "can-soda",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "salad",
+   "name": "サラダ",
+   "aliases": [
+    "野菜"
+   ],
+   "category": "food",
+   "categoryName": "魚・食品",
+   "tags": [
+    "食品",
+    "野菜"
+   ],
+   "feature": "トマトと葉野菜のサラダ",
+   "file": "assets/sci/salad.svg",
+   "ratio": 1.283,
+   "bytes": 74422,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/General_items/Servier/salad.svg",
+    "originalName": "salad",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "cooking-oil",
+   "name": "食用油のびん",
+   "aliases": [
+    "油"
+   ],
+   "category": "food",
+   "categoryName": "魚・食品",
+   "tags": [
+    "油",
+    "食品"
+   ],
+   "feature": "細長いびんに入った油",
+   "file": "assets/sci/cooking-oil.svg",
+   "ratio": 0.178,
+   "bytes": 34765,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/General_items/Servier/oil.svg",
+    "originalName": "oil",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "tea",
+   "name": "温かい飲み物",
+   "aliases": [
+    "お茶",
+    "コーヒー"
+   ],
+   "category": "food",
+   "categoryName": "魚・食品",
+   "tags": [
+    "飲料"
+   ],
+   "feature": "湯気の立つカップ",
+   "file": "assets/sci/tea.svg",
+   "ratio": 0.722,
+   "bytes": 14759,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/General_items/Servier/hot-tea-cup.svg",
+    "originalName": "hot-tea-cup",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "glass-water",
+   "name": "コップの水",
+   "aliases": [
+    "飲み水"
+   ],
+   "category": "food",
+   "categoryName": "魚・食品",
+   "tags": [
+    "水",
+    "飲料"
+   ],
+   "feature": "水の入ったコップ",
+   "file": "assets/sci/glass-water.svg",
+   "ratio": 0.487,
+   "bytes": 5323,
+   "replaces": "water",
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/General_items/Servier/glass-water.svg",
+    "originalName": "glass-water",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "plastic-bottle",
+   "name": "ペットボトル",
+   "aliases": [
+    "PETボトル",
+    "プラスチック容器"
+   ],
+   "category": "food",
+   "categoryName": "魚・食品",
+   "tags": [
+    "プラスチック",
+    "水",
+    "容器"
+   ],
+   "feature": "水の入ったペットボトル",
+   "file": "assets/sci/plastic-bottle.svg",
+   "ratio": 0.251,
+   "bytes": 18085,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/General_items/Servier/waterbottle.svg",
+    "originalName": "waterbottle",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "dish",
+   "name": "シャーレ（菌の集落）",
+   "aliases": [
+    "ペトリ皿",
+    "培地"
+   ],
+   "category": "lab",
+   "categoryName": "実験器具",
+   "tags": [
+    "試験管内",
+    "細菌",
+    "抗菌"
+   ],
+   "feature": "寒天培地に菌の集落（コロニー）",
+   "file": "assets/sci/dish.svg",
+   "ratio": 0.938,
+   "bytes": 6662,
+   "replaces": "dish",
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Microbiology/Servier/petri-dish-with-colony-red.svg",
+    "originalName": "petri-dish-with-colony-red",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "dish-lawn",
+   "name": "シャーレ（一面の菌）",
+   "aliases": [
+    "ペトリ皿"
+   ],
+   "category": "lab",
+   "categoryName": "実験器具",
+   "tags": [
+    "細菌",
+    "抗菌"
+   ],
+   "feature": "培地一面に菌が広がったシャーレ",
+   "file": "assets/sci/dish-lawn.svg",
+   "ratio": 0.937,
+   "bytes": 101971,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Microbiology/Servier/petri-dish-with-bacteria-yellow.svg",
+    "originalName": "petri-dish-with-bacteria-yellow",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "dish-empty",
+   "name": "シャーレ",
+   "aliases": [
+    "ペトリ皿"
+   ],
+   "category": "lab",
+   "categoryName": "実験器具",
+   "tags": [
+    "培養"
+   ],
+   "feature": "ふた付きのシャーレ",
+   "file": "assets/sci/dish-empty.svg",
+   "ratio": 1.378,
+   "bytes": 17406,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Microbiology/Servier/petri-dish-blue.svg",
+    "originalName": "petri-dish-blue",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "plate",
+   "name": "マルチウェルプレート",
+   "aliases": [
+    "培養プレート"
+   ],
+   "category": "lab",
+   "categoryName": "実験器具",
+   "tags": [
+    "細胞培養",
+    "試験管内"
+   ],
+   "feature": "穴がたくさん並んだ培養用の板",
+   "file": "assets/sci/plate.svg",
+   "ratio": 0.648,
+   "bytes": 35874,
+   "replaces": "plate",
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Microbiology/Servier/24-well-plate.svg",
+    "originalName": "24-well-plate",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "culture-flask",
+   "name": "培養フラスコ",
+   "aliases": [
+    "細胞培養"
+   ],
+   "category": "lab",
+   "categoryName": "実験器具",
+   "tags": [
+    "細胞培養"
+   ],
+   "feature": "培養液の入った平たいフラスコ",
+   "file": "assets/sci/culture-flask.svg",
+   "ratio": 3.204,
+   "bytes": 13356,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Microbiology/Servier/culture-flask-filled-lid.svg",
+    "originalName": "culture-flask-filled-lid",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "tube",
+   "name": "試験管",
+   "aliases": [
+    "しけんかん"
+   ],
+   "category": "lab",
+   "categoryName": "実験器具",
+   "tags": [
+    "試験管内",
+    "測定"
+   ],
+   "feature": "液の入った試験管",
+   "file": "assets/sci/tube.svg",
+   "ratio": 0.152,
+   "bytes": 4954,
+   "replaces": "tube",
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Chemistry/Servier/testtube-yellow.svg",
+    "originalName": "testtube-yellow",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "falcon",
+   "name": "遠沈管",
+   "aliases": [
+    "チューブ"
+   ],
+   "category": "lab",
+   "categoryName": "実験器具",
+   "tags": [
+    "測定",
+    "試料"
+   ],
+   "feature": "目盛りのある細長いチューブ",
+   "file": "assets/sci/falcon.svg",
+   "ratio": 0.255,
+   "bytes": 14852,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Microbiology/Servier/falcon-50ml-pink.svg",
+    "originalName": "falcon-50ml-pink",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "microtube",
+   "name": "マイクロチューブ",
+   "aliases": [
+    "エッペンドルフ"
+   ],
+   "category": "lab",
+   "categoryName": "実験器具",
+   "tags": [
+    "測定",
+    "試料"
+   ],
+   "feature": "ふた付きの小さなチューブ",
+   "file": "assets/sci/microtube.svg",
+   "ratio": 0.588,
+   "bytes": 16591,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Microbiology/Servier/microtube-closed-blue.svg",
+    "originalName": "microtube-closed-blue",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "pipette",
+   "name": "マイクロピペット",
+   "aliases": [
+    "ピペット"
+   ],
+   "category": "lab",
+   "categoryName": "実験器具",
+   "tags": [
+    "実験"
+   ],
+   "feature": "少量の液を量りとる器具",
+   "file": "assets/sci/pipette.svg",
+   "ratio": 0.226,
+   "bytes": 14220,
+   "replaces": "pipette",
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Chemistry/Servier/micropipette.svg",
+    "originalName": "micropipette",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "flask",
+   "name": "三角フラスコ",
+   "aliases": [
+    "フラスコ"
+   ],
+   "category": "lab",
+   "categoryName": "実験器具",
+   "tags": [
+    "実験",
+    "抽出"
+   ],
+   "feature": "底の広いガラスのフラスコ",
+   "file": "assets/sci/flask.svg",
+   "ratio": 0.532,
+   "bytes": 5871,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Chemistry/Servier/erlenmeyer-glass.svg",
+    "originalName": "erlenmeyer-glass",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "beaker",
+   "name": "ビーカー",
+   "aliases": [
+    "ガラス容器"
+   ],
+   "category": "lab",
+   "categoryName": "実験器具",
+   "tags": [
+    "実験"
+   ],
+   "feature": "目盛りのついたビーカー",
+   "file": "assets/sci/beaker.svg",
+   "ratio": 0.739,
+   "bytes": 8174,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Chemistry/Servier/beaker-empty.svg",
+    "originalName": "beaker-empty",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "distiller",
+   "name": "冷却管（蒸留）",
+   "aliases": [
+    "蒸留"
+   ],
+   "category": "lab",
+   "categoryName": "実験器具",
+   "tags": [
+    "蒸留",
+    "抽出",
+    "精油の製造"
+   ],
+   "feature": "らせん状の冷却管",
+   "file": "assets/sci/distiller.svg",
+   "ratio": 0.236,
+   "bytes": 94661,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Chemistry/Servier/condensers-spiral.svg",
+    "originalName": "condensers-spiral",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "microscope",
+   "name": "顕微鏡",
+   "aliases": [
+    "けんびきょう"
+   ],
+   "category": "lab",
+   "categoryName": "実験器具",
+   "tags": [
+    "観察",
+    "組織"
+   ],
+   "feature": "光学顕微鏡（線画。ほかの素材と画風が違うので図の主役には使わない）",
+   "file": "assets/sci/microscope.svg",
+   "ratio": 0.701,
+   "bytes": 27987,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-0/Lab_apparatus/Derek-Croote/microscope-cartoon.svg",
+    "originalName": "microscope-cartoon",
+    "author": "Derek Croote",
+    "authorUrl": "https://derekcroote.com",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "blood-tube",
+   "name": "採血管",
+   "aliases": [
+    "血液検体"
+   ],
+   "category": "lab",
+   "categoryName": "実験器具",
+   "tags": [
+    "血液",
+    "測定"
+   ],
+   "feature": "血液の入った採血管",
+   "file": "assets/sci/blood-tube.svg",
+   "ratio": 0.499,
+   "bytes": 4314,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-0/Blood_Immunology/Marcel_Tisch/blood_sample_tube.svg",
+    "originalName": "blood_sample_tube",
+    "author": "Marcel Tisch",
+    "authorUrl": "https://twitter.com/MarcelTisch",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "syringe",
+   "name": "注射器",
+   "aliases": [
+    "シリンジ"
+   ],
+   "category": "lab",
+   "categoryName": "実験器具",
+   "tags": [
+    "注射",
+    "投与"
+   ],
+   "feature": "針のついた注射器",
+   "file": "assets/sci/syringe.svg",
+   "ratio": 2.991,
+   "bytes": 15538,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/syringe.svg",
+    "originalName": "syringe",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "notebook",
+   "name": "研究ノート",
+   "aliases": [
+    "記録"
+   ],
+   "category": "lab",
+   "categoryName": "実験器具",
+   "tags": [
+    "記録"
+   ],
+   "feature": "緑の表紙のノート",
+   "file": "assets/sci/notebook.svg",
+   "ratio": 0.902,
+   "bytes": 1275,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/General_items/Servier/labbook.svg",
+    "originalName": "labbook",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "stopwatch",
+   "name": "ストップウォッチ",
+   "aliases": [
+    "時間"
+   ],
+   "category": "lab",
+   "categoryName": "実験器具",
+   "tags": [
+    "時間",
+    "期間"
+   ],
+   "feature": "アナログのストップウォッチ",
+   "file": "assets/sci/stopwatch.svg",
+   "ratio": 0.765,
+   "bytes": 22077,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/General_items/Servier/stopwatch.svg",
+    "originalName": "stopwatch",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "thermometer",
+   "name": "温度計",
+   "aliases": [
+    "体温計"
+   ],
+   "category": "lab",
+   "categoryName": "実験器具",
+   "tags": [
+    "温度",
+    "熱"
+   ],
+   "feature": "赤い液の温度計",
+   "file": "assets/sci/thermometer.svg",
+   "ratio": 0.342,
+   "bytes": 1570,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-0/General_items/kehan/thermometer.svg",
+    "originalName": "thermometer",
+    "author": "kehan",
+    "authorUrl": "https://github.com/kehantan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "scale",
+   "name": "天びん",
+   "aliases": [
+    "はかり"
+   ],
+   "category": "lab",
+   "categoryName": "実験器具",
+   "tags": [
+    "比較",
+    "量"
+   ],
+   "feature": "つりあった天びん",
+   "file": "assets/sci/scale.svg",
+   "ratio": 0.824,
+   "bytes": 16298,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/General_items/Servier/scale-balanced.svg",
+    "originalName": "scale-balanced",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "capsule",
+   "name": "カプセル",
+   "aliases": [
+    "薬",
+    "サプリメント"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "薬",
+    "サプリメント"
+   ],
+   "feature": "2色のカプセル",
+   "file": "assets/sci/capsule.svg",
+   "ratio": 2.529,
+   "bytes": 4268,
+   "replaces": "pill",
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/drug-capsule-1.svg",
+    "originalName": "drug-capsule-1",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "blister",
+   "name": "錠剤のシート",
+   "aliases": [
+    "薬"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "薬"
+   ],
+   "feature": "錠剤が並んだシート",
+   "file": "assets/sci/blister.svg",
+   "ratio": 2.698,
+   "bytes": 84716,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/drug-blister.svg",
+    "originalName": "drug-blister",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "lotion",
+   "name": "ローションのボトル",
+   "aliases": [
+    "化粧水",
+    "化粧品"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "化粧品",
+    "皮膚",
+    "塗布"
+   ],
+   "feature": "ポンプ式のボトル",
+   "file": "assets/sci/lotion.svg",
+   "ratio": 0.27,
+   "bytes": 16996,
+   "replaces": "cosmetic",
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/lotion.svg",
+    "originalName": "lotion",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "ointment",
+   "name": "塗り薬のチューブ",
+   "aliases": [
+    "クリーム",
+    "軟膏"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "塗布",
+    "皮膚"
+   ],
+   "feature": "チューブの塗り薬",
+   "file": "assets/sci/ointment.svg",
+   "ratio": 3.487,
+   "bytes": 3511,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/ointment.svg",
+    "originalName": "ointment",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "spray",
+   "name": "スプレー",
+   "aliases": [
+    "噴霧"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "噴霧",
+    "吸入"
+   ],
+   "feature": "スプレー式のボトル",
+   "file": "assets/sci/spray.svg",
+   "ratio": 0.263,
+   "bytes": 18849,
+   "replaces": "spray",
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/spray.svg",
+    "originalName": "spray",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "dropper-bottle",
+   "name": "点滴びん・スポイトびん",
+   "aliases": [
+    "点眼びん"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "液体"
+   ],
+   "feature": "細い口のプラスチックびん",
+   "file": "assets/sci/dropper-bottle.svg",
+   "ratio": 0.347,
+   "bytes": 15404,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/atomizer.svg",
+    "originalName": "atomizer",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "sunscreen",
+   "name": "日焼け止め",
+   "aliases": [
+    "UVクリーム"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "化粧品",
+    "紫外線"
+   ],
+   "feature": "チューブの日焼け止め",
+   "file": "assets/sci/sunscreen.svg",
+   "ratio": 0.468,
+   "bytes": 24333,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/General_items/Servier/sunscreen.svg",
+    "originalName": "sunscreen",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "hand-washing",
+   "name": "手洗い",
+   "aliases": [
+    "せっけん"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "衛生",
+    "せっけん"
+   ],
+   "feature": "水で手を洗う",
+   "file": "assets/sci/hand-washing.svg",
+   "ratio": 0.871,
+   "bytes": 36540,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/General_items/Servier/hand-washing.svg",
+    "originalName": "hand-washing",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "bath",
+   "name": "入浴",
+   "aliases": [
+    "お風呂"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "入浴",
+    "皮膚"
+   ],
+   "feature": "浴槽に入る人",
+   "file": "assets/sci/bath.svg",
+   "ratio": 0.545,
+   "bytes": 124602,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/General_items/Servier/bath.svg",
+    "originalName": "bath",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "tap",
+   "name": "水道の蛇口",
+   "aliases": [
+    "水道水"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "水道水",
+    "水"
+   ],
+   "feature": "金色の蛇口",
+   "file": "assets/sci/tap.svg",
+   "ratio": 1.145,
+   "bytes": 12190,
+   "replaces": "tap",
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/General_items/Servier/faucet.svg",
+    "originalName": "faucet",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "cigarette",
+   "name": "たばこ",
+   "aliases": [
+    "喫煙"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "喫煙"
+   ],
+   "feature": "箱入りのたばこ",
+   "file": "assets/sci/cigarette.svg",
+   "ratio": 0.525,
+   "bytes": 8203,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/General_items/Servier/cigarette.svg",
+    "originalName": "cigarette",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "uv",
+   "name": "紫外線",
+   "aliases": [
+    "日光"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "紫外線",
+    "光"
+   ],
+   "feature": "表面に当たる紫外線の矢印",
+   "file": "assets/sci/uv.svg",
+   "ratio": 1.142,
+   "bytes": 5644,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/General_items/Servier/uv-radition.svg",
+    "originalName": "uv-radition",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "heat",
+   "name": "暑さ",
+   "aliases": [
+    "熱中症",
+    "高温"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "暑さ",
+    "熱中症"
+   ],
+   "feature": "強い日差しを受ける人",
+   "file": "assets/sci/heat.svg",
+   "ratio": 0.55,
+   "bytes": 34135,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/General_items/Servier/heat.svg",
+    "originalName": "heat",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "earth",
+   "name": "地球",
+   "aliases": [
+    "環境"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "環境",
+    "世界"
+   ],
+   "feature": "地球",
+   "file": "assets/sci/earth.svg",
+   "ratio": 0.999,
+   "bytes": 23801,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/General_items/Servier/earth.svg",
+    "originalName": "earth",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "night",
+   "name": "夜・睡眠",
+   "aliases": [
+    "睡眠"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "睡眠",
+    "夜"
+   ],
+   "feature": "月と星",
+   "file": "assets/sci/night.svg",
+   "ratio": 0.771,
+   "bytes": 2676,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/General_items/Servier/night.svg",
+    "originalName": "night",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "clock",
+   "name": "時計",
+   "aliases": [
+    "時間"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "時間"
+   ],
+   "feature": "掛け時計",
+   "file": "assets/sci/clock.svg",
+   "ratio": 0.997,
+   "bytes": 12120,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/General_items/Servier/clock.svg",
+    "originalName": "clock",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "elderly-man",
+   "name": "高齢の男性",
+   "aliases": [
+    "高齢者"
+   ],
+   "category": "people",
+   "categoryName": "人",
+   "tags": [
+    "高齢者"
+   ],
+   "feature": "杖を持たない高齢の男性の立ち姿",
+   "file": "assets/sci/elderly-man.svg",
+   "ratio": 0.305,
+   "bytes": 29889,
+   "replaces": "elderly",
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/old-man.svg",
+    "originalName": "old-man",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "elderly-woman",
+   "name": "高齢の女性",
+   "aliases": [
+    "高齢者"
+   ],
+   "category": "people",
+   "categoryName": "人",
+   "tags": [
+    "高齢者"
+   ],
+   "feature": "かばんを持った高齢の女性",
+   "file": "assets/sci/elderly-woman.svg",
+   "ratio": 0.409,
+   "bytes": 40259,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/old-women.svg",
+    "originalName": "old-women",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "obese-woman",
+   "name": "肥満の女性",
+   "aliases": [
+    "肥満"
+   ],
+   "category": "people",
+   "categoryName": "人",
+   "tags": [
+    "肥満",
+    "体重"
+   ],
+   "feature": "体格の大きい女性",
+   "file": "assets/sci/obese-woman.svg",
+   "ratio": 0.559,
+   "bytes": 76418,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/obese-female.svg",
+    "originalName": "obese-female",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "runner",
+   "name": "走る人",
+   "aliases": [
+    "運動"
+   ],
+   "category": "people",
+   "categoryName": "人",
+   "tags": [
+    "運動"
+   ],
+   "feature": "走っている人",
+   "file": "assets/sci/runner.svg",
+   "ratio": 0.454,
+   "bytes": 29873,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/runner.svg",
+    "originalName": "runner",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "office-worker",
+   "name": "座って働く人",
+   "aliases": [
+    "デスクワーク"
+   ],
+   "category": "people",
+   "categoryName": "人",
+   "tags": [
+    "仕事",
+    "座りがち"
+   ],
+   "feature": "いすに座る人",
+   "file": "assets/sci/office-worker.svg",
+   "ratio": 0.664,
+   "bytes": 55696,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/People-Other/Servier/desk-job.svg",
+    "originalName": "desk-job",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "cough",
+   "name": "せきをする人",
+   "aliases": [
+    "せき"
+   ],
+   "category": "people",
+   "categoryName": "人",
+   "tags": [
+    "呼吸器",
+    "症状"
+   ],
+   "feature": "口をおさえてせきをする人",
+   "file": "assets/sci/cough.svg",
+   "ratio": 0.321,
+   "bytes": 44820,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Human_physiology/Servier/cough-1.svg",
+    "originalName": "cough-1",
+    "author": "Servier Medical Art",
+    "authorUrl": "https://smart.servier.com/",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "consultation",
+   "name": "医師と患者",
+   "aliases": [
+    "診察"
+   ],
+   "category": "people",
+   "categoryName": "人",
+   "tags": [
+    "診察",
+    "臨床研究"
+   ],
+   "feature": "医師と向かい合う患者",
+   "file": "assets/sci/consultation.svg",
+   "ratio": 0.782,
+   "bytes": 17383,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-4.0/People-Other/DBCLS/Examination_Woman.svg",
+    "originalName": "Examination_Woman",
+    "author": "DBCLS TogoTV",
+    "authorUrl": "https://togotv.dbcls.jp/en/pics.html",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  },
+  {
+   "id": "blood-draw",
+   "name": "採血",
+   "aliases": [
+    "血液検査"
+   ],
+   "category": "people",
+   "categoryName": "人",
+   "tags": [
+    "血液",
+    "測定",
+    "臨床研究"
+   ],
+   "feature": "腕から採血される人",
+   "file": "assets/sci/blood-draw.svg",
+   "ratio": 0.773,
+   "bytes": 7924,
+   "replaces": null,
+   "anchors": null,
+   "source": {
+    "collection": "Bioicons",
+    "collectionUrl": "https://bioicons.com/",
+    "original": "https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-4.0/People-Other/DBCLS/taking-blood-sample.svg",
+    "originalName": "taking-blood-sample",
+    "author": "DBCLS TogoTV",
+    "authorUrl": "https://togotv.dbcls.jp/en/pics.html",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。絵の内容は変更していない"
+  }
+ ]
+}

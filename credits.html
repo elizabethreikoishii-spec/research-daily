@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>イラスト素材のクレジット｜Daily Research</title>
+<style>
+  body{margin:0;background:#fff;color:#1d1a29;font-family:"Noto Sans JP",system-ui,sans-serif;line-height:1.7}
+  .w{max-width:760px;margin:0 auto;padding:24px 18px 60px}
+  h1{font-size:1.25rem;margin:0 0 8px}
+  p{font-size:.86rem;color:#4a4660}
+  h2{font-size:1rem;margin:28px 0 8px;border-bottom:1px solid #eee;padding-bottom:6px}
+  ul{padding:0;list-style:none;margin:0}
+  li{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #f3f2f7;font-size:.8rem}
+  li img{width:56px;height:48px;object-fit:contain}
+  li small{color:#6c6880;display:block}
+  a{color:#3a5fb0}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>イラスト素材のクレジット</h1>
+  <p>図解（VISUAL SCIENCE）では、科学・医学教育のために公開されている次のイラストを使っています。素材ごとのライセンスに従い、作者・出典・ライセンス・改変の内容を表示します。<br>
+  すべての素材で、余白（表示範囲）の調整・不要なメタデータの削除・数値の丸めを行っています。絵の内容は変えていません。図解では、素材の上に番号・引き出し線・拡大図・数値などを重ねて表示しています。</p>
+  <p>主な出典：<a href="https://smart.servier.com/" target="_blank" rel="noopener">Servier Medical Art</a>（Servier）／<a href="https://togotv.dbcls.jp/en/pics.html" target="_blank" rel="noopener">DBCLS TogoTV</a>／<a href="https://bioicons.com/" target="_blank" rel="noopener">Bioicons</a>（素材の配布元）</p>
+  <div id="out"></div>
+</div>
+<script>
+(async () => {
+  const reg = await (await fetch("data/sci_assets.json?v=" + Date.now())).json();
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const by = {};
+  reg.assets.forEach(a => { const k = a.source.author + "（" + a.source.license + "）"; (by[k] = by[k] || []).push(a); });
+  document.getElementById("out").innerHTML = Object.entries(by).map(([k, xs]) => `<h2>${esc(k)}</h2>
+    <p><a href="${esc(xs[0].source.licenseUrl)}" target="_blank" rel="noopener">${esc(xs[0].source.license)} のライセンス本文</a>${xs[0].source.authorUrl ? `／<a href="${esc(xs[0].source.authorUrl)}" target="_blank" rel="noopener">作者のサイト</a>` : ""}</p>
+    <ul>${xs.map(a => `<li id="${esc(a.id)}"><img src="${esc(a.file)}" alt="" loading="lazy"><div><b>${esc(a.name)}</b>（原題：${esc(a.source.originalName)}）<small>作者：${esc(a.source.author)}／ライセンス：${esc(a.source.license)}／<a href="${esc(a.source.original)}" target="_blank" rel="noopener">元の素材</a>／改変：${esc(a.modified)}</small></div></li>`).join("")}</ul>`).join("");
+})();
+</script>
+</body>
+</html>

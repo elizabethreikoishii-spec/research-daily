@@ -33,8 +33,12 @@
   // VISUAL SCIENCE：図解データは別ファイル。最初に開いたときに1回だけ読み込む
   let visual = null, visualLoading = null;
   const vsHTML = (e, kind) => (visual && visual[e.id] && window.VisualScience) ? window.VisualScience.render(visual[e.id], {...e, _kind: kind || (state.data.yugai.includes(e) ? "yugai" : "seiyu")}) : "";
-  const loadVisual = () => visualLoading || (visualLoading = fetch("data/visual.json?v=" + Date.now().toString().slice(0,-5))
-    .then(r => r.ok ? r.json() : {}).catch(() => ({})).then(v => {
+  const ver = Date.now().toString().slice(0,-5);
+  const loadVisual = () => visualLoading || (visualLoading = Promise.all([
+      fetch("data/visual.json?v=" + ver).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+      fetch("data/sci_assets.json?v=" + ver).then(r => r.ok ? r.json() : null).catch(() => null),  // 科学イラスト素材の台帳
+    ]).then(([v, reg]) => {
+      if (reg && window.VisualScience && window.VisualScience.setAssets) window.VisualScience.setAssets(reg);
       visual = v;
       document.querySelectorAll(".vs-slot").forEach(el => { if (!el.innerHTML.trim()) { const e = [...state.data.seiyu, ...state.data.yugai].find(x => x.id === el.dataset.id); if (e) el.innerHTML = vsHTML(e); } });
     }));

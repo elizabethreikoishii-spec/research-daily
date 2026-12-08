@@ -14,6 +14,11 @@ abst = json.load(open(sys.argv[2])) if len(sys.argv) > 2 else {}
 cards = {e["id"]: e for f in ("seiyu.json", "yugai.json") for e in json.load(open(os.path.join(R, "data", f)))}
 js = open(os.path.join(R, "illus.js")).read()
 ARTS = set(re.findall(r"\bA\.(\w+) = ", js))
+# 科学イラスト素材（data/sci_assets.json）の id も使える。部位名（anchors）もここから
+REG = {a["id"]: a for a in json.load(open(os.path.join(R, "data/sci_assets.json")))["assets"]} if os.path.exists(os.path.join(R, "data/sci_assets.json")) else {}
+OLD = {a["replaces"]: a for a in REG.values() if a.get("replaces")}
+ARTS |= set(REG)
+CELLAT = {"membrane", "nucleus", "dna", "mitochondria", "cytoplasm", "surface", "protein", "outside"}
 TINTS = {"teal", "blue", "violet", "amber", "rose", "coral", "olive", "brown", "slate", "sea"}
 KINDS = {"pair", "bars", "ranking", "route", "cohort", "review", "mechanism", "explainer", "method", "highlight", "scale", "bodymap", "cellmap", "pathway", "conditions", "scene", "bignum"}
 TYPES = {"compare", "change", "metric", "design", "review", "route", "mechanism"}
@@ -41,6 +46,19 @@ for vid, v in vis.items():
         if b.get("kind") not in KINDS: P(f"不明な部品 {b.get('kind')}")
         if b.get("kind") == "route" and len(b.get("steps", [])) > 4: P("route の段が4つを超えている")
         if b.get("kind") == "mechanism" and len(b.get("confirmed", [])) + len(b.get("proposed", [])) > 3: P("mechanism の項目が多すぎる（3つまで）")
+        if b.get("kind") == "scene":
+            fa = REG.get(b.get("art")) or OLD.get(b.get("art"))
+            for p in b.get("points", []):
+                if p.get("at") and not (fa and fa.get("anchors") and p["at"] in fa["anchors"]):
+                    P(f"scene の at「{p['at']}」は素材 {b.get('art')} の部位名に無い（ギャラリーで確認。無ければ x,y で）")
+                if p.get("at") is None and ("x" not in p or "y" not in p):
+                    P(f"scene の点に位置（at か x,y）が無い: {p.get('label')}")
+                if p.get("zoom") and p["zoom"].get("art") not in REG:
+                    P(f"拡大図の素材が登録されていない: {p['zoom'].get('art')}")
+        if b.get("kind") == "cellmap":
+            for p in b.get("points", []):
+                if p.get("at") not in CELLAT: P(f"cellmap の at が不明: {p.get('at')}")
+        if sum(1 for p in b.get("points", []) if p.get("zoom")) > 1: P("拡大図（zoom）は1つの図に1つまで")
         if b.get("kind") == "bars":
             for it in b.get("items", []):
                 try: [float(x) for x in (it.get("value") if isinstance(it.get("value"), list) else [it.get("value")])]
