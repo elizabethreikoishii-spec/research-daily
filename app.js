@@ -38,11 +38,34 @@
   const loadVisual = () => visualLoading || (visualLoading = Promise.all([
       fetch("data/visual.json?v=" + ver).then(r => r.ok ? r.json() : {}).catch(() => ({})),
       fetch("data/sci_assets.json?v=" + ver).then(r => r.ok ? r.json() : null).catch(() => null),  // 科学イラスト素材の台帳
-    ]).then(([v, reg]) => {
+      fetch("data/connections.json?v=" + ver).then(r => r.ok ? r.json() : null).catch(() => null),  // RESEARCH CONNECTION
+    ]).then(([v, reg, conn]) => {
+      CONN = conn;
+      document.querySelectorAll(".conn-slot").forEach(el => { if (!el.innerHTML.trim()) el.innerHTML = connHTML(el.dataset.id); });
       if (reg && window.VisualScience && window.VisualScience.setAssets) window.VisualScience.setAssets(reg);
       visual = v;
       document.querySelectorAll(".vs-slot").forEach(el => { if (!el.innerHTML.trim()) { const e = [...state.data.seiyu, ...state.data.yugai].find(x => x.id === el.dataset.id); if (e) el.innerHTML = vsHTML(e); } });
     }));
+
+  // RESEARCH CONNECTION：同じ体の仕組みを調べた、反対側（精油⇔化学物質）の研究
+  let CONN = null;
+  const kindOf = id => state.data.seiyu.some(x => x.id === id) ? "seiyu" : "yugai";
+  const connHTML = id => {
+    const L = CONN && CONN.links[id]; if (!L || !L.length) return "";
+    const other = kindOf(id) === "seiyu" ? "yugai" : "seiyu";
+    const rows = L.map(l => {
+      const e = state.data[other].find(x => x.id === l.id); if (!e) return "";
+      const m = CONN.mechanisms[l.mech[0]] || {};
+      return `<button class="conn-item" data-conn="${e.id}" data-kind="${other}">
+        <img src="${e.image}" alt="" loading="lazy"><span class="conn-txt"><em>${esc(m.name || "")}</em><b>${esc(e.title || e.topic)}</b></span><i aria-hidden="true">›</i></button>`;
+    }).join("");
+    if (!rows) return "";
+    const mechs = [...new Set(L.map(l => l.mech[0]))].map(k => CONN.mechanisms[k]).filter(Boolean);
+    return `<div class="box conn"><h3>つながる研究<small>${other === "yugai" ? "身近な化学物質" : "エッセンシャルオイル"}の研究から</small></h3>
+      <p class="conn-lead">同じ体の仕組みを調べた研究です。${mechs.map(m => `<span title="${esc(m.desc)}">${esc(m.name)}</span>`).join("・")}</p>
+      <div class="conn-list">${rows}</div>
+      <p class="conn-note">同じ仕組みを調べた研究を並べたもので、精油が化学物質の影響を打ち消すといった関係を示すものではありません。</p></div>`;
+  };
 
   const items = e => e[KIND[state.kind].item] || [];
   const titleOf = e => e.title || `${items(e).join("・")} ×「${e.topic}」`;
@@ -126,7 +149,7 @@
       <div class="date-big">${fmtDate(e.date)}${isHero ? " の日報" : ""}</div>
       <h2 class="hero-title" ${isHero ? "" : 'id="mTitle"'}>${esc(titleOf(e))}</h2>
       <div class="meta">${cat}${its}${st}</div>
-      ${sum}<div class="vs-slot" data-id="${e.id}">${vsHTML(e)}</div>${det}
+      ${sum}<div class="vs-slot" data-id="${e.id}">${vsHTML(e)}</div>${det}<div class="conn-slot" data-id="${e.id}">${connHTML(e.id)}</div>
       <div class="share-row">${link}<button class="share-add ${inDraft(e.id) ? "on" : ""}" data-share="${e.id}">${shareLabel(e.id)}</button></div>
       ${e.cite ? `<p class="cite">${esc(e.cite)}${e.doi ? `<br>doi: ${esc(e.doi)}` : ""}</p>` : ""}`;
   };
@@ -145,6 +168,11 @@
   };
 
   const bindBody = root => {
+    root.querySelectorAll(".conn-item").forEach(b => b.addEventListener("click", () => {
+      const id = b.dataset.conn, k = b.dataset.kind;
+      const go = () => { if (state.kind !== k) document.querySelector(`.tabs button[data-kind="${k}"]`).click(); setTimeout(() => openModal(id), state.kind === k ? 0 : 450); };
+      if (!$("#modal").hidden) { closeModal(true); setTimeout(go, 60); } else go();
+    }));
     root.querySelectorAll(".share-add").forEach(b => b.addEventListener("click", () => {
       const d = draftGet(); d.cards = d.cards || [];
       const id = b.dataset.share;
