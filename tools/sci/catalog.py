@@ -233,6 +233,26 @@ ITEMS = [
     (S.format("Human_physiology", "cough-1"), "cough", "せきをする人", ["せき"], "people", ["呼吸器", "症状"], "口をおさえてせきをする人", None, None),
     (D.format("People-Other", "Examination_Woman"), "consultation", "医師と患者", ["診察"], "people", ["診察", "臨床研究"], "医師と向かい合う患者", None, None),
     (D.format("People-Other", "taking-blood-sample"), "blood-draw", "採血", ["血液検査"], "people", ["血液", "測定", "臨床研究"], "腕から採血される人", None, None),
+    ("eligo:goods-receipt", "receipt", "レシートの感熱紙", ["レシート", "感熱紙"], "daily", ["身近な製品", "化学物質の例"], "紙の下がぎざぎざに切れた細長いレシート。印字は短い線", None, None),
+    ("eligo:goods-foam-tray", "foam-tray", "発泡スチロールの食品トレー", ["食品トレー", "白トレー", "発泡スチロール"], "daily", ["身近な製品", "化学物質の例"], "角の丸い浅い白いトレーを斜め上から。ふちに厚みがある", None, None),
+    ("eligo:goods-can-lining", "can-lining", "缶詰（内側のコーティング）", ["缶詰", "缶", "缶の内側"], "daily", ["身近な製品", "化学物質の例"], "ふたを開けた缶。口の内側だけが別の色で、内面のコーティングを示す", None, None),
+    ("eligo:goods-nonstick-pan", "nonstick-pan", "フッ素加工の調理器具", ["フライパン", "こげつかない鍋"], "daily", ["身近な製品", "化学物質の例"], "斜め上から見た黒い加工面のフライパンと柄", None, None),
+    ("eligo:goods-floor-vinyl", "floor-vinyl", "ビニールの床材", ["床材", "クッションフロア", "塩ビの床"], "daily", ["身近な製品", "化学物質の例"], "奥から手前へ広がる板の継ぎ目。表面に光の帯", None, None),
+    ("eligo:goods-old-paint", "old-paint", "古い塗料", ["はがれた塗装", "古い壁"], "daily", ["身近な製品", "化学物質の例"], "壁の下側で塗装がはがれ、下地が出ている。足元に落ちた破片", None, None),
+    ("eligo:goods-old-pipe", "old-pipe", "古い水道管", ["水道管", "配管", "はんだ"], "daily", ["身近な製品", "化学物質の例"], "2本の管を継手でつないだ横向きの配管。さびの染み", None, None),
+    ("eligo:goods-waterproof", "waterproof", "防水・撥水加工の衣類", ["レインウェア", "防水の服", "撥水"], "daily", ["身近な製品", "化学物質の例"], "上着の正面。表面に水玉がはじかれている", None, None),
+    ("eligo:goods-grease-paper", "grease-paper", "耐油紙・食品の包み紙", ["包み紙", "耐油紙", "ワックスペーパー"], "daily", ["身近な製品", "化学物質の例"], "角のある紙。折り目と、油がしみた半透明の跡", None, None),
+    ("eligo:goods-cosmetics", "cosmetics", "化粧品・香料入りの製品", ["化粧品", "ボトル", "ローション"], "daily", ["身近な製品", "化学物質の例"], "ポンプ付きの容器。正面にラベル", None, None),
+    ("eligo:goods-sweets", "sweets", "菓子・清涼飲料", ["お菓子", "キャンディ", "飴"], "daily", ["身近な製品", "化学物質の例"], "両端をひねって包んだ飴", None, None),
+    ("eligo:goods-food-wrap", "food-wrap", "食品の包装・ラップ", ["ラップ", "包装", "フィルム"], "daily", ["身近な製品", "化学物質の例"], "トレーに透明フィルムをかけた状態。しわの光", None, None),
+    ("eligo:goods-cushioning", "cushioning", "緩衝材・梱包材", ["プチプチ", "気泡シート", "梱包材"], "daily", ["身近な製品", "化学物質の例"], "気泡の並んだシート", None, None),
+    ("eligo:goods-cup-lid", "cup-lid", "使い捨てカップのふた", ["カップのふた", "ドリンクのふた"], "daily", ["身近な製品", "化学物質の例"], "ドーム形のふたをしたカップ。飲み口の穴", None, None),
+    ("eligo:goods-pickles", "pickles", "漬物（たくあん）", ["漬物", "たくあん"], "daily", ["身近な製品", "化学物質の例"], "小皿に少しずつ重ねて並べた黄色い輪切り", None, None),
+    ("eligo:goods-soil-dust", "soil-dust", "土やほこり", ["土", "ほこり", "粉じん"], "daily", ["身近な製品", "化学物質の例"], "低い土の山と、舞い上がる粒", None, None),
+    ("eligo:goods-tap-water", "tap-water", "飲み水", ["水道", "蛇口", "飲料水"], "daily", ["身近な製品", "化学物質の例"], "蛇口から注がれる水と、水の入ったコップ", None, None),
+    ("eligo:goods-instant-noodle", "instant-noodle", "カップ麺などの容器", ["カップ麺", "即席麺の容器"], "daily", ["身近な製品", "化学物質の例"], "ふたをめくった発泡タイプのカップ", None, None),
+    ("eligo:goods-painted-plate", "painted-plate", "絵付けの食器", ["食器", "絵付け", "輸入食器"], "daily", ["身近な製品", "化学物質の例"], "ふちと中央に模様のある平皿", None, None),
+    ("eligo:goods-poly-bottle", "poly-bottle", "かたい透明なプラスチック容器", ["ポリカーボネート", "透明ボトル", "プラスチック容器"], "daily", ["身近な製品", "化学物質の例"], "肩の張った透明な容器とキャップ", None, None),
 ]
 
 
@@ -251,4 +271,4 @@ RECOLOR = {
     "tube": {192: "#62b5c9", 45: "#f5c374"},
     "clove": {24: "#d38e68"},
 }
-KEEP_COLOR = {"basil", "bergamot", "cardamom", "cinnamon", "clove", "clove-whole", "dna", "eucalyptus", "frankincense", "geranium", "ginger", "lavender", "litsea", "myrrh", "orange-fruit", "oregano", "patchouli", "peppermint", "rose", "rosemary", "tea-tree", "thyme", "thyme-whole", "turmeric", "ylang-ylang"}   # clove＝乾燥したつぼみの茶色が見分けに必要   # 塗り替えない素材
+KEEP_COLOR = {"receipt", "foam-tray", "can-lining", "nonstick-pan", "floor-vinyl", "old-paint", "old-pipe", "waterproof", "grease-paper", "cosmetics", "sweets", "food-wrap", "cushioning", "cup-lid", "pickles", "soil-dust", "tap-water", "instant-noodle", "painted-plate", "poly-bottle", "basil", "bergamot", "cardamom", "cinnamon", "clove", "clove-whole", "dna", "eucalyptus", "frankincense", "geranium", "ginger", "lavender", "litsea", "myrrh", "orange-fruit", "oregano", "patchouli", "peppermint", "rose", "rosemary", "tea-tree", "thyme", "thyme-whole", "turmeric", "ylang-ylang"}   # clove＝乾燥したつぼみの茶色が見分けに必要   # 塗り替えない素材

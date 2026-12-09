@@ -5637,6 +5637,660 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
    },
    "modified": "余白（viewBox）の調整、不要なメタデータの削除、数値の丸め。カラー版（assets/sci-c/）は配色を ELIGŌ のパレットに変更。形は変更していない"
+  },
+  {
+   "id": "receipt",
+   "name": "レシートの感熱紙",
+   "aliases": [
+    "レシート",
+    "感熱紙"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "身近な製品",
+    "化学物質の例"
+   ],
+   "feature": "紙の下がぎざぎざに切れた細長いレシート。印字は短い線",
+   "file": "assets/sci/receipt.svg",
+   "ratio": 0.549,
+   "bytes": 3188,
+   "replaces": null,
+   "anchors": null,
+   "part": "",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/organic/plants.js",
+    "originalName": "goods-receipt",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
+  },
+  {
+   "id": "foam-tray",
+   "name": "発泡スチロールの食品トレー",
+   "aliases": [
+    "食品トレー",
+    "白トレー",
+    "発泡スチロール"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "身近な製品",
+    "化学物質の例"
+   ],
+   "feature": "角の丸い浅い白いトレーを斜め上から。ふちに厚みがある",
+   "file": "assets/sci/foam-tray.svg",
+   "ratio": 2.169,
+   "bytes": 3087,
+   "replaces": null,
+   "anchors": null,
+   "part": "",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/organic/plants.js",
+    "originalName": "goods-foam-tray",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
+  },
+  {
+   "id": "can-lining",
+   "name": "缶詰（内側のコーティング）",
+   "aliases": [
+    "缶詰",
+    "缶",
+    "缶の内側"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "身近な製品",
+    "化学物質の例"
+   ],
+   "feature": "ふたを開けた缶。口の内側だけが別の色で、内面のコーティングを示す",
+   "file": "assets/sci/can-lining.svg",
+   "ratio": 0.6,
+   "bytes": 5550,
+   "replaces": null,
+   "anchors": null,
+   "part": "",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/organic/plants.js",
+    "originalName": "goods-can-lining",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
+  },
+  {
+   "id": "nonstick-pan",
+   "name": "フッ素加工の調理器具",
+   "aliases": [
+    "フライパン",
+    "こげつかない鍋"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "身近な製品",
+    "化学物質の例"
+   ],
+   "feature": "斜め上から見た黒い加工面のフライパンと柄",
+   "file": "assets/sci/nonstick-pan.svg",
+   "ratio": 2.667,
+   "bytes": 3418,
+   "replaces": null,
+   "anchors": null,
+   "part": "",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/organic/plants.js",
+    "originalName": "goods-nonstick-pan",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
+  },
+  {
+   "id": "floor-vinyl",
+   "name": "ビニールの床材",
+   "aliases": [
+    "床材",
+    "クッションフロア",
+    "塩ビの床"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "身近な製品",
+    "化学物質の例"
+   ],
+   "feature": "奥から手前へ広がる板の継ぎ目。表面に光の帯",
+   "file": "assets/sci/floor-vinyl.svg",
+   "ratio": 2.466,
+   "bytes": 2667,
+   "replaces": null,
+   "anchors": null,
+   "part": "",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/organic/plants.js",
+    "originalName": "goods-floor-vinyl",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
+  },
+  {
+   "id": "old-paint",
+   "name": "古い塗料",
+   "aliases": [
+    "はがれた塗装",
+    "古い壁"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "身近な製品",
+    "化学物質の例"
+   ],
+   "feature": "壁の下側で塗装がはがれ、下地が出ている。足元に落ちた破片",
+   "file": "assets/sci/old-paint.svg",
+   "ratio": 1.123,
+   "bytes": 1859,
+   "replaces": null,
+   "anchors": null,
+   "part": "",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/organic/plants.js",
+    "originalName": "goods-old-paint",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
+  },
+  {
+   "id": "old-pipe",
+   "name": "古い水道管",
+   "aliases": [
+    "水道管",
+    "配管",
+    "はんだ"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "身近な製品",
+    "化学物質の例"
+   ],
+   "feature": "2本の管を継手でつないだ横向きの配管。さびの染み",
+   "file": "assets/sci/old-pipe.svg",
+   "ratio": 3.75,
+   "bytes": 2800,
+   "replaces": null,
+   "anchors": null,
+   "part": "",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/organic/plants.js",
+    "originalName": "goods-old-pipe",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
+  },
+  {
+   "id": "waterproof",
+   "name": "防水・撥水加工の衣類",
+   "aliases": [
+    "レインウェア",
+    "防水の服",
+    "撥水"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "身近な製品",
+    "化学物質の例"
+   ],
+   "feature": "上着の正面。表面に水玉がはじかれている",
+   "file": "assets/sci/waterproof.svg",
+   "ratio": 1.005,
+   "bytes": 3830,
+   "replaces": null,
+   "anchors": null,
+   "part": "",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/organic/plants.js",
+    "originalName": "goods-waterproof",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
+  },
+  {
+   "id": "grease-paper",
+   "name": "耐油紙・食品の包み紙",
+   "aliases": [
+    "包み紙",
+    "耐油紙",
+    "ワックスペーパー"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "身近な製品",
+    "化学物質の例"
+   ],
+   "feature": "角のある紙。折り目と、油がしみた半透明の跡",
+   "file": "assets/sci/grease-paper.svg",
+   "ratio": 1.288,
+   "bytes": 2802,
+   "replaces": null,
+   "anchors": null,
+   "part": "",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/organic/plants.js",
+    "originalName": "goods-grease-paper",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
+  },
+  {
+   "id": "cosmetics",
+   "name": "化粧品・香料入りの製品",
+   "aliases": [
+    "化粧品",
+    "ボトル",
+    "ローション"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "身近な製品",
+    "化学物質の例"
+   ],
+   "feature": "ポンプ付きの容器。正面にラベル",
+   "file": "assets/sci/cosmetics.svg",
+   "ratio": 0.5,
+   "bytes": 2645,
+   "replaces": null,
+   "anchors": null,
+   "part": "",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/organic/plants.js",
+    "originalName": "goods-cosmetics",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
+  },
+  {
+   "id": "sweets",
+   "name": "菓子・清涼飲料",
+   "aliases": [
+    "お菓子",
+    "キャンディ",
+    "飴"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "身近な製品",
+    "化学物質の例"
+   ],
+   "feature": "両端をひねって包んだ飴",
+   "file": "assets/sci/sweets.svg",
+   "ratio": 2.46,
+   "bytes": 3180,
+   "replaces": null,
+   "anchors": null,
+   "part": "",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/organic/plants.js",
+    "originalName": "goods-sweets",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
+  },
+  {
+   "id": "food-wrap",
+   "name": "食品の包装・ラップ",
+   "aliases": [
+    "ラップ",
+    "包装",
+    "フィルム"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "身近な製品",
+    "化学物質の例"
+   ],
+   "feature": "トレーに透明フィルムをかけた状態。しわの光",
+   "file": "assets/sci/food-wrap.svg",
+   "ratio": 1.558,
+   "bytes": 1632,
+   "replaces": null,
+   "anchors": null,
+   "part": "",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/organic/plants.js",
+    "originalName": "goods-food-wrap",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
+  },
+  {
+   "id": "cushioning",
+   "name": "緩衝材・梱包材",
+   "aliases": [
+    "プチプチ",
+    "気泡シート",
+    "梱包材"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "身近な製品",
+    "化学物質の例"
+   ],
+   "feature": "気泡の並んだシート",
+   "file": "assets/sci/cushioning.svg",
+   "ratio": 1.462,
+   "bytes": 23081,
+   "replaces": null,
+   "anchors": null,
+   "part": "",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/organic/plants.js",
+    "originalName": "goods-cushioning",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
+  },
+  {
+   "id": "cup-lid",
+   "name": "使い捨てカップのふた",
+   "aliases": [
+    "カップのふた",
+    "ドリンクのふた"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "身近な製品",
+    "化学物質の例"
+   ],
+   "feature": "ドーム形のふたをしたカップ。飲み口の穴",
+   "file": "assets/sci/cup-lid.svg",
+   "ratio": 0.825,
+   "bytes": 1820,
+   "replaces": null,
+   "anchors": null,
+   "part": "",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/organic/plants.js",
+    "originalName": "goods-cup-lid",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
+  },
+  {
+   "id": "pickles",
+   "name": "漬物（たくあん）",
+   "aliases": [
+    "漬物",
+    "たくあん"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "身近な製品",
+    "化学物質の例"
+   ],
+   "feature": "小皿に少しずつ重ねて並べた黄色い輪切り",
+   "file": "assets/sci/pickles.svg",
+   "ratio": 2.545,
+   "bytes": 10329,
+   "replaces": null,
+   "anchors": null,
+   "part": "",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/organic/plants.js",
+    "originalName": "goods-pickles",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
+  },
+  {
+   "id": "soil-dust",
+   "name": "土やほこり",
+   "aliases": [
+    "土",
+    "ほこり",
+    "粉じん"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "身近な製品",
+    "化学物質の例"
+   ],
+   "feature": "低い土の山と、舞い上がる粒",
+   "file": "assets/sci/soil-dust.svg",
+   "ratio": 1.988,
+   "bytes": 2559,
+   "replaces": null,
+   "anchors": null,
+   "part": "",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/organic/plants.js",
+    "originalName": "goods-soil-dust",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
+  },
+  {
+   "id": "tap-water",
+   "name": "飲み水",
+   "aliases": [
+    "水道",
+    "蛇口",
+    "飲料水"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "身近な製品",
+    "化学物質の例"
+   ],
+   "feature": "蛇口から注がれる水と、水の入ったコップ",
+   "file": "assets/sci/tap-water.svg",
+   "ratio": 0.708,
+   "bytes": 2156,
+   "replaces": null,
+   "anchors": null,
+   "part": "",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/organic/plants.js",
+    "originalName": "goods-tap-water",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
+  },
+  {
+   "id": "instant-noodle",
+   "name": "カップ麺などの容器",
+   "aliases": [
+    "カップ麺",
+    "即席麺の容器"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "身近な製品",
+    "化学物質の例"
+   ],
+   "feature": "ふたをめくった発泡タイプのカップ",
+   "file": "assets/sci/instant-noodle.svg",
+   "ratio": 0.62,
+   "bytes": 2597,
+   "replaces": null,
+   "anchors": null,
+   "part": "",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/organic/plants.js",
+    "originalName": "goods-instant-noodle",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
+  },
+  {
+   "id": "painted-plate",
+   "name": "絵付けの食器",
+   "aliases": [
+    "食器",
+    "絵付け",
+    "輸入食器"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "身近な製品",
+    "化学物質の例"
+   ],
+   "feature": "ふちと中央に模様のある平皿",
+   "file": "assets/sci/painted-plate.svg",
+   "ratio": 1.409,
+   "bytes": 8361,
+   "replaces": null,
+   "anchors": null,
+   "part": "",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/organic/plants.js",
+    "originalName": "goods-painted-plate",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
+  },
+  {
+   "id": "poly-bottle",
+   "name": "かたい透明なプラスチック容器",
+   "aliases": [
+    "ポリカーボネート",
+    "透明ボトル",
+    "プラスチック容器"
+   ],
+   "category": "daily",
+   "categoryName": "日用品・暮らし",
+   "tags": [
+    "身近な製品",
+    "化学物質の例"
+   ],
+   "feature": "肩の張った透明な容器とキャップ",
+   "file": "assets/sci/poly-bottle.svg",
+   "ratio": 0.508,
+   "bytes": 2373,
+   "replaces": null,
+   "anchors": null,
+   "part": "",
+   "source": {
+    "collection": "ELIGŌ 科学イラスト",
+    "collectionUrl": "",
+    "original": "tools/sci/organic/plants.js",
+    "originalName": "goods-poly-bottle",
+    "author": "ELIGŌ（Daily Research）",
+    "authorUrl": "",
+    "license": "オリジナル",
+    "licenseUrl": ""
+   },
+   "modified": "オリジナル（Paper.js で形を組み立て、輪郭線なしの色面で描画。tools/sci/organic）"
   }
  ]
 }
