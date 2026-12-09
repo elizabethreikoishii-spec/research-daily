@@ -38,9 +38,8 @@
   const loadVisual = () => visualLoading || (visualLoading = Promise.all([
       fetch("data/visual.json?v=" + ver).then(r => r.ok ? r.json() : {}).catch(() => ({})),
       fetch("data/sci_assets.json?v=" + ver).then(r => r.ok ? r.json() : null).catch(() => null),  // 科学イラスト素材の台帳
-      fetch("data/connections.json?v=" + ver).then(r => r.ok ? r.json() : null).catch(() => null),  // RESEARCH CONNECTION
-    ]).then(([v, reg, conn]) => {
-      CONN = conn;
+    ]).then(([v, reg]) => {
+      try { CONN = window.ResearchConnection ? window.ResearchConnection.build(state.data.seiyu, state.data.yugai) : null; } catch (err) { console.error(err); }   // RESEARCH CONNECTION（ブラウザで計算）
       document.querySelectorAll(".conn-slot").forEach(el => { if (!el.innerHTML.trim()) el.innerHTML = connHTML(el.dataset.id); });
       if (reg && window.VisualScience && window.VisualScience.setAssets) window.VisualScience.setAssets(reg);
       visual = v;
