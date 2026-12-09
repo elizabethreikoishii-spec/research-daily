@@ -570,3 +570,13 @@ body[data-kind="seiyu"] .m-flip .face{box-shadow:0 20px 40px -20px rgba(30,20,80
 .vz-figcap span{display:inline-block;font-size:.72rem;font-weight:700;color:var(--vm,#6c6880);background:rgba(120,110,150,.08);border-radius:999px;padding:3px 10px;line-height:1.5}
 .vz-cfig2{position:absolute}
 .vz-ov{position:absolute;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.15))}
+
+/* 製品名で探したときの説明 */
+.prodnote { background:#fdf6f2; border:1px solid #f0e2d8; border-radius:12px; padding:12px 13px; margin:0 0 12px; }
+.prodnote p { font-size:.84rem; line-height:1.72; margin:0 0 9px; color:#4a4340; }
+.prodnote b { color:#2e2a28; }
+.prod-chips { display:flex; flex-wrap:wrap; gap:6px; }
+.prod-chips button { font-size:.76rem; background:#fff; border:1px solid #efddd1; color:#b1663f;
+  border-radius:999px; padding:4px 11px; cursor:pointer; font-weight:600; }
+.prod-chips button b { color:#8c6448; font-weight:700; margin-left:3px; }
+.prod-chips button:hover { background:#fdeee6; }

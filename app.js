@@ -20,8 +20,9 @@
   let io;
 
   const load = async () => {
-    const [s,y,b] = await Promise.all([KIND.seiyu.file, KIND.yugai.file, "data/bottles.json"].map(u => fetch(u + "?v=" + Date.now().toString().slice(0,-5)).then(r => r.json())));
-    state.data.seiyu = s; state.data.yugai = y; state.bottles = b;
+    const [s,y,b,pr] = await Promise.all([KIND.seiyu.file, KIND.yugai.file, "data/bottles.json", "data/products.json"]
+      .map(u => fetch(u + "?v=" + Date.now().toString().slice(0,-5)).then(r => r.ok ? r.json() : null).catch(() => null)));
+    state.data.seiyu = s; state.data.yugai = y; state.bottles = b; state.products = pr || {};
     const latest = [s[0]?.date, y[0]?.date].filter(Boolean).sort().pop();
     if (latest && $("#updated")) $("#updated").textContent = `毎朝更新・最終更新 ${short(latest)}`;
     const h = location.hash.replace("#","");
@@ -209,6 +210,16 @@
     </button>`;
   };
 
+  /* 「柔軟剤」のような製品名で探されたとき、その製品に入っている成分の名前で探す。
+     研究は製品名ではなく成分名で書かれているため。 */
+  const productOf = q => {
+    const t = (q || "").trim();
+    if (!t) return null;
+    for (const [name, p] of Object.entries(state.products || {}))
+      if (name === t || (p.aliases || []).some(a => a === t)) return { name, ...p };
+    return null;
+  };
+
   const matches = e => {
     const f = state.filter;
     if (f) {
@@ -218,7 +229,9 @@
     }
     if (state.q) {
       const hay = [e.topic, e.category, e.summary, e.detail, e.title, e.cite, e.search, ...items(e), ...(e.groups||[])].join(" ").toLowerCase();
-      if (!state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w))) return false;
+      const prod = productOf(state.q);
+      if (prod) { if (!prod.terms.some(t => hay.includes(t.toLowerCase()))) return false; }
+      else if (!state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w))) return false;
     }
     return true;
   };
@@ -260,6 +273,21 @@
     const list = state.data[state.kind].filter(matches);
     $("#count").textContent = `${list.length}件`;
     { const all = state.data[state.kind], f = all[all.length-1].date.split("-").map(Number); const r = $("#range"); if (r) r.textContent = `${f[0]}年${f[1]}月${f[2]}日〜`; }
+    // 製品名で探されたときの説明（研究は成分名で載っているため）
+    const pn = $("#prodnote"), prod = productOf(state.q);
+    if (pn) {
+      if (prod) {
+        const counts = prod.terms.map(t => {
+          const n = state.data[state.kind].filter(e => [e.topic,e.category,e.summary,e.detail,e.title,e.cite,e.search].join(" ").toLowerCase().includes(t.toLowerCase())).length;
+          return { t, n };
+        }).filter(x => x.n).sort((a, b) => b.n - a.n);
+        pn.hidden = false;
+        pn.innerHTML = `<p><b>「${esc(prod.name)}」そのものを調べた研究は、ほとんどありません。</b>
+          製品の配合は公開されないため、研究は入っている成分ごとに行われています。ここでは、その成分の研究を出しています。</p>
+          <div class="prod-chips">${counts.map(c => `<button data-t="${esc(c.t)}">${esc(c.t)} <b>${c.n}</b></button>`).join("")}</div>`;
+        pn.querySelectorAll("button").forEach(b => b.onclick = () => { state.q = b.dataset.t; const qi = $("#q"); if (qi) qi.value = b.dataset.t; renderLibrary(true); });
+      } else pn.hidden = true;
+    }
     const act = $("#active");
     if (state.filter) { act.hidden = false; act.innerHTML = `しぼりこみ中：<button aria-label="解除">${esc(state.filter.v)} ×</button>`; act.querySelector("button").onclick = () => { state.filter = null; renderLibrary(true); }; }
     else act.hidden = true;
@@ -528,7 +556,7 @@
     movePill($(".tab-pill"), document.querySelector(`.tabs button[data-kind="${state.kind}"]`));
     $("#segItem").textContent = KIND[state.kind].itemLabel; $("#segCat").textContent = KIND[state.kind].catLabel;
     setView(state.view);
-    $("#q").placeholder = state.kind === "seiyu" ? "キーワードでさがす（例：睡眠、ラベンダー）" : "キーワードでさがす（例：PFAS、妊娠）";
+    $("#q").placeholder = state.kind === "seiyu" ? "キーワードでさがす（例：睡眠、ラベンダー）" : "成分でも、製品でも（例：PFAS、柔軟剤、フライパン）";
     // タブを切り替えたら、前のタブでスクロールした位置を引き継がず、いちばん上から見せる
     const go = () => { if (animate) window.scrollTo({top:0, left:0, behavior:"instant"}); renderHero(); renderLibrary(); if (animate) ["#hero",".library"].forEach(s => { const el=$(s); el.classList.remove("swap-out"); el.classList.add("swap-in"); setTimeout(()=>el.classList.remove("swap-in"),700); }); };
     if (animate) { ["#hero",".library"].forEach(s => $(s).classList.add("swap-out")); setTimeout(go, 300); } else go();
