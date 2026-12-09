@@ -151,13 +151,44 @@
   A.chart = (c = "#3a7fd0") => { const k = mk(); return k.out(`<path d="M14 98 H108 M14 98 V16" stroke="#9a94b0" stroke-width="1.4" stroke-linecap="round"/>${[30, 50, 70].map(y => `<path d="M14 ${y} H108" stroke="#e8e4f0" stroke-width="1"/>`).join("")}<path d="M20 82 L42 64 L62 72 L96 30 L96 98 L20 98z" fill="${k.lin(c, .8, -.3)}" opacity=".5"/><path d="M20 82 L42 64 L62 72 L96 30" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>${[[20, 82], [42, 64], [62, 72], [96, 30]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.4" fill="#fff" stroke="${c}" stroke-width="2"/>`).join("")}`, "測定データ"); };
 
   /* ===== 人 ===== */
-  const fig = (k, x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-31" r="11" fill="${k.rad(lt(c, .25), .4, .1)}" ${st(c, 1.2 / s, .6)}/><path d="M-19 16 C-20 -6 -12 -15 0 -15 S20 -6 19 16z" fill="${k.lin(c, .25, .15)}" ${st(c, 1.2 / s, .6)}/></g>`;
-  A.person = (c = "#c8487a") => { const k = mk(); return k.out(fig(k, 60, 88, 1.55, c), "人"); };
-  A.people = (c = "#c8487a") => { const k = mk(); return k.out(`${fig(k, 30, 90, 1.02, mix(c, "#8a5cc8", .45))}${fig(k, 90, 90, 1.02, mix(c, "#3a7fd0", .45))}${fig(k, 60, 98, 1.25, c)}`, "参加した人たち"); };
-  A.child = (c = "#d8823a") => { const k = mk(); return k.out(`<g transform="translate(60 96) scale(1.3)"><circle cx="0" cy="-34" r="13" fill="${k.rad("#f6d8bc", .3, .1)}" stroke="#d0a888" stroke-width=".9"/><path d="M-13 -38 c4 -10 22 -10 26 0 c-6 -4 -20 -4 -26 0z" fill="#6a4a3a"/><path d="M-15 6 C-15 -11 -9 -18 0 -18 S15 -11 15 6z" fill="${k.lin(c, .25, .15)}" ${st(c, .9, .6)}/></g>`, "子ども"); };
+  // 全身の人物（正面）。頭・首・肩・腕・胴・脚をそろえ、輪郭線は使わず色面と陰影で描く。
+  // 120×120 の中で、頭のてっぺん y≈4、足 y≈113。visual.js の BODY / CHILD の位置（%）はこの形に合わせてある。
+  const SKIN = "#f3d2b6", SKIN_D = "#dcae8c", HAIR = "#5a4034";
+  const human = (k, o = {}) => {
+    const cloth = o.cloth || "#8a84a0", pants = o.pants || dk(cloth, .28), skin = o.skin || SKIN, hair = o.hair ?? HAIR;
+    const sh = dk(cloth, .18), hl = lt(cloth, .35);
+    // 首から下（子どもは縦を縮める）
+    const bodyT = o.child ? `translate(60 113) scale(.94 .86) translate(-60 -113)` : "";
+    const arm = (sgn) => { const x = v => 60 + sgn * (v - 60);
+      return `<g transform="translate(${x(47)} 0) scale(1.45 1) translate(${-x(47)} 0)"><path d="M${x(47.6)} 32.6 C${x(44.4)} 33.6 ${x(43)} 37 ${x(42.4)} 41 L${x(40.2)} 55.5 C${x(39.8)} 58.6 ${x(39.6)} 61.6 ${x(39.4)} 64 C${x(39.3)} 66.6 ${x(42.2)} 66.9 ${x(42.6)} 64.6 L${x(44.3)} 56 C${x(44.9)} 52.6 ${x(45.6)} 48.6 ${x(46.2)} 44.6 Z" fill="${skin}"/>
+        <path d="M${x(47.6)} 32.6 C${x(44.4)} 33.6 ${x(43)} 37 ${x(42.4)} 41 L${x(41.6)} 47 L${x(45.9)} 47.6 L${x(46.6)} 43 Z" fill="${o.sleeve === false ? skin : (sgn > 0 ? sh : cloth)}"/></g>`; };
+    const legs = `<path d="M46.2 62.6 L73.8 62.6 C74.4 72 73.7 84 72.6 96 L71.7 109.6 C71.6 111.6 68.9 112 68.5 110.2 L66.4 96 C65.6 88 62.8 76 60.7 70.4 L59.3 70.4 C57.2 76 54.4 88 53.6 96 L51.5 110.2 C51.1 112 48.4 111.6 48.3 109.6 L47.4 96 C46.3 84 45.6 72 46.2 62.6z" fill="${k.lin(pants, .18, .12)}"/>
+      <path d="M60.7 70.4 C62.8 76 65.6 88 66.4 96 L68.5 110.2 C68.9 112 71.6 111.6 71.7 109.6 L72.6 96 C73.7 84 74.4 72 73.8 62.6 L66 62.6 Z" fill="${dk(pants, .15)}" opacity=".45"/>
+      <ellipse cx="49.6" cy="112.2" rx="3.4" ry="1.6" fill="${dk(pants, .45)}"/><ellipse cx="70.4" cy="112.2" rx="3.4" ry="1.6" fill="${dk(pants, .45)}"/>`;
+    const torso = `<path d="M47 31.6 C50 29.6 55 28.7 60 28.7 S70 29.6 73 31.6 C75 33 75.6 36 75.4 40 L74.1 52 C73.7 56 73.8 60 74 64 L46 64 C46.2 60 46.3 56 45.9 52 L44.6 40 C44.4 36 45 33 47 31.6z" fill="${k.lin(cloth, .22, .1)}"/>
+      <path d="M66 30 C70 30.6 72.6 31.4 73 31.6 C75 33 75.6 36 75.4 40 L74.1 52 C73.7 56 73.8 60 74 64 L67 64 C68.6 52 68.4 40 66 30z" fill="${sh}" opacity=".5"/>
+      <path d="M50 33 C52 31.6 55 31 57 31" fill="none" stroke="${hl}" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+      ${o.belly ? `<path d="M48 44 C50 38 70 38 72 44 C76 52 74 62 66 64 L54 64 C46 62 44 52 48 44z" fill="${k.lin(cloth, .3, .08)}"/><path d="M66 41 C72 46 72 56 66 62" fill="none" stroke="${sh}" stroke-width="2" opacity=".4" stroke-linecap="round"/>` : ""}`;
+    const neck = `<path d="M56.6 22 h6.8 v7.6 c-2 1.2 -4.8 1.2 -6.8 0z" fill="${dk(skin, .1)}"/>`;
+    // 頭（子どもは大きく、少し下に）
+    const hc = o.child ? [60, 22, 11.6, 12.8] : [60, 15, 8.6, 10];
+    const [cx, cy, rx, ry] = hc;
+    const head = `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${k.rad(skin, .25, .06, .4, .35)}"/>
+      <path d="M${cx + rx * .2} ${cy + ry * .98} C${cx + rx * .9} ${cy + ry * .7} ${cx + rx * 1.02} ${cy + ry * .1} ${cx + rx * .9} ${cy - ry * .3} C${cx + rx * .7} ${cy + ry * .3} ${cx + rx * .5} ${cy + ry * .75} ${cx + rx * .2} ${cy + ry * .98}z" fill="${dk(skin, .15)}" opacity=".35"/>
+      ${hair ? `<path d="M${cx - rx * 1.02} ${cy - ry * .05} C${cx - rx * 1.06} ${cy - ry * .95} ${cx - rx * .5} ${cy - ry * 1.12} ${cx} ${cy - ry * 1.12} S${cx + rx * 1.06} ${cy - ry * .95} ${cx + rx * 1.02} ${cy - ry * .05} C${cx + rx * .8} ${cy - ry * .55} ${cx + rx * .35} ${cy - ry * .62} ${cx} ${cy - ry * .6} S${cx - rx * .8} ${cy - ry * .55} ${cx - rx * 1.02} ${cy - ry * .05}z" fill="${hair}"/>` : ""}`;
+    return `<g transform="${bodyT}">${arm(-1)}${arm(1)}${legs}${torso}${neck}</g>${head}${o.extra || ""}`;
+  };
+  const place = (svgBody, x, y, s) => `<g transform="translate(${x} ${y}) scale(${s}) translate(-60 -113)">${svgBody}</g>`;
+  A.body = (c = "#8a84a0") => { const k = mk(); // 人体の土台（臓器の位置を示す）。服は着せず、からだ全体を淡い一色で
+    const m = lt(c, .72); return k.out(human(k, { cloth: m, pants: m, skin: m, hair: lt(c, .45), sleeve: false }), "人のからだ"); };
+  A.childBody = (c = "#8a84a0") => { const k = mk(); const m = lt(c, .72); return k.out(human(k, { child: true, cloth: m, pants: m, skin: m, hair: lt(c, .45), sleeve: false }), "子どものからだ"); };
+  A.person = (c = "#c8487a") => { const k = mk(); return k.out(human(k, { cloth: c }), "人"); };
+  A.people = (c = "#c8487a") => { const k = mk();
+    return k.out(place(human(k, { cloth: mix(c, "#8a5cc8", .45), hair: "#3a2a24" }), 30, 108, .78) + place(human(k, { cloth: mix(c, "#3a7fd0", .45), hair: "#6a4a30" }), 90, 108, .78) + place(human(k, { cloth: c }), 60, 116, .9), "参加した人たち"); };
+  A.child = (c = "#d8823a") => { const k = mk(); return k.out(human(k, { child: true, cloth: c }), "子ども"); };
+  A.pregnant = (c = "#b8507a") => { const k = mk(); return k.out(human(k, { cloth: c, pants: dk(c, .15), belly: true, hair: "#4a3030" }), "妊娠中の人"); };
+  A.elderly = (c = "#7a8aa8") => { const k = mk(); return k.out(human(k, { cloth: c, hair: "#e4e0ea", extra: `<path d="M84 112 V70 q0 -5 -5 -5" fill="none" stroke="#8a6a50" stroke-width="2.4" stroke-linecap="round"/>` }), "高齢の人"); };
   A.baby = (c = "#e0a24a") => { const k = mk(); return k.out(`<path d="M28 82 C28 64 92 64 92 82 C92 98 28 98 28 82z" fill="${k.lin(lt(c, .3), .3, .1)}" ${st(c, 1.2, .6)}/><circle cx="60" cy="50" r="22" fill="${k.rad("#f6d8bc", .3, .1)}" stroke="#d0a888" stroke-width="1.2"/><path d="M51 52 q2 2 4 0 M65 52 q2 2 4 0" fill="none" stroke="#6a5040" stroke-width="1.4" stroke-linecap="round"/><circle cx="47" cy="58" r="3" fill="#f0a8a8" opacity=".6"/><circle cx="73" cy="58" r="3" fill="#f0a8a8" opacity=".6"/><path d="M56 60 q4 3 8 0" fill="none" stroke="#c87878" stroke-width="1.2" stroke-linecap="round"/><path d="M52 30 q8 -6 14 2" fill="none" stroke="#8a6a50" stroke-width="1.6" stroke-linecap="round"/>`, "赤ちゃん"); };
-  A.pregnant = (c = "#b8507a") => { const k = mk(); return k.out(`<circle cx="54" cy="18" r="10" fill="${k.rad("#f2d4bc", .3, .1)}" stroke="#d0a888" stroke-width="1"/><path d="M45 12 c2 -8 16 -8 18 0 c0 6 -4 2 -9 2 s-9 4 -9 -2z" fill="#5a3a3a"/><path d="M44 32 h18 c2 10 22 14 22 34 c0 12 -10 16 -22 16 h-4 l-2 22 h-12 l2 -36 c-6 -10 -6 -26 -2 -36z" fill="${k.lin(c, .25, .15)}" ${st(c, 1.2, .6)}/><path d="M66 52 c8 6 10 16 6 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".4"/>`, "妊娠中の人"); };
-  A.elderly = (c = "#7a8aa8") => { const k = mk(); return k.out(`${fig(k, 56, 90, 1.45, c)}<path d="M38 36 c6 -10 30 -10 36 0" fill="none" stroke="#e8e4ee" stroke-width="3"/><path d="M86 106 V64 q0 -6 6 -6" fill="none" stroke="#8a6a50" stroke-width="2.6" stroke-linecap="round"/>`, "高齢の人"); };
 
   /* ===== 植物・精油 ===== */
   const leafShape = (k, x, y, r, c, s = 1, serr = false) => { const p = serr ? "M0 0 C3 -5 6 -8 9 -9 l1 -1.6 l2 1.4 l2 -2 l2 1.6 l2.4 -1.6 l2 1.8 l2.4 -.8 C30 -6 34 -3 36 0 C34 3 30 6 27 8.2 l-2.4 .8 l-2 1.8 l-2.4 -1.6 l-2 1.6 l-2 -2 l-2 1.4 l-1 -1.6 C6 8 3 5 0 0z" : "M0 0 C8 -11 26 -12 36 0 C26 12 8 11 0 0z";

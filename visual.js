@@ -114,7 +114,8 @@
         ${zp2.zoom.label ? `<div class="vz-zlabel" style="left:${100 - ZD - 1}%;width:${ZD}%;top:${pct(H)}%">${esc(zp2.zoom.label)}</div>` : ""}`;
       zoom += `<svg class="vz-cl zl" viewBox="0 0 100 ${H.toFixed(1)}" preserveAspectRatio="none" aria-hidden="true"><path d="M${zp2.X.toFixed(1)} ${zp2.Y.toFixed(1)} L${cx - ZD / 2 * .72} ${cy - ZD / 2 * .7}" style="--t:${zp2._c}"/></svg>`;
     }
-    return `<div class="vz-call ${zp && zp.zoom.label ? "zl-pad" : ""}" style="aspect-ratio:100/${H.toFixed(1)}">
+    const cap = opt.caption ? `<p class="vz-figcap"><span>${esc(opt.caption)}</span></p>` : "";
+    return `${cap}<div class="vz-call ${zp && zp.zoom.label ? "zl-pad" : ""}" style="aspect-ratio:100/${H.toFixed(1)}">
       <div class="vz-cfig2" style="top:${pct(top)}%;width:${FW}%">${opt.figHTML || art(figArt, figTint, "fig")}${opt.figExtra || ""}</div>
       <svg class="vz-cl" viewBox="0 0 100 ${H.toFixed(1)}" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>
       ${zoom}
@@ -127,25 +128,34 @@
 
   // bodymap：人体のシルエットに、測った場所を引き出し線で示す。臓器の素材があれば見出しに小さく添える
   // 人体シルエット（illus.js の body / child / pregnant）上の位置（%）
-  const BODY = { head: [50, 13], brain: [50, 10], eye: [46, 14], mouth: [50, 20], neck: [50, 26], lung: [44, 36], heart: [53, 37], chest: [50, 35], liver: [44, 43], stomach: [56, 43], kidney: [50, 47], gut: [50, 52], waist: [50, 50], abdomen: [50, 52], arm: [68, 46], hand: [73, 64], skin: [33, 46], blood: [32, 40], hip: [50, 62], leg: [55, 84], bone: [45, 84], uterus: [50, 58], whole: [50, 50] };
+  const BODY = { brain: [50, 8.5], head: [50, 12.5], eye: [46.5, 12], mouth: [50, 17], neck: [50, 22], chest: [50, 31], lung: [45, 32], heart: [53.5, 33], liver: [44.5, 40], stomach: [55.5, 40], kidney: [50, 44.5], gut: [50, 47], waist: [50, 47], abdomen: [50, 47], uterus: [50, 50.5], hip: [50, 53.5], arm: [65.5, 34], hand: [68, 54], skin: [35, 38], blood: [36, 35], leg: [54.5, 78], bone: [45.5, 80], whole: [50, 50] };
+  // 子どもの全身（illus.js の childBody / child）：頭が大きく、首から下は縦に縮めてある
+  const CHILD = (() => { const o = {}; for (const [k, [x, y]] of Object.entries(BODY)) { const Y = y / 100 * 120; o[k] = [x, (113 - (113 - Y) * .86) / 1.2]; } Object.assign(o, { brain: [50, 11], head: [50, 18], eye: [46, 18], mouth: [50, 24] }); return o; })();
   const ORGAN = { brain: "brain", eye: "eye", mouth: "mouth", lung: "lung", heart: "heart", liver: "liver", stomach: "stomach", kidney: "kidney", gut: "intestine", skin: "skin-layers", blood: "rbc", hand: "hand" };
   const bodymap = m => {
     const pts = (m.points || []).slice(0, 6);
     const c = p => tint(p.tint || m.tint || "rose");
     let w = 0;
-    const P = pts.map(p => { const [x, y] = p.at === "whole" ? [50, 30 + (w++) * 8] : (BODY[p.at] || BODY.whole); return { ...p, X: x, Y: y, _c: c(p), thumb: ORGAN[p.at] && asset(ORGAN[p.at]) ? ORGAN[p.at] : null }; });
+    // 人体の土台は全身の形に統一（子どもは子どもの全身）。点の位置はその形に合わせた表から
+    const isChild = /child|baby/.test(m.art || ""), POS = isChild ? CHILD : BODY, fig = isChild ? "childBody" : "body";
+    const P = pts.map(p => { const [x, y] = p.at === "whole" ? [50, 30 + (w++) * 8] : (POS[p.at] || POS.whole); return { ...p, X: x, Y: y, _c: c(p), thumb: ORGAN[p.at] && asset(ORGAN[p.at]) ? ORGAN[p.at] : null }; });
     const whole = pts.some(p => p.at === "whole") ? `<span class="vz-bwhole"></span>` : "";
-    return `<div class="vz-body2">${callout(m.art || "body", m.tint || "slate", P, { ratio: 1, figExtra: whole })}${listOf(pts, c)}</div>`;
+    return `<div class="vz-body2">${callout(fig, m.tint || "slate", P, { ratio: 1, figExtra: whole, caption: m.caption })}${listOf(pts, c)}</div>`;
   };
 
   // cellmap：細胞のどこで何が観察されたか（observed=実線、proposed=点線）
   const CELLPOS = { membrane: [10, 50], nucleus: [52, 50], dna: [52, 50], mitochondria: [33, 33], cytoplasm: [70, 70], surface: [86, 30], protein: [72, 34], outside: [96, 92] };
   const anchorOf = (figArt, at, fallback) => { const a = asset(figArt); return (a && a.anchors && a.anchors[at]) || fallback; };
+  const CELLTHUMB = { nucleus: "nucleus", dna: "dna", mitochondria: "mitochondria", membrane: "membrane", protein: "protein" };
+  const CELLGEN = { cell: "細胞のイメージ（一般的な形）", cancerCell: "がん細胞のイメージ", immuneCell: "免疫の細胞のイメージ" };
   const cellmap = m => {
     const pts = (m.points || []).slice(0, 5), fa = m.art || "cell";
     const c = p => tint(p.tint || "blue");
-    const P = pts.map(p => { const [x, y] = anchorOf(fa, p.at, CELLPOS[p.at] || CELLPOS.cytoplasm); return { ...p, X: x, Y: y, _c: c(p) }; });
-    return `<div class="vz-cellmap2">${callout(fa, m.tint || null, P)}${listOf(pts, c)}${legend(pts)}</div>`;
+    const P = pts.map(p => { const [x, y] = anchorOf(fa, p.at, CELLPOS[p.at] || CELLPOS.cytoplasm); return { ...p, X: x, Y: y, _c: c(p), thumb: CELLTHUMB[p.at] && asset(CELLTHUMB[p.at]) ? CELLTHUMB[p.at] : null }; });
+    const add = P.filter(p => (p.at === "mitochondria" || p.at === "protein") && asset(p.at)).map(p => {
+      const a = asset(p.at), src = VS.colorAssets ? a.file.replace("assets/sci/", "assets/sci-c/") : a.file, w = p.at === "mitochondria" ? 22 : 14;
+      return `<img class="vz-ov" src="${esc(src)}" alt="" style="left:${p.X - w / 2}%;top:${p.Y}%;width:${w}%;transform:translateY(-50%)">`; }).join("");
+    return `<div class="vz-cellmap2">${callout(fa, m.tint || null, P, { figExtra: add, caption: m.caption || CELLGEN[fa] })}${listOf(pts, c)}${legend(pts)}</div>`;
   };
   // pathway：遺伝子の発現・経路の変化。↑↓は論文に向きが書かれているときだけ
   const pathway = m => `<div class="vz-path">
@@ -168,7 +178,7 @@
     const pts = (s.points || []).slice(0, 6);
     const c = p => tint(p.tint || s.tint || "rose");
     const P = pts.map(p => { const [x, y] = p.at ? anchorOf(s.art, p.at, [p.x ?? 50, p.y ?? 50]) : [p.x ?? 50, p.y ?? 50]; return { ...p, X: x, Y: y, _c: c(p) }; });
-    return `<div class="vz-scene2">${callout(s.art, s.tint || null, P)}${listOf(pts, c)}${legend(pts)}</div>`;
+    return `<div class="vz-scene2">${callout(s.art, s.tint || null, P, { caption: s.caption })}${listOf(pts, c)}${legend(pts)}</div>`;
   };
 
   // bignum：文字主体。1つの数をとても大きく（箱なし）
