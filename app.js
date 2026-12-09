@@ -26,7 +26,13 @@
     if (latest && $("#updated")) $("#updated").textContent = `毎朝更新・最終更新 ${short(latest)}`;
     const h = location.hash.replace("#","");
     if (h === "yugai") state.kind = "yugai";
+    // ほかのページからのリンク：?card=<id> でそのカードを開く、?q=<言葉> で検索した状態にする
+    const P = new URLSearchParams(location.search), cardId = P.get("card"), q0 = P.get("q");
+    if (cardId) state.kind = y.some(e => e.id === cardId) ? "yugai" : "seiyu";
+    if (q0) { state.q = q0; const qi = $("#q"); if (qi) qi.value = q0; }
     renderAll(false);
+    if (cardId && state.data[state.kind].some(e => e.id === cardId)) setTimeout(() => openModal(cardId), 300);
+    if (q0) setTimeout(() => document.querySelector(".library")?.scrollIntoView({ behavior: "smooth" }), 400);
     loadVisual();
     sharePill();
   };

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SCIENCE AT HOME｜成分表示から研究をさがす</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/icon/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1796718019">
+<link rel="stylesheet" href="home.css?v=1">
+</head>
+<body data-kind="seiyu" class="ah">
+<div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+<main class="ah-main">
+  <a class="ah-back" href="index.html">← ライブラリへ</a>
+  <p class="ah-kicker">SCIENCE AT HOME</p>
+  <h1 class="ah-title">おうちの成分表示から、<br>研究をさがす</h1>
+  <p class="ah-lead">シャンプー・洗剤・お菓子・くすりなどの成分表示を入れると、研究カードに出てくる成分と、その研究を探します。文字は端末の中で読み取るので、写真がどこかに送られることはありません。</p>
+
+  <section class="ah-box">
+    <h2 class="ah-step"><span>1</span>成分表示の文字を入れる</h2>
+    <details class="ah-how" open>
+      <summary>いちばん正確なのは、スマホの文字読み取りでコピーする方法</summary>
+      <ul>
+        <li><b>iPhone</b>：カメラを成分表示に向けて、右下の［テキスト認識］ボタン（四角に線のマーク）を押す → 文字をなぞって「コピー」</li>
+        <li><b>Android</b>：カメラや Google レンズで成分表示を写し、［テキスト］を選んで「コピー」</li>
+      </ul>
+      <p>コピーしたら、下の「貼り付け」を押してください。</p>
+    </details>
+    <div class="ah-btns">
+      <button class="ah-btn" id="ahPaste">貼り付け</button>
+      <label class="ah-btn ghost">写真から読む<input type="file" id="ahPhoto" accept="image/*" hidden></label>
+    </div>
+    <p class="ah-status" id="ahStatus" hidden></p>
+    <textarea class="ah-text" id="ahText" rows="6" placeholder="ここに成分表示の文字を貼り付けるか、入力してください（例：水、グリセリン、香料、メチルパラベン…）"></textarea>
+    <div class="ah-row"><button class="ah-link" id="ahSample">お試し用の例を入れる</button><button class="ah-link" id="ahClear">消す</button></div>
+    <p class="ah-fine">「写真から読む」は無料の読み取りなので、丸いボトル・小さい字・光の反射があると読みまちがえやすくなります。読みまちがいは上の欄で直せます。</p>
+  </section>
+
+  <section class="ah-box" aria-live="polite">
+    <h2 class="ah-step"><span>2</span>見つかった成分と研究</h2>
+    <div id="ahResult"><p class="ah-empty">成分表示を入れると、ここに結果が出ます。</p></div>
+  </section>
+</main>
+<script src="home.js?v=1"></script>
+</body>
+</html>

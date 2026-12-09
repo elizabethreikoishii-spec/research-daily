@@ -1,0 +1,36 @@
+/* SCIENCE AT HOME */
+body.ah{background:#fff}
+.ah-main{max-width:680px;margin:0 auto;padding:18px 16px 80px}
+.ah-back{display:inline-block;font-size:.85rem;color:var(--muted);text-decoration:none;margin-bottom:14px}
+.ah-kicker{font-family:"Inter";font-weight:800;letter-spacing:.3em;font-size:.75rem;margin:0;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ah-title{font-size:1.55rem;line-height:1.45;font-weight:900;margin:6px 0 10px}
+.ah-lead{color:var(--muted);font-size:.9rem;margin:0 0 18px}
+.ah-box{background:rgba(255,255,255,.82);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:22px;padding:20px 16px;margin-bottom:16px;box-shadow:0 16px 40px -28px rgba(40,30,90,.4)}
+.ah-step{display:flex;align-items:center;gap:10px;font-size:1.02rem;margin:0 0 12px}
+.ah-step span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#fff;font-size:.85rem;font-family:"Inter"}
+.ah-how{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-size:.86rem;background:#fff}
+.ah-how summary{font-weight:700;cursor:pointer}
+.ah-how ul{margin:8px 0;padding-left:1.2em}.ah-how li{margin:4px 0}.ah-how p{margin:4px 0 0;color:var(--muted)}
+.ah-btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.ah-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--grad);color:#fff;font-weight:700;font-size:.95rem;cursor:pointer;box-shadow:0 12px 24px -14px var(--g2)}
+.ah-btn.ghost{background:#fff;color:var(--accent);border:1.5px solid color-mix(in srgb,var(--accent) 45%,#fff);box-shadow:none}
+.ah-status{font-size:.84rem;color:var(--accent);font-weight:600;margin:4px 0 10px}
+.ah-text{width:100%;font:inherit;font-size:16px;line-height:1.7;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;resize:vertical}
+.ah-row{display:flex;gap:16px;margin-top:6px}
+.ah-link{background:none;border:0;padding:4px 0;color:var(--accent);font-weight:700;font-size:.84rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ah-fine{font-size:.74rem;color:var(--muted);margin:8px 0 0}
+.ah-h{font-size:.92rem;margin:6px 0 10px;color:var(--muted)}
+.ah-hit{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;background:#fff}
+.ah-hit-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ah-hit-head b{font-size:1rem}
+.ah-hit-head em{font-style:normal;font-size:.78rem;font-weight:700;color:var(--accent);white-space:nowrap}
+.ah-hit.seiyu .ah-hit-head em{color:#18a07a}
+.ah-what{font-size:.82rem;color:var(--muted);margin:2px 0 10px}
+.ah-fuzzy{display:block;font-size:.74rem;color:#b07a1e}
+.ah-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.ah-card{display:flex;flex-direction:column;gap:6px;text-decoration:none;border-radius:12px;overflow:hidden;background:#faf9fd;border:1px solid var(--line);padding:6px}
+.ah-card img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:8px}
+.ah-card span{font-size:.76rem;line-height:1.45;font-weight:600;padding:0 2px 4px}
+.ah-more{display:inline-block;margin-top:10px;font-size:.84rem;font-weight:700;color:var(--accent);text-decoration:none}
+.ah-note{font-size:.76rem;color:var(--muted);margin:14px 0 0}
+.ah-empty{font-size:.86rem;color:var(--muted)}

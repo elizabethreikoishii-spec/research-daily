@@ -560,3 +560,7 @@ body[data-kind="seiyu"] .m-flip .face{box-shadow:0 20px 40px -20px rgba(30,20,80
 .conn-txt b{font-size:.86rem;line-height:1.5;font-weight:600}
 .conn-item i{font-style:normal;color:var(--muted);font-size:1.2rem}
 .conn-note{font-size:.72rem;color:var(--muted);margin:10px 0 0}
+/* ===== SCIENCE AT HOME への入口 ===== */
+.home-btn{order:3;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:.8rem;font-weight:700;text-decoration:none;margin-left:auto}
+.home-btn svg,.bell svg{width:16px;height:16px}
+.home-btn + .bell{margin-left:0}
