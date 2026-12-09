@@ -73,10 +73,9 @@
     return `<div class="lt-mag">
       <header class="lt-cover">
         <p class="lt-mast">RESEARCH LETTER</p>
-        <p class="lt-issue">研究のおすそ分け・${fmt(L.updated || L.created || Date.now())}</p>
-        ${L.to ? `<p class="lt-to">${esc(L.to)}さんへ</p>` : ""}
-        ${L.message ? `<div class="lt-msg">${nl(L.message)}</div>` : ""}
-        ${L.from ? `<p class="lt-from">${esc(L.from)}より</p>` : ""}
+        <p class="lt-issue">${fmt(L.updated || L.created || Date.now())}</p>
+        <h1 class="lt-hello">研究のおすそ分けが<br>届きました！</h1>
+        ${L.from ? `<p class="lt-from">${esc(L.from)}さんから</p>` : ""}
         <nav class="lt-toc"><p>この号の研究（${cards.length}本）</p><ol>${toc}</ol></nav>
       </header>
       ${arts}
@@ -93,7 +92,7 @@
     try { L = await api("GET", "?id=" + encodeURIComponent(id)); }
     catch (e) { app.innerHTML = `<div class="lt-box lt-center"><h1 class="lt-title">おすそ分けが見つかりません</h1><p>${esc(e.message)}</p><a class="lt-btn" href="index.html">ライブラリを見る</a></div>`; return; }
     document.body.dataset.theme = L.theme;
-    document.title = `${L.from ? L.from + "さんから" : ""}研究のおすそ分け`;
+    document.title = `${L.from ? L.from + "さんから" : ""}研究のおすそ分けが届きました`;
     const own = mine().find(m => m.id === id);
     app.innerHTML = viewHTML(L) + (own ? `<div class="lt-owner">あなたが作ったおすそ分けです <a href="${esc(editUrl(own.id, own.key))}">編集する</a></div>` : "");
   }
@@ -107,7 +106,7 @@
     return `<div class="lt-box">
       <p class="lt-mast small">RESEARCH LETTER</p>
       <h1 class="lt-title">${editing ? "おすそ分けを直す" : "研究をおすそ分けする"}</h1>
-      <p class="lt-lead">選んだ研究を、メッセージを添えた小さな科学誌にして届けます。ログインは不要です。</p>
+      <p class="lt-lead">選んだ研究を、小さな科学誌にまとめて届けます。ログインは不要です。</p>
 
       <section class="lt-sec"><h2>1．届ける研究（${chosen.length}／${MAX}本）</h2>
         ${chosen.length ? `<ol class="lt-pick">${chosen.map((e, i) => `<li>
@@ -119,10 +118,8 @@
         ${chosen.length < MAX ? `<label class="lt-search"><input class="lt-in" id="ltQ" type="search" placeholder="研究をさがして追加（例：睡眠、ラベンダー、PFAS）"></label><div id="ltHits" class="lt-hits"></div>` : ""}
       </section>
 
-      <section class="lt-sec"><h2>2．メッセージ</h2>
-        <label class="lt-lab">だれへ<input class="lt-in" id="ltTo" maxlength="30" placeholder="例：みゆきちゃん（「さん」は自動でつきます）" value="${esc(D.to)}"></label>
-        <label class="lt-lab">メッセージ<textarea class="lt-in" id="ltMsg" maxlength="600" rows="5" placeholder="例：この前話してた睡眠の研究、まとめてみたよ！">${esc(D.message)}</textarea><small id="ltCount">${(D.message || "").length}／600</small></label>
-        <label class="lt-lab">差出人<input class="lt-in" id="ltFrom" maxlength="30" placeholder="あなたの名前" value="${esc(D.from)}"></label>
+      <section class="lt-sec"><h2>2．差出人</h2>
+        <label class="lt-lab">あなたの名前（「○○さんから」と表示。なくてもOK）<input class="lt-in" id="ltFrom" maxlength="30" placeholder="例：エリザベス" value="${esc(D.from)}"></label>
       </section>
 
       <section class="lt-sec"><h2>3．色</h2>
@@ -149,7 +146,7 @@
   }
 
   function sync() {
-    D.to = $("#ltTo")?.value ?? D.to; D.from = $("#ltFrom")?.value ?? D.from; D.message = $("#ltMsg")?.value ?? D.message;
+    D.from = $("#ltFrom")?.value ?? D.from;
     document.querySelectorAll(".note").forEach(t => { D.notes = D.notes || {}; if (t.value.trim()) D.notes[t.dataset.id] = t.value; else delete D.notes[t.dataset.id]; });
     if (!editing) saveDraft(D);
     store.set("letterFrom", D.from);
@@ -167,7 +164,7 @@
     app.querySelectorAll("[data-up]").forEach(b => b.onclick = () => { sync(); const i = +b.dataset.up; [D.cards[i - 1], D.cards[i]] = [D.cards[i], D.cards[i - 1]]; renderEditor(); });
     app.querySelectorAll("[data-down]").forEach(b => b.onclick = () => { sync(); const i = +b.dataset.down; [D.cards[i + 1], D.cards[i]] = [D.cards[i], D.cards[i + 1]]; renderEditor(); });
     app.querySelectorAll(".lt-theme").forEach(b => b.onclick = () => { D.theme = b.dataset.theme; re(); });
-    app.querySelectorAll("#ltTo,#ltFrom,#ltMsg,.note").forEach(i => i.addEventListener("input", () => { sync(); if (i.id === "ltMsg") $("#ltCount").textContent = `${i.value.length}／600`; }));
+    app.querySelectorAll("#ltFrom,.note").forEach(i => i.addEventListener("input", () => sync()));
     app.querySelectorAll("[data-share]").forEach(b => b.onclick = () => { const m = mine().find(x => x.id === b.dataset.share); if (m) showShare(m); });
     const q = $("#ltQ");
     if (q) q.addEventListener("input", () => {
@@ -195,8 +192,8 @@
   async function save() {
     sync();
     const btn = $("#ltSave"); btn.disabled = true; btn.textContent = "保存しています…";
-    const body = { cards: D.cards, to: D.to, from: D.from, message: D.message, notes: D.notes, theme: D.theme };
-    const title = `${D.to ? D.to + "さんへ・" : ""}${titleOf(card(D.cards[0]))}${D.cards.length > 1 ? ` ほか${D.cards.length - 1}本` : ""}`;
+    const body = { cards: D.cards, from: D.from, notes: D.notes, theme: D.theme };
+    const title = `${titleOf(card(D.cards[0]))}${D.cards.length > 1 ? ` ほか${D.cards.length - 1}本` : ""}`;
     try {
       if (editing) {
         await api("PUT", "?id=" + editing.id, { ...body, key: editing.key });
@@ -214,7 +211,7 @@
 
   function showShare(m, updated) {
     const url = shareUrl(m.id);
-    const text = `研究のおすそ分けを送ります📚\n${url}`;
+    const text = `研究のおすそ分けが届きました！\n${url}`;
     app.innerHTML = `<div class="lt-box lt-center">
       <p class="lt-mast small">RESEARCH LETTER</p>
       <h1 class="lt-title">${updated ? "直した内容を保存しました" : "おすそ分けができました"}</h1>
@@ -231,7 +228,7 @@
     </div>`;
     window.scrollTo(0, 0);
     app.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "コピーしました"; } catch { b.previousElementSibling.select(); } });
-    $("#ltNative")?.addEventListener("click", () => navigator.share({ title: "研究のおすそ分け", text: "研究のおすそ分けを送ります📚", url }).catch(() => {}));
+    $("#ltNative")?.addEventListener("click", () => navigator.share({ title: "研究のおすそ分け", text: "研究のおすそ分けが届きました！", url }).catch(() => {}));
   }
 
   // ================= 入口 =================

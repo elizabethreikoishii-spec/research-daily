@@ -131,3 +131,7 @@ teal blue violet amber rose coral olive brown sea slate。同じ対象には同�
 
 ## 最後の報告（短く）
 作った件数、id ごとの hero の部品名、作らなかった id と理由、迷った点。リポジトリ（/home/claude/research-daily）は変更しない。
+
+
+## 強調する名前（2026-12-09 本人の指摘）
+- 精油の研究で、大きく強調する（highlight の value、hero の見出しなど）のはドテラで扱っている精油の名前にする（data/bottles.json の名前が目安）。ドテラにない植物・成分（例：ホップ）は、説明文の中で小さく触れるだけにする

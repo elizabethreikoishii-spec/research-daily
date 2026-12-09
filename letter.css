@@ -15,9 +15,10 @@ body[data-theme="sun"]{--ac:#c98a2e;--ac2:#f2c97a;--soft:#fcf6e8}
   radial-gradient(circle at 92% 0%,color-mix(in srgb,var(--ac2) 55%,transparent),transparent 45%),
   radial-gradient(circle at 0% 100%,color-mix(in srgb,var(--ac2) 30%,transparent),transparent 50%),var(--paper);border-bottom:1px solid var(--line)}
 .lt-issue{margin:6px 0 22px;font-size:.78rem;color:var(--muted)}
+.lt-hello{font-family:"Shippori Mincho",serif;font-weight:800;font-size:1.7rem;line-height:1.55;margin:0 0 8px}
 .lt-to{font-family:"Shippori Mincho",serif;font-weight:800;font-size:1.45rem;margin:0 0 10px}
 .lt-msg{font-family:"Shippori Mincho",serif;font-size:1.02rem;line-height:2.05;padding:16px 18px;background:rgba(255,255,255,.75);border-radius:14px;border:1px solid var(--line);white-space:normal}
-.lt-from{text-align:right;font-family:"Shippori Mincho",serif;font-weight:700;margin:10px 4px 0}
+.lt-from{text-align:left;color:var(--muted);font-family:"Shippori Mincho",serif;font-weight:700;margin:10px 4px 0}
 .lt-toc{margin-top:24px}
 .lt-toc p{margin:0 0 6px;font-size:.78rem;font-weight:700;letter-spacing:.08em;color:var(--ac)}
 .lt-toc ol{list-style:none;margin:0;padding:0}
