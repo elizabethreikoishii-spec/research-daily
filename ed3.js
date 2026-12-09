@@ -99,6 +99,41 @@
     </svg>`;
   }
 
+  /* 比べ方の違いを示す図（別々の家族で比べる／同じ家族のきょうだいで比べる） */
+  function siblingCompare() {
+    const person = (x, y, c) => `<circle cx="${x}" cy="${y}" r="3.6" fill="${c}"/><path d="M${x - 4.4} ${y + 11} q4.4 -7 8.8 0z" fill="${c}"/>`;
+    return `<svg class="e3-draw" viewBox="0 0 176 92" role="img" aria-label="比べ方の違いの図">
+      <rect x="4" y="16" width="80" height="58" rx="5" fill="#f7f5f2" stroke="#ddd3cd" stroke-width="1.2"/>
+      <text x="44" y="12" text-anchor="middle" font-size="5.4" fill="#5f5450">別々の家族どうしで比べる</text>
+      ${person(26, 34, "#b58795")}${person(62, 34, "#8c9aa6")}
+      <text x="26" y="56" text-anchor="middle" font-size="4.6" fill="#6b5a5f">使った家</text>
+      <text x="62" y="56" text-anchor="middle" font-size="4.6" fill="#6b5a5f">使わない家</text>
+      <text x="44" y="68" text-anchor="middle" font-size="4.6" fill="#9b8e92">家ごとの違いが混ざる</text>
+      <rect x="92" y="16" width="80" height="58" rx="5" fill="#f3f6f4" stroke="#cdd8d1" stroke-width="1.2"/>
+      <text x="132" y="12" text-anchor="middle" font-size="5.4" fill="#5f5450">同じ家のきょうだいで比べる</text>
+      <rect x="100" y="24" width="64" height="30" rx="4" fill="#fff" stroke="#cdd8d1" stroke-width="1"/>
+      ${person(116, 36, "#b58795")}${person(148, 36, "#8c9aa6")}
+      <text x="132" y="62" text-anchor="middle" font-size="4.6" fill="#6b5a5f">同じ家族・同じ環境</text>
+      <text x="132" y="70" text-anchor="middle" font-size="4.6" fill="#9b8e92">家ごとの違いを取り除ける</text>
+      <text x="88" y="88" text-anchor="middle" font-size="4.8" fill="#5f5450">この研究では、きょうだいで比べると関連は消えた</text>
+    </svg>`;
+  }
+
+  /* 阻止円（ディスク拡散法）の模式図。輪の直径が効き目の目安 */
+  function discZone() {
+    const dish = (x, r, zone, cap) => `<circle cx="${x}" cy="40" r="${r}" fill="#f4f1ec" stroke="#cfc5bb" stroke-width="1.3"/>
+      <circle cx="${x}" cy="40" r="${r - 2}" fill="#e7e2d6"/>
+      ${zone ? `<circle cx="${x}" cy="40" r="${zone}" fill="#fbfaf7"/>` : ""}
+      <circle cx="${x}" cy="40" r="3.4" fill="#fff" stroke="#b0a79c" stroke-width="1"/>
+      <text x="${x}" y="${40 + r + 9}" text-anchor="middle" font-size="5.2" fill="#5f5450">${cap}</text>`;
+    return `<svg class="e3-draw" viewBox="0 0 170 76" role="img" aria-label="阻止円の模式図">
+      <text x="85" y="9" text-anchor="middle" font-size="5.4" fill="#5f5450">菌を塗った皿に精油の紙を置き、菌が育たない輪の大きさを見る</text>
+      ${dish(32, 21, 0, "輪ができない＝効いていない")}
+      ${dish(85, 21, 10, "小さい輪")}
+      ${dish(138, 21, 17, "大きい輪＝よく効いた")}
+    </svg>`;
+  }
+
   /* 行動試験の種類を説明する概念図（遊泳の軌跡ではない） */
   const TESTS = {
     novel: ['新しい水槽での探索', '<rect x="8" y="10" width="44" height="34" rx="2.5" fill="#eef4f7" stroke="#b9ccd6" stroke-width="1.4"/><line x1="8" y1="27" x2="52" y2="27" stroke="#b9ccd6" stroke-width="0.9" stroke-dasharray="2.5 2.5"/><g fill="#5b7f94"><path d="M22 34 q6 -4 12 0 q-6 4 -12 0z"/><path d="M34 34 l4 -3 v6z"/></g>'],
@@ -113,7 +148,7 @@
     }).join("")}</div>`;
   }
 
-  const DRAW = { "cerebellum-layers": cerebellumLayers, "cell-density": cellDensity, "ovary-stages": ovaryStages };
+  const DRAW = { "cerebellum-layers": cerebellumLayers, "cell-density": cellDensity, "ovary-stages": ovaryStages, "disc-zone": discZone, "sibling-compare": siblingCompare };
   function fig(id, mark, cls) { return DRAW[id] ? `<span class="e3-art ${cls || ""}">${DRAW[id]()}</span>` : art(id, mark, cls); }
 
   /* ── ブロック ───────────────────────── */
