@@ -134,17 +134,40 @@
     </svg>`;
   }
 
-  /* 行動試験の種類を説明する概念図（遊泳の軌跡ではない） */
-  const TESTS = {
-    novel: ['新しい水槽での探索', '<rect x="8" y="10" width="44" height="34" rx="2.5" fill="#eef4f7" stroke="#b9ccd6" stroke-width="1.4"/><line x1="8" y1="27" x2="52" y2="27" stroke="#b9ccd6" stroke-width="0.9" stroke-dasharray="2.5 2.5"/><g fill="#5b7f94"><path d="M22 34 q6 -4 12 0 q-6 4 -12 0z"/><path d="M34 34 l4 -3 v6z"/></g>'],
-    social: ['仲間への接近', '<rect x="8" y="12" width="44" height="30" rx="2.5" fill="#eef4f7" stroke="#b9ccd6" stroke-width="1.4"/><line x1="34" y1="12" x2="34" y2="42" stroke="#b9ccd6" stroke-width="1.2" stroke-dasharray="2 2"/><g fill="#5b7f94"><path d="M16 28 q6 -4 12 0 q-6 4 -12 0z"/><path d="M28 28 l4 -3 v6z"/></g><g fill="#9bb3c0"><path d="M38 22 q5 -3.5 10 0 q-5 3.5 -10 0z"/><path d="M38 34 q5 -3.5 10 0 q-5 3.5 -10 0z"/></g>'],
-    mirror: ['鏡に映る自分への反応', '<rect x="8" y="12" width="44" height="30" rx="2.5" fill="#eef4f7" stroke="#b9ccd6" stroke-width="1.4"/><line x1="42" y1="12" x2="42" y2="42" stroke="#8aa5b4" stroke-width="2"/><g fill="#5b7f94"><path d="M20 27 q6 -4 12 0 q-6 4 -12 0z"/><path d="M32 27 l4 -3 v6z"/></g><g fill="#c3d2db"><path d="M50 27 q-4 -4 -8 0 q4 4 8 0z"/></g>'],
-    avoid: ['いやな経験を避ける学習', '<rect x="8" y="12" width="44" height="30" rx="2.5" fill="#eef4f7" stroke="#b9ccd6" stroke-width="1.4"/><rect x="38" y="12" width="14" height="30" fill="#f3e3e6"/><g fill="#5b7f94"><path d="M14 27 q6 -4 12 0 q-6 4 -12 0z"/><path d="M26 27 l4 -3 v6z"/></g><path d="M34 20 l-5 7 h4 l-4 7" stroke="#c2697f" stroke-width="1.3" fill="none"/>'],
+  /* 実験方法・研究デザインの共通図解ライブラリ。
+     論文ごとに描き直さず、ここから選んで使う。実測値は含めない（説明専用）。 */
+  const tank = inner => '<rect x="8" y="12" width="44" height="30" rx="2.5" fill="#eef4f7" stroke="#b9ccd6" stroke-width="1.4"/>' + inner;
+  const fishR = (x, y, c) => `<g fill="${c || "#5b7f94"}"><path d="M${x} ${y} q6 -4 12 0 q-6 4 -12 0z"/><path d="M${x + 12} ${y} l4 -3 v6z"/></g>`;
+  const dishS = (x, y, r, zone) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#efebe3" stroke="#cfc5bb" stroke-width="1.2"/>` +
+    (zone ? `<circle cx="${x}" cy="${y}" r="${zone}" fill="#fbfaf7"/>` : "") +
+    `<circle cx="${x}" cy="${y}" r="2.6" fill="#fff" stroke="#b0a79c" stroke-width="0.9"/>`;
+  const wells = (x, y, n, filled) => { let o = ""; for (let i = 0; i < n; i++) o += `<circle cx="${x + i * 9}" cy="${y}" r="3.6" fill="${i < filled ? "#cfd8c9" : "#f6f4ef"}" stroke="#b9bdae" stroke-width="0.9"/>`; return o; };
+  const personS = (x, y, c) => `<circle cx="${x}" cy="${y}" r="3.2" fill="${c}"/><path d="M${x - 4} ${y + 10} q4 -6.4 8 0z" fill="${c}"/>`;
+
+  const METHOD = {
+    "disc-diffusion": ["ディスク拡散法", `${dishS(17, 22, 11, 7)}${dishS(43, 22, 11, 0)}<text x="30" y="40" text-anchor="middle" font-size="4.4" fill="#6b5a5f">菌が育たない輪の</text><text x="30" y="46" text-anchor="middle" font-size="4.4" fill="#6b5a5f">大きさを測る</text>`],
+    "mic": ["最小発育阻止濃度（MIC）", `${wells(12, 22, 5, 2)}<text x="30" y="34" text-anchor="middle" font-size="4.6" fill="#6b5a5f">薄め方を変えた列で</text><text x="30" y="41" text-anchor="middle" font-size="4.6" fill="#6b5a5f">菌が増えない最小の濃さ</text>`],
+    "mbc": ["最小殺菌濃度（MBC）", `${wells(12, 20, 5, 1)}${dishS(44, 36, 9, 7)}<text x="26" y="45" text-anchor="middle" font-size="4.6" fill="#6b5a5f">菌が死ぬ最小の濃さ</text>`],
+    "viability": ["細胞の生存率", `<rect x="10" y="12" width="40" height="22" rx="3" fill="#f2f6f3" stroke="#c6d2c7" stroke-width="1.2"/><circle cx="20" cy="23" r="3.4" fill="#8fae96"/><circle cx="30" cy="23" r="3.4" fill="#8fae96"/><circle cx="40" cy="23" r="3.4" fill="#ddd6cf"/><text x="30" y="43" text-anchor="middle" font-size="4.6" fill="#6b5a5f">曝露後に生きている細胞を数える</text>`],
+    "cell-cycle": ["細胞周期の解析", `<circle cx="30" cy="24" r="13" fill="none" stroke="#c6cbd6" stroke-width="3"/><path d="M30 11 a13 13 0 0 1 11.3 6.5" fill="none" stroke="#9b7e86" stroke-width="3"/><text x="30" y="27" text-anchor="middle" font-size="5" fill="#6b5a5f">G2/M</text><text x="30" y="45" text-anchor="middle" font-size="4.6" fill="#6b5a5f">どの段階で止まったかを調べる</text>`],
+    "virus-titer": ["ウイルスの感染価", `<circle cx="18" cy="22" r="5" fill="#b89aa6"/><circle cx="18" cy="22" r="2" fill="#fff"/><path d="M27 22 h8" stroke="#9b8e92" stroke-width="1.2"/><path d="M33 19 l3 3 l-3 3" fill="none" stroke="#9b8e92" stroke-width="1.2"/><rect x="38" y="14" width="14" height="16" rx="2" fill="#eef4f7" stroke="#b9ccd6" stroke-width="1.1"/><text x="30" y="43" text-anchor="middle" font-size="4.6" fill="#6b5a5f">残った感染力の強さを測る</text>`],
+    "em": ["電子顕微鏡での観察", `<circle cx="22" cy="23" r="7" fill="none" stroke="#9b8e92" stroke-width="1.4"/><circle cx="22" cy="23" r="3" fill="#c3b7bb"/><path d="M38 17 q5 6 0 12 q-5 -6 0 -12z" fill="#d8c6cc"/><text x="30" y="43" text-anchor="middle" font-size="4.6" fill="#6b5a5f">形のくずれを見る</text>`],
+    "novel": ["新しい水槽での探索", tank(`<line x1="8" y1="27" x2="52" y2="27" stroke="#b9ccd6" stroke-width="0.9" stroke-dasharray="2.5 2.5"/>${fishR(22, 34)}`)],
+    "social": ["仲間への接近", tank(`<line x1="34" y1="12" x2="34" y2="42" stroke="#b9ccd6" stroke-width="1.2" stroke-dasharray="2 2"/>${fishR(16, 28)}${fishR(38, 22, "#9bb3c0")}${fishR(38, 34, "#9bb3c0")}`)],
+    "mirror": ["鏡に映る自分への反応", tank(`<line x1="42" y1="12" x2="42" y2="42" stroke="#8aa5b4" stroke-width="2"/>${fishR(20, 27)}`)],
+    "avoid": ["いやな経験を避ける学習", tank(`<rect x="38" y="12" width="14" height="30" fill="#f3e3e6"/>${fishR(14, 27)}<path d="M34 20 l-5 7 h4 l-4 7" stroke="#c2697f" stroke-width="1.3" fill="none"/>`)],
   };
-  function testsSvg(keys) {
-    return `<div class="e3-tests">${keys.map(k => {
-      const t = TESTS[k]; if (!t) return "";
-      return `<div class="e3-test"><svg viewBox="0 0 60 50" role="img" aria-label="${esc(t[0])}">${t[1]}</svg><b>${esc(t[0])}</b></div>`;
+  /* ランダム化比較試験は人を描くので別に組み立てる */
+  METHOD["rct"] = ["くじ引きで群に分ける", `${personS(14, 16, "#b58795")}${personS(14, 32, "#8c9aa6")}<path d="M24 24 h8 M30 18 h8 M30 30 h8" stroke="#c0b7b2" stroke-width="1.1" fill="none"/>${personS(46, 16, "#b58795")}${personS(46, 32, "#8c9aa6")}<text x="30" y="47" text-anchor="middle" font-size="4.6" fill="#6b5a5f">偶然で群を決める</text>`];
+  METHOD["cohort"] = ["コホート研究", `${personS(14, 20, "#8c9aa6")}<path d="M24 24 h26" stroke="#c0b7b2" stroke-width="1.1"/><path d="M46 20 l5 4 l-5 4" fill="none" stroke="#c0b7b2" stroke-width="1.1"/><text x="32" y="40" text-anchor="middle" font-size="4.6" fill="#6b5a5f">先に集めて、あとを追う</text>`];
+  METHOD["case-control"] = ["症例対照研究", `${personS(16, 18, "#b58795")}${personS(44, 18, "#8c9aa6")}<path d="M30 34 v-8" stroke="#c0b7b2" stroke-width="1.1"/><text x="30" y="43" text-anchor="middle" font-size="4.6" fill="#6b5a5f">病気の人とそうでない人を、あとから比べる</text>`];
+  METHOD["cross-sectional"] = ["横断研究", `${personS(14, 20, "#8c9aa6")}${personS(30, 20, "#8c9aa6")}${personS(46, 20, "#8c9aa6")}<line x1="8" y1="34" x2="52" y2="34" stroke="#c0b7b2" stroke-width="1.1"/><text x="30" y="44" text-anchor="middle" font-size="4.6" fill="#6b5a5f">ある一時点をまとめて見る</text>`];
+  METHOD["review"] = ["複数の研究をまとめる", `<rect x="10" y="14" width="12" height="16" rx="1.6" fill="#f4f1ec" stroke="#cfc5bb" stroke-width="1"/><rect x="24" y="14" width="12" height="16" rx="1.6" fill="#f4f1ec" stroke="#cfc5bb" stroke-width="1"/><rect x="38" y="14" width="12" height="16" rx="1.6" fill="#f4f1ec" stroke="#cfc5bb" stroke-width="1"/><path d="M30 34 v5" stroke="#c0b7b2" stroke-width="1.1"/><text x="30" y="46" text-anchor="middle" font-size="4.6" fill="#6b5a5f">研究を集めて整理する</text>`];
+
+  function methodsSvg(keys) {
+    return `<div class="e3-tests${keys.length === 1 ? " e3-tests-1" : ""}">${keys.map(k => {
+      const m = METHOD[k]; if (!m) return "";
+      return `<div class="e3-test"><svg viewBox="0 0 60 50" role="img" aria-label="${esc(m[0])}">${m[1]}</svg><b>${esc(m[0])}</b></div>`;
     }).join("")}</div>`;
   }
 
@@ -204,7 +227,36 @@
       ${b.items.map(i => `<div class="e3-sep-item">${i.art ? fig(i.art, null, "e3-art-sm") : ""}
         <div><b>${esc(i.head)}</b><ul>${i.list.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></div>`).join("")}</div>`;
 
-  B.tests = b => testsSvg(b.items);
+  /* 回帰係数・オッズ比など：基準線（0や1）からの位置と信頼区間で示す */
+  B.forest = b => {
+    const base = b.base === undefined ? 0 : b.base;
+    const lo = b.min, hi = b.max, span = hi - lo;
+    const pos = v => ((v - lo) / span * 100);
+    return `<div class="e3-forest">
+      ${b.items.map(i => `<div class="e3-fr">
+        <span class="e3-fr-lab">${esc(i.label)}</span>
+        <span class="e3-fr-track">
+          <span class="e3-fr-base" style="left:${pos(base).toFixed(1)}%"></span>
+          ${i.lo !== undefined ? `<span class="e3-fr-ci" style="left:${pos(i.lo).toFixed(1)}%;width:${(pos(i.hi) - pos(i.lo)).toFixed(1)}%"></span>` : ""}
+          <span class="e3-fr-dot" style="left:${pos(i.value).toFixed(1)}%"></span>
+        </span>
+        <span class="e3-fr-val">${esc(i.value > 0 && base === 0 ? "+" + i.value : i.value)}</span></div>`).join("")}
+      <p class="e3-fr-axis"><span>${esc(lo)}</span><span>基準 ${esc(base)}</span><span>${esc(hi)}</span></p>
+      <p class="e3-note">${esc(b.axis || (base === 0 ? "0より右は正の関連、左は負の関連です。" : "1をまたぐ場合、関連の向きははっきりしません。"))}</p>
+    </div>`;
+  };
+
+  /* 研究の流れを時間軸で示す（分かっている情報だけを置く） */
+  B.timeline = b => `<div class="e3-tl">${b.items.map(i => `<div class="e3-tl-item">
+      <span class="e3-tl-time">${esc(i.time)}</span><span class="e3-tl-dot"></span>
+      <span class="e3-tl-body"><b>${esc(i.label)}</b>${i.sub ? `<i>${esc(i.sub)}</i>` : ""}</span></div>`).join("")}</div>`;
+
+  /* 参加者の人数など、分かっている数値だけを大きく出す */
+  B.facts = b => `<div class="e3-facts">${b.items.map(i => `<div class="e3-fact">
+      <b>${esc(i.value)}</b><span>${esc(i.label)}</span></div>`).join("")}</div>`;
+
+  B.methods = b => methodsSvg(b.items);
+  B.tests = B.methods;
   B.point = b => `<p class="e3-point">${esc(b.text)}</p>`;
   B.text = b => `<p class="e3-text">${esc(b.text)}</p>`;
   B.zoom = b => `<div class="e3-zoom">${fig(b.art, b.mark, "")}</div>`;
