@@ -4,7 +4,7 @@
    図には根拠の種別（論文で確認／一般知識／研究者の仮説）を添える。 */
 (function () {
   const ED = {};
-  let ASSETS = null;
+  let ASSETS = null, SUBS = {};
 
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const asset = id => (ASSETS && ASSETS.byId[id]) || null;
@@ -12,9 +12,13 @@
 
   ED.load = async function () {
     if (ASSETS) return;
-    const j = await (await fetch("data/sci_assets.json")).json();
+    const [j, sub] = await Promise.all([
+      (await fetch("data/sci_assets.json")).json(),
+      fetch("data/substances.json").then(r => r.ok ? r.json() : {}).catch(() => ({})),
+    ]);
     ASSETS = { byId: {} };
     (j.assets || []).forEach(a => { ASSETS.byId[a.id] = a; });
+    SUBS = sub || {};
   };
 
   /* 根拠（情報の出どころ）と表現形式（どう描いたか）は別々に持つ。
@@ -164,6 +168,34 @@
   METHOD["cross-sectional"] = ["横断研究", `${personS(14, 20, "#8c9aa6")}${personS(30, 20, "#8c9aa6")}${personS(46, 20, "#8c9aa6")}<line x1="8" y1="34" x2="52" y2="34" stroke="#c0b7b2" stroke-width="1.1"/><text x="30" y="44" text-anchor="middle" font-size="4.6" fill="#6b5a5f">ある一時点をまとめて見る</text>`];
   METHOD["review"] = ["複数の研究をまとめる", `<rect x="10" y="14" width="12" height="16" rx="1.6" fill="#f4f1ec" stroke="#cfc5bb" stroke-width="1"/><rect x="24" y="14" width="12" height="16" rx="1.6" fill="#f4f1ec" stroke="#cfc5bb" stroke-width="1"/><rect x="38" y="14" width="12" height="16" rx="1.6" fill="#f4f1ec" stroke="#cfc5bb" stroke-width="1"/><path d="M30 34 v5" stroke="#c0b7b2" stroke-width="1.1"/><text x="30" y="46" text-anchor="middle" font-size="4.6" fill="#6b5a5f">研究を集めて整理する</text>`];
 
+  /* 身近な製品のアイコン。「この物質は何に入っているか」を示すための共通ライブラリ。
+     どの物質にも同じ形式で付けられるよう、物質ごとに描き分けない。 */
+  const DAILY = {
+    "foam-tray": ["発泡スチロールの食品トレー", '<rect x="8" y="18" width="44" height="18" rx="3" fill="#f3f1ec" stroke="#c9c2b8" stroke-width="1.4"/><rect x="12" y="21" width="36" height="12" rx="2" fill="#fbfaf8"/><path d="M14 27 h32" stroke="#e2ded6" stroke-width="1"/>'],
+    "cup-lid": ["使い捨てカップのふた", '<path d="M20 38 l2 -14 h16 l2 14z" fill="#f7f5f1" stroke="#c9c2b8" stroke-width="1.2"/><path d="M15 24 q15 -12 30 0z" fill="#fbfaf8" stroke="#c9c2b8" stroke-width="1.3"/><ellipse cx="30" cy="24" rx="15" ry="2.6" fill="#e8e4dd" stroke="#c9c2b8" stroke-width="1.2"/><rect x="33" y="14" width="4" height="5" rx="1" fill="#c9c2b8"/>'],
+    "cushioning": ["緩衝材・梱包材", '<rect x="10" y="16" width="40" height="22" rx="3" fill="#f3f1ec" stroke="#c9c2b8" stroke-width="1.3"/><circle cx="19" cy="23" r="3.2" fill="#fff" stroke="#d8d2c8" stroke-width="1"/><circle cx="30" cy="23" r="3.2" fill="#fff" stroke="#d8d2c8" stroke-width="1"/><circle cx="41" cy="23" r="3.2" fill="#fff" stroke="#d8d2c8" stroke-width="1"/><circle cx="24" cy="31" r="3.2" fill="#fff" stroke="#d8d2c8" stroke-width="1"/><circle cx="35" cy="31" r="3.2" fill="#fff" stroke="#d8d2c8" stroke-width="1"/>'],
+    "instant-noodle": ["カップ麺などの容器", '<path d="M16 18 l4 20 h20 l4 -20z" fill="#f3f1ec" stroke="#c9c2b8" stroke-width="1.3"/><rect x="14" y="14" width="32" height="5" rx="2" fill="#e8e4dd" stroke="#c9c2b8" stroke-width="1.2"/>'],
+    "receipt": ["レシートの感熱紙", '<path d="M20 12 h20 v26 l-4 -2 l-4 2 l-4 -2 l-4 2 l-4 -2z" fill="#fbfaf8" stroke="#c9c2b8" stroke-width="1.3"/><path d="M24 19 h12 M24 24 h12 M24 29 h8" stroke="#d8d2c8" stroke-width="1.2"/>'],
+    "can-lining": ["缶詰・缶飲料の内側", '<rect x="20" y="14" width="20" height="24" rx="3" fill="#eceae4" stroke="#c9c2b8" stroke-width="1.3"/><ellipse cx="30" cy="14" rx="10" ry="3" fill="#f6f4ef" stroke="#c9c2b8" stroke-width="1.2"/><path d="M24 20 v12" stroke="#d9a04a" stroke-width="1.6"/>'],
+    "poly-bottle": ["かたい透明なプラスチック容器", '<path d="M26 12 h8 v4 q6 3 6 9 v11 q0 2 -2 2 h-16 q-2 0 -2 -2 v-11 q0 -6 6 -9z" fill="#eef4f7" stroke="#b9ccd6" stroke-width="1.3"/><rect x="26" y="9" width="8" height="4" rx="1" fill="#d7e3ea"/>'],
+    "food-wrap": ["食品の包装・ラップ", '<rect x="12" y="18" width="36" height="18" rx="4" fill="#eef4f7" stroke="#b9ccd6" stroke-width="1.3"/><path d="M12 24 q9 -4 18 0 q9 4 18 0" fill="none" stroke="#cfe0e8" stroke-width="1.4"/>'],
+    "floor": ["ビニールの床材", '<rect x="9" y="20" width="42" height="16" rx="2" fill="#f1ece6" stroke="#c9c2b8" stroke-width="1.3"/><path d="M23 20 v16 M37 20 v16 M9 28 h42" stroke="#ddd5cb" stroke-width="1.1"/>'],
+    "cosmetics": ["化粧品・香料入りの製品", '<rect x="22" y="18" width="16" height="20" rx="3" fill="#f5eef0" stroke="#d8c3ca" stroke-width="1.3"/><rect x="27" y="12" width="6" height="6" rx="1.4" fill="#d8c3ca"/><path d="M26 25 h8" stroke="#d8c3ca" stroke-width="1.2"/>'],
+    "old-paint": ["古い塗料", '<rect x="18" y="20" width="24" height="18" rx="2" fill="#eceae4" stroke="#c9c2b8" stroke-width="1.3"/><path d="M18 20 q12 -8 24 0" fill="none" stroke="#c9c2b8" stroke-width="1.3"/><rect x="20" y="26" width="20" height="10" fill="#c2697f" opacity=".45"/>'],
+    "old-pipe": ["古い水道管", '<path d="M10 22 h18 v10 h-18z" fill="#e4e2dd" stroke="#bdb6ac" stroke-width="1.3"/><path d="M28 18 h10 v18 h-10z" fill="#edebe6" stroke="#bdb6ac" stroke-width="1.3"/><path d="M38 22 h12 v10 h-12z" fill="#e4e2dd" stroke="#bdb6ac" stroke-width="1.3"/>'],
+    "soil-dust": ["土やほこり", '<path d="M8 34 q10 -8 22 -2 q12 6 22 -2 v8 h-44z" fill="#e6ddd1" stroke="#cbbfae" stroke-width="1.2"/><circle cx="20" cy="22" r="2" fill="#cbbfae"/><circle cx="33" cy="18" r="1.6" fill="#cbbfae"/><circle cx="42" cy="24" r="1.8" fill="#cbbfae"/>'],
+    "sweets": ["菓子・清涼飲料", '<rect x="14" y="20" width="14" height="18" rx="2" fill="#f6efdc" stroke="#d9c89a" stroke-width="1.3"/><path d="M34 20 h12 l-2 18 h-8z" fill="#f6efdc" stroke="#d9c89a" stroke-width="1.3"/><path d="M16 26 h10 M36 26 h8" stroke="#d9a04a" stroke-width="1.4"/>'],
+    "pickles": ["漬物・たくあんなど", '<ellipse cx="30" cy="27" rx="16" ry="11" fill="#f6efdc" stroke="#d9c89a" stroke-width="1.3"/><path d="M22 27 h16" stroke="#d9a04a" stroke-width="1.4"/>'],
+    "nonstick-pan": ["フッ素加工の調理器具", '<ellipse cx="26" cy="27" rx="14" ry="8" fill="#e9e6e0" stroke="#bdb6ac" stroke-width="1.3"/><ellipse cx="26" cy="26" rx="10" ry="5" fill="#cfcbc3"/><path d="M40 27 h12" stroke="#bdb6ac" stroke-width="2.4"/>'],
+    "waterproof": ["防水・撥水加工の衣類", '<path d="M22 14 l-9 5 l3 6 l3 -1.5 v14 h22 v-14 l3 1.5 l3 -6 l-9 -5z" fill="#eef4f7" stroke="#b9ccd6" stroke-width="1.3"/><circle cx="26" cy="22" r="1.6" fill="#b9ccd6"/><circle cx="33" cy="26" r="1.6" fill="#b9ccd6"/>'],
+    "grease-paper": ["耐油紙・食品の包み紙", '<path d="M12 32 l12 -18 h24 l-12 18z" fill="#f6f2e9" stroke="#cfc5b4" stroke-width="1.3"/><path d="M12 32 h24 l12 -18" fill="none" stroke="#cfc5b4" stroke-width="1.2"/>'],
+    "tap-water": ["飲み水", '<path d="M14 18 h12 v4 h-6 v6 h10" fill="none" stroke="#b9ccd6" stroke-width="2.2"/><path d="M30 30 q5 6 0 9 q-5 -3 0 -9z" fill="#cfe0e8"/><rect x="34" y="30" width="12" height="9" rx="2" fill="#eef4f7" stroke="#b9ccd6" stroke-width="1.2"/>'],
+  };
+  function dailySvg(key) {
+    const d = DAILY[key];
+    return d ? `<svg viewBox="0 0 60 50" role="img" aria-label="${esc(d[0])}">${d[1]}</svg>` : "";
+  }
+
   function methodsSvg(keys) {
     return `<div class="e3-tests${keys.length === 1 ? " e3-tests-1" : ""}">${keys.map(k => {
       const m = METHOD[k]; if (!m) return "";
@@ -178,9 +210,20 @@
 
   const B = {};
 
-  B.glossary = b => `<ul class="e3-what">${b.items.map(w => `<li>
-      ${w.art ? fig(w.art, w.mark, w.mark || DRAW[w.art] ? "e3-art-md" : "e3-art-sm") : ""}
-      <div><b>${esc(w.term)}</b><p>${esc(w.text)}</p></div></li>`).join("")}</ul>`;
+  B.glossary = b => `<ul class="e3-what">${b.items.map(w => {
+      const d = w.sub && SUBS[w.sub] ? SUBS[w.sub] : null;
+      const term = w.term || (d && d.name) || "";
+      const text = w.text || (d && d.def) || "";
+      const items = w.where || (d && d.items) || null;
+      const dnote = w.wherenote || (d && d.note) || "";
+      const art = w.art ? fig(w.art, w.mark, w.mark || DRAW[w.art] ? "e3-art-md" : "e3-art-sm") : "";
+      const where = items && items.length ? `<details class="e3-where"><summary>どこに入っている？</summary>
+          <div class="e3-where-grid">${items.map(i => `<div class="e3-where-item">${dailySvg(i.icon)}
+            <b>${esc(i.label)}</b>${i.where ? `<span>${esc(i.where)}</span>` : ""}</div>`).join("")}</div>
+          ${dnote ? `<p class="e3-note">${esc(dnote)}</p>` : ""}</details>` : "";
+      return `<li class="${art ? "" : "e3-what-noart"}">${art}
+        <div><b>${esc(term)}</b><p>${esc(text)}</p>${where}</div></li>`;
+    }).join("")}</ul>`;
 
   B.design = b => {
     const groups = (b.groups || []).map(g => `<div class="e3-group e3-t-${esc(g.tint || "slate")}">
