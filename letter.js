@@ -11,6 +11,20 @@
   const THEMES = { lavender: "ラベンダー", mint: "ミント", rose: "ローズ", sun: "サンライト" };
   const STUDY = { "人": "人で調べた研究", "動物": "動物で調べた研究", "試験管": "細胞・試験管で調べた研究", "まとめ": "研究をまとめた論文" };
   const MAX = 6;
+  const CAT_COLOR = {
+    "菌・ウイルス":"#2e8b57","子ども・妊娠":"#c47a1e","肝臓・腎臓":"#8a5a3a","からだ全般":"#3c7a6a",
+    "おなか":"#9a8222","ホルモン":"#7a52a8","肌":"#c47a3c","脳・記憶":"#4a5ab2","心臓・血管":"#b83a4a",
+    "がん細胞":"#7a5a9a","免疫・炎症":"#c8820f","呼吸":"#2a7ab2","安全性":"#4a7a5a","こころ・気分":"#c25278",
+    "女性のからだ":"#b04a7a","ねむり":"#5a4ab2","痛み":"#c24438"
+  };
+  const mixW = (h, t) => "#" + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * (1 - t) + 255 * t).toString(16).padStart(2, "0")).join("");
+  // 1本目の研究のカテゴリの色で、見出し・ボタン・背景の色が決まる
+  const applyColor = ids => {
+    const e = ids.map(id => ALL.get(id)).find(Boolean);
+    const c = (e && CAT_COLOR[e.category]) || "#8f6fd6";
+    const b = document.body.style;
+    b.setProperty("--ac", c); b.setProperty("--ac2", mixW(c, .45)); b.setProperty("--soft", mixW(c, .92));
+  };
 
   // ---- この端末の保存（下書き・作ったおすそ分け）。使えない環境でも止まらないように ----
   const store = {
@@ -91,7 +105,7 @@
     let L;
     try { L = await api("GET", "?id=" + encodeURIComponent(id)); }
     catch (e) { app.innerHTML = `<div class="lt-box lt-center"><h1 class="lt-title">おすそ分けが見つかりません</h1><p>${esc(e.message)}</p><a class="lt-btn" href="index.html">ライブラリを見る</a></div>`; return; }
-    document.body.dataset.theme = L.theme;
+    applyColor(L.cards);
     document.title = `${L.from ? L.from + "さんから" : ""}研究のおすそ分けが届きました`;
     const own = mine().find(m => m.id === id);
     app.innerHTML = viewHTML(L) + (own ? `<div class="lt-owner">あなたが作ったおすそ分けです <a href="${esc(editUrl(own.id, own.key))}">編集する</a></div>` : "");
@@ -106,7 +120,7 @@
     return `<div class="lt-box">
       <p class="lt-mast small">RESEARCH LETTER</p>
       <h1 class="lt-title">${editing ? "おすそ分けを直す" : "研究をおすそ分けする"}</h1>
-      <p class="lt-lead">選んだ研究を、小さな科学誌にまとめて届けます。ログインは不要です。</p>
+      <p class="lt-lead">選んだ研究を、小さな科学誌にまとめて届けます。色は1本目の研究のテーマに合わせて自動で決まります。ログインは不要です。</p>
 
       <section class="lt-sec"><h2>1．届ける研究（${chosen.length}／${MAX}本）</h2>
         ${chosen.length ? `<ol class="lt-pick">${chosen.map((e, i) => `<li>
@@ -122,9 +136,6 @@
         <label class="lt-lab">あなたの名前（「○○さんから」と表示。なくてもOK）<input class="lt-in" id="ltFrom" maxlength="30" placeholder="例：エリザベス" value="${esc(D.from)}"></label>
       </section>
 
-      <section class="lt-sec"><h2>3．色</h2>
-        <div class="lt-themes">${Object.entries(THEMES).map(([k, v]) => `<button class="lt-theme ${D.theme === k ? "on" : ""}" data-theme="${k}"><i></i>${v}</button>`).join("")}</div>
-      </section>
 
       <div class="lt-actions">
         <button class="lt-btn ghost" id="ltPreview" ${chosen.length ? "" : "disabled"}>プレビュー</button>
@@ -153,7 +164,7 @@
   }
 
   function renderEditor() {
-    document.body.dataset.theme = D.theme;
+    applyColor(D.cards);
     app.innerHTML = editorHTML();
     bindEditor();
   }
@@ -163,7 +174,6 @@
     app.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { sync(); D.cards = D.cards.filter(x => x !== b.dataset.rm); renderEditor(); });
     app.querySelectorAll("[data-up]").forEach(b => b.onclick = () => { sync(); const i = +b.dataset.up; [D.cards[i - 1], D.cards[i]] = [D.cards[i], D.cards[i - 1]]; renderEditor(); });
     app.querySelectorAll("[data-down]").forEach(b => b.onclick = () => { sync(); const i = +b.dataset.down; [D.cards[i + 1], D.cards[i]] = [D.cards[i], D.cards[i + 1]]; renderEditor(); });
-    app.querySelectorAll(".lt-theme").forEach(b => b.onclick = () => { D.theme = b.dataset.theme; re(); });
     app.querySelectorAll("#ltFrom,.note").forEach(i => i.addEventListener("input", () => sync()));
     app.querySelectorAll("[data-share]").forEach(b => b.onclick = () => { const m = mine().find(x => x.id === b.dataset.share); if (m) showShare(m); });
     const q = $("#ltQ");
