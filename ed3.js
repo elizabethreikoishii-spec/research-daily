@@ -17,9 +17,21 @@
     (j.assets || []).forEach(a => { ASSETS.byId[a.id] = a; });
   };
 
-  /* 根拠の種別。図が「論文の結果」なのか「説明のための模式図」なのかを混同させない */
-  const BASIS = { result: "論文で確認された結果", general: "説明のための模式図（実際の組織像や測定値ではありません）", hypo: "研究者が提案している仮説" };
-  const basis = b => b ? `<p class="e3-basis e3-basis-${esc(b)}">${esc(BASIS[b] || b)}</p>` : "";
+  /* 根拠（情報の出どころ）と表現形式（どう描いたか）は別々に持つ。
+     画面には、読者が誤解しないために必要なひと言だけを出す。 */
+  const CAPTION = {
+    "result|schema": "論文で報告された所見を模式図で表したもの。実際の組織像ではありません。",
+    "result|method": "論文に記載された実験手順の概念図。",
+    "general|schema": "説明のための模式図。実際の組織像や測定値ではありません。",
+    "general|structure": "構造を説明するための図。実際の組織像ではありません。",
+    "general|method": "実験の種類を説明する概念図。実際の装置や記録の再現ではありません。",
+    "hypo|schema": "研究者が提案しているしくみ。確かめられた因果ではありません。",
+  };
+  const basis = b => {
+    const key = (b.basis || "") + "|" + (b.form || "");
+    const c = CAPTION[key] || (b.basis === "hypo" ? CAPTION["hypo|schema"] : "");
+    return c ? `<p class="e3-basis e3-basis-${esc(b.basis)}">${esc(c)}</p>` : "";
+  };
   const note = n => n ? `<p class="e3-note">${esc(n)}</p>` : "";
 
   function art(id, mark, cls) {
@@ -32,49 +44,58 @@
 
   /* ── 自前の図 ───────────────────────── */
 
-  /* 小脳の中を拡大して、プルキンエ細胞層と「細胞密度」の意味を見せる模式図 */
-  function cerebellumZoom() {
-    const layer = (x, n, seed) => {
-      let cells = "";
-      for (let i = 0; i < n; i++) {
-        const cx = x + 6 + (i + 0.5) * (76 / n) * 0.92 + ((i * seed) % 3) - 1;
-        cells += `<circle cx="${cx.toFixed(1)}" cy="46" r="3.6" fill="#fff" stroke="#b05f76" stroke-width="1.5"/>
-          <path d="M${cx.toFixed(1)} 42.4 v-7" stroke="#b05f76" stroke-width="1.1" fill="none"/>`;
-      }
-      return cells;
-    };
-    const panel = (x, n, seed, cap) => `
-      <rect x="${x}" y="24" width="88" height="40" rx="4" fill="#fbf6f7" stroke="#e3cdd3" stroke-width="1.2"/>
-      <rect x="${x}" y="24" width="88" height="14" fill="#f6edef"/>
-      <rect x="${x}" y="52" width="88" height="12" fill="#f3e9ea"/>
-      <text x="${x + 4}" y="33" font-size="4.4" fill="#9b7e86">分子層</text>
-      <text x="${x + 4}" y="61" font-size="4.4" fill="#9b7e86">顆粒層</text>
-      ${layer(x, n, seed)}
-      <text x="${x + 44}" y="74" text-anchor="middle" font-size="5" fill="#5f5450">${cap}</text>`;
-    return `<svg class="e3-draw" viewBox="0 0 200 86" role="img" aria-label="小脳のプルキンエ細胞層の模式図">
-      <text x="100" y="12" text-anchor="middle" font-size="5.8" fill="#5f5450">小脳の皮質を拡大した模式図（プルキンエ細胞層）</text>
-      <text x="100" y="20" text-anchor="middle" font-size="4.4" fill="#9b7e86">中央の一列がプルキンエ細胞の層。同じ面積あたりの細胞の数が「細胞密度」</text>
-      ${panel(6, 8, 2, "密度が高いとき")}
-      ${panel(106, 5, 5, "密度が低いとき")}
+  /* 小脳の皮質の3層構造。密度の話は混ぜない（細胞が減ったように見せない） */
+  function cerebellumLayers() {
+    let cells = "";
+    for (let i = 0; i < 9; i++) {
+      const cx = 16 + i * 18.5;
+      cells += `<circle cx="${cx}" cy="46" r="4" fill="#fff" stroke="#b05f76" stroke-width="1.6"/>
+        <path d="M${cx} 42 v-9 M${cx} 50 v7" stroke="#b05f76" stroke-width="1.1" fill="none"/>`;
+    }
+    return `<svg class="e3-draw" viewBox="0 0 184 76" role="img" aria-label="小脳の皮質の層の模式図">
+      <rect x="6" y="20" width="172" height="44" rx="4" fill="#fbf6f7" stroke="#e3cdd3" stroke-width="1.2"/>
+      <rect x="6" y="20" width="172" height="16" fill="#f6edef"/>
+      <rect x="6" y="54" width="172" height="10" fill="#f3e9ea"/>
+      <text x="10" y="30" font-size="5" fill="#9b7e86">分子層</text>
+      <text x="10" y="61" font-size="5" fill="#9b7e86">顆粒層</text>
+      <text x="92" y="14" text-anchor="middle" font-size="5.6" fill="#5f5450">小脳の皮質は層になっていて、中央の一列がプルキンエ細胞</text>
+      ${cells}
+      <line x1="178" y1="40" x2="186" y2="40" stroke="none"/>
     </svg>`;
   }
 
-  /* 卵巣の断面。正常な卵胞・閉鎖した卵胞・のう胞を描き分ける模式図 */
-  function ovaryZoom() {
-    const f = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#c98fa0" stroke-width="1.2"/>
-      <circle cx="${x}" cy="${y}" r="${(r * 0.4).toFixed(1)}" fill="#c98fa0"/>`;
-    const atretic = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#f0e2e5" stroke="#b58795" stroke-width="1.2" stroke-dasharray="2.4 2"/>
-      <path d="M${x - r * 0.45} ${y - r * 0.45} l${r * 0.9} ${r * 0.9} M${x + r * 0.45} ${y - r * 0.45} l${-r * 0.9} ${r * 0.9}" stroke="#b58795" stroke-width="1.1"/>`;
-    const cyst = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#e7eef2" stroke="#8aa5b4" stroke-width="1.4"/>`;
-    return `<svg class="e3-draw" viewBox="0 0 160 104" role="img" aria-label="卵巣の断面の模式図">
-      <ellipse cx="80" cy="48" rx="62" ry="38" fill="#f6eaec" stroke="#d9b9c0" stroke-width="1.5"/>
-      ${f(45, 34, 8)}${f(62, 58, 7)}${atretic(96, 33, 8)}${atretic(72, 30, 6.5)}${cyst(108, 60, 11)}${f(38, 58, 6)}
-      <g font-size="4.8" fill="#6b5a5f">
-        <line x1="45" y1="24" x2="40" y2="14" stroke="#c0a7ad" stroke-width="0.9"/><text x="38" y="11" text-anchor="middle">育っている卵胞</text>
-        <line x1="96" y1="23" x2="104" y2="13" stroke="#c0a7ad" stroke-width="0.9"/><text x="118" y="10" text-anchor="middle">閉鎖した卵胞</text>
-        <line x1="119" y1="60" x2="134" y2="72" stroke="#c0a7ad" stroke-width="0.9"/><text x="134" y="82" text-anchor="middle">のう胞</text>
-      </g>
-      <text x="80" y="100" text-anchor="middle" font-size="5" fill="#5f5450">卵巣の断面（模式図）</text>
+  /* 「細胞密度」という言葉の意味だけを説明する一般的な図（小脳とは切り離す） */
+  function cellDensity() {
+    const box = (x, cols, rows, cap) => {
+      let d = "";
+      for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
+        d += `<circle cx="${(x + 8 + i * (56 / cols)).toFixed(1)}" cy="${(16 + 6 + j * (40 / rows)).toFixed(1)}" r="2.6" fill="#8e9bab"/>`;
+      }
+      return `<rect x="${x}" y="16" width="72" height="48" rx="3" fill="#f4f6f8" stroke="#ccd5dd" stroke-width="1.2"/>${d}
+        <text x="${x + 36}" y="72" text-anchor="middle" font-size="5.4" fill="#5f5450">${cap}</text>`;
+    };
+    return `<svg class="e3-draw" viewBox="0 0 168 78" role="img" aria-label="細胞密度の意味を説明する図">
+      <text x="84" y="10" text-anchor="middle" font-size="5.6" fill="#5f5450">「細胞密度」＝同じ面積の中にある細胞の数</text>
+      ${box(6, 5, 4, "密度が高い")}${box(90, 3, 3, "密度が低い")}
+    </svg>`;
+  }
+
+  /* 卵巣の中で卵胞が育つ段階を示す構造図。閉鎖は正常にも起きるので「異常」とは描かない */
+  function ovaryStages() {
+    const f = (x, y, r, layers, cap) => {
+      let g = `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#c98fa0" stroke-width="1.3"/>`;
+      for (let i = 1; i < layers; i++) g += `<circle cx="${x}" cy="${y}" r="${(r - i * 2.2).toFixed(1)}" fill="none" stroke="#e0b8c2" stroke-width="0.9"/>`;
+      g += `<circle cx="${x}" cy="${y}" r="${(r * 0.32).toFixed(1)}" fill="#c98fa0"/>`;
+      return g + `<text x="${x}" y="${y + r + 8}" text-anchor="middle" font-size="5" fill="#6b5a5f">${cap}</text>`;
+    };
+    return `<svg class="e3-draw" viewBox="0 0 184 72" role="img" aria-label="卵胞が育つ段階の模式図">
+      <text x="92" y="10" text-anchor="middle" font-size="5.6" fill="#5f5450">卵巣の中で、卵胞はこの順に育つ</text>
+      ${f(24, 34, 7, 1, "原始卵胞")}${f(66, 34, 10, 2, "一次卵胞")}${f(112, 34, 13, 3, "二次卵胞")}
+      <g><circle cx="158" cy="34" r="16" fill="#fff" stroke="#c98fa0" stroke-width="1.3"/>
+        <circle cx="158" cy="34" r="11" fill="#eef4f7" stroke="#b9ccd6" stroke-width="1"/>
+        <circle cx="152" cy="30" r="4" fill="#c98fa0"/>
+        <text x="158" y="58" text-anchor="middle" font-size="5" fill="#6b5a5f">成熟卵胞</text></g>
+      <text x="92" y="69" text-anchor="middle" font-size="4.6" fill="#9b8e92">途中で育つのをやめる卵胞（閉鎖卵胞）は、健康な卵巣にも一定数あります</text>
     </svg>`;
   }
 
@@ -92,7 +113,7 @@
     }).join("")}</div>`;
   }
 
-  const DRAW = { "cerebellum-zoom": cerebellumZoom, "ovary-zoom": ovaryZoom };
+  const DRAW = { "cerebellum-layers": cerebellumLayers, "cell-density": cellDensity, "ovary-stages": ovaryStages };
   function fig(id, mark, cls) { return DRAW[id] ? `<span class="e3-art ${cls || ""}">${DRAW[id]()}</span>` : art(id, mark, cls); }
 
   /* ── ブロック ───────────────────────── */
@@ -128,9 +149,17 @@
         <div class="e3-sex"><b>メス</b><p>${esc(b.female)}</p></div>
       </div></div>`;
 
-  B.table = b => `<table class="e3-tbl"><thead><tr><th></th>${b.cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead>
+  const CELL = {
+    "低下": "dn", "減少": "dn", "増加": "up", "上昇": "up", "あり": "up",
+    "有意差なし": "nc", "変化なし": "nc", "—": "na", "記載なし": "na", "測定なし": "na",
+  };
+  B.table = b => {
+    const hasNA = b.rows.some(r => r.cells.some(c => c === "—" || c === "記載なし"));
+    return `<table class="e3-tbl"><thead><tr><th></th>${b.cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead>
       <tbody>${b.rows.map(r => `<tr><th>${esc(r.head)}</th>${r.cells.map(c =>
-        `<td class="${/低下|減/.test(c) ? "e3-dn" : /増加|上昇/.test(c) ? "e3-up" : "e3-nc"}">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+        `<td class="e3-${CELL[c] || "nc"}">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>
+      ${hasNA ? `<p class="e3-legend">「—」は、参照した論文情報に記載がない項目です。「変化がなかった」という意味ではありません。</p>` : ""}`;
+  };
 
   B.changes = b => `<div class="e3-chg">${b.art ? fig(b.art, null, "e3-art-md") : ""}
       <ul>${b.items.map(i => `<li class="${i.dir === "up" ? "e3-up" : "e3-dn"}">
@@ -149,7 +178,7 @@
   function block(b) {
     const body = (B[b.kind] || (() => ""))(b);
     if (!body) return "";
-    return `<div class="e3-blk">${b.h ? `<h4 class="e3-bh">${esc(b.h)}</h4>` : ""}${body}${basis(b.basis)}${note(b.note)}</div>`;
+    return `<div class="e3-blk">${b.h ? `<h4 class="e3-bh">${esc(b.h)}</h4>` : ""}${body}${basis(b)}${note(b.note)}</div>`;
   }
 
   function section(s) {
