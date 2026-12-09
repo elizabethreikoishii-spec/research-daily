@@ -158,7 +158,7 @@
     "avoid": ["いやな経験を避ける学習", tank(`<rect x="38" y="12" width="14" height="30" fill="#f3e3e6"/>${fishR(14, 27)}<path d="M34 20 l-5 7 h4 l-4 7" stroke="#c2697f" stroke-width="1.3" fill="none"/>`)],
   };
   /* ランダム化比較試験は人を描くので別に組み立てる */
-  METHOD["rct"] = ["くじ引きで群に分ける", `${personS(14, 16, "#b58795")}${personS(14, 32, "#8c9aa6")}<path d="M24 24 h8 M30 18 h8 M30 30 h8" stroke="#c0b7b2" stroke-width="1.1" fill="none"/>${personS(46, 16, "#b58795")}${personS(46, 32, "#8c9aa6")}<text x="30" y="47" text-anchor="middle" font-size="4.6" fill="#6b5a5f">偶然で群を決める</text>`];
+  METHOD["rct"] = ["ランダム化（無作為な群分け）", `${personS(14, 16, "#b58795")}${personS(14, 32, "#8c9aa6")}<path d="M24 24 h8 M30 18 h8 M30 30 h8" stroke="#c0b7b2" stroke-width="1.1" fill="none"/>${personS(46, 16, "#b58795")}${personS(46, 32, "#8c9aa6")}<text x="30" y="47" text-anchor="middle" font-size="4.4" fill="#6b5a5f">偶然で群を決め、もとの違いを散らす</text>`];
   METHOD["cohort"] = ["コホート研究", `${personS(14, 20, "#8c9aa6")}<path d="M24 24 h26" stroke="#c0b7b2" stroke-width="1.1"/><path d="M46 20 l5 4 l-5 4" fill="none" stroke="#c0b7b2" stroke-width="1.1"/><text x="32" y="40" text-anchor="middle" font-size="4.6" fill="#6b5a5f">先に集めて、あとを追う</text>`];
   METHOD["case-control"] = ["症例対照研究", `${personS(16, 18, "#b58795")}${personS(44, 18, "#8c9aa6")}<path d="M30 34 v-8" stroke="#c0b7b2" stroke-width="1.1"/><text x="30" y="43" text-anchor="middle" font-size="4.6" fill="#6b5a5f">病気の人とそうでない人を、あとから比べる</text>`];
   METHOD["cross-sectional"] = ["横断研究", `${personS(14, 20, "#8c9aa6")}${personS(30, 20, "#8c9aa6")}${personS(46, 20, "#8c9aa6")}<line x1="8" y1="34" x2="52" y2="34" stroke="#c0b7b2" stroke-width="1.1"/><text x="30" y="44" text-anchor="middle" font-size="4.6" fill="#6b5a5f">ある一時点をまとめて見る</text>`];
