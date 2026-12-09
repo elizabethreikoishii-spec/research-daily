@@ -38,7 +38,7 @@ ITEMS = [
     (S.format("Human_physiology", "liver"), "liver", "肝臓", ["かんぞう", "肝"], "body", ["臓器", "代謝", "解毒", "脂肪肝"], "右上腹部にある最大の臓器。前から見た形（右葉が大きい）", "liver", None),
     (S.format("Human_physiology", "cirrhosis"), "liver-cirrhosis", "肝硬変の肝臓", ["線維化した肝臓"], "body", ["臓器", "肝臓", "病気"], "表面がでこぼこに硬くなった肝臓", None, None),
     (S.format("Human_physiology", "kidney-1"), "kidney", "腎臓", ["じんぞう"], "body", ["臓器", "尿", "ろ過"], "そら豆形の臓器。くぼみから尿管が出る", "kidney", {"cortex": [22, 30], "glomerulus": [28, 18], "medulla": [44, 44], "tubule": [34, 62], "hilum": [80, 52], "ureter": [88, 72]}),
-    (S.format("Human_physiology", "brain-2"), "brain", "脳", ["大脳", "脳の横から見た図"], "body", ["臓器", "神経", "行動", "記憶"], "大脳を横から見た図。しわ（脳回）と小脳", "brain", {"frontal": [16, 36], "prefrontal": [10, 42], "cortex": [40, 18], "temporal": [44, 52], "hippocampus": [56, 48], "cerebellum": [50, 66], "brainstem": [55, 84]}),
+    (S.format("Human_physiology", "brain-2"), "brain", "脳", ["大脳", "脳の横から見た図"], "body", ["臓器", "神経", "行動", "記憶"], "大脳を横から見た図。しわ（脳回）と小脳", "brain", {"frontal": [16, 36], "prefrontal": [10, 42], "cortex": [40, 18], "temporal": [44, 52], "hippocampus": [50, 47], "cerebellum": [31, 71], "brainstem": [47, 86]}),
     (S.format("Human_physiology", "brain-1"), "brain-gray", "脳（灰色）", ["脳"], "body", ["臓器", "神経"], "大脳を横から見た図（色を抑えた版）", None, None),
     (S.format("Human_physiology", "olfactory-bulb"), "olfactory-bulb", "嗅球と嗅上皮", ["においを感じる場所", "嗅覚"], "body", ["香り", "嗅覚", "神経", "拡大図"], "鼻の奥の嗅上皮から嗅球へ神経がつながる断面", None, None),
     (S.format("Human_physiology", "nasal-cavity"), "nasal-cavity", "鼻腔", ["鼻の中"], "body", ["香り", "吸入", "呼吸"], "鼻の中の空間を横から見た断面", None, None),

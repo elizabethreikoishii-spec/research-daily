@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>図解の比較（試作） | Daily Research</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ed3.css">
+<style>
+  body { background:#f4f1ee; margin:0; font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif; }
+  .cmp-top { padding:14px 14px 10px; background:#fff; border-bottom:1px solid #e6ded9; }
+  .cmp-top h1 { font-size:15px; margin:0 0 4px; }
+  .cmp-top p { font-size:12px; color:#6d635f; margin:0 0 10px; line-height:1.6; }
+  .cmp-tabs { display:flex; gap:6px; flex-wrap:wrap; }
+  .cmp-tabs button { font-size:12px; padding:6px 10px; border:1px solid #e0d7d1; border-radius:999px;
+    background:#fff; color:#2e2a28; cursor:pointer; }
+  .cmp-tabs button[aria-pressed="true"] { background:#2e2a28; color:#fff; border-color:#2e2a28; }
+  .cmp-wrap { display:flex; gap:14px; padding:14px; align-items:flex-start; overflow-x:auto; }
+  .cmp-col { flex:0 0 390px; max-width:390px; }
+  .cmp-lab { font-size:11.5px; font-weight:700; letter-spacing:.06em; color:#6d635f; margin:0 0 7px; padding-left:2px; }
+  .cmp-phone { width:390px; background:#fffdfb; border:1px solid #e0d7d1; border-radius:16px; overflow:hidden; }
+  .cmp-phone > div { padding:0; }
+  .cmp-old { padding:14px; }
+  @media (max-width:860px) { .cmp-wrap { display:block; } .cmp-col { max-width:100%; margin-bottom:18px; } .cmp-phone, .cmp-col { width:auto; flex:none; } }
+</style>
+</head>
+<body>
+<div class="cmp-top">
+  <h1>図解の比較（試作）</h1>
+  <p>左＝いまのサイトの図解／右＝編集者ロジックの試作。スマホ幅（390px）で表示しています。</p>
+  <div class="cmp-tabs" id="tabs"></div>
+</div>
+<div class="cmp-wrap">
+  <div class="cmp-col"><p class="cmp-lab">いまの表示</p><div class="cmp-phone"><div class="cmp-old" id="old"></div></div></div>
+  <div class="cmp-col"><p class="cmp-lab">試作（新しい構成）</p><div class="cmp-phone"><div id="new"></div></div></div>
+</div>
+<script src="illus.js"></script>
+<script src="visual.js"></script>
+<script src="ed3.js"></script>
+<script>
+(async () => {
+  const ids = ["28e7544983", "0ff679d6f4", "dce946de9a", "9bb4fb12b8"];
+  const v = Date.now().toString().slice(0, -5);
+  const [visual, assets, v3, seiyu, yugai] = await Promise.all([
+    fetch("data/visual.json?v=" + v).then(r => r.json()),
+    fetch("data/sci_assets.json?v=" + v).then(r => r.json()),
+    fetch("data/visual3.json?v=" + v).then(r => r.json()),
+    fetch("data/seiyu.json?v=" + v).then(r => r.json()).catch(() => []),
+    fetch("data/yugai.json?v=" + v).then(r => r.json()).catch(() => []),
+  ]);
+  if (window.VisualScience.setAssets) window.VisualScience.setAssets(assets);
+  await window.Ed3.load();
+  const arr = x => Array.isArray(x) ? x : (Array.isArray(x && x.entries) ? x.entries : []);
+  const all = [...arr(seiyu), ...arr(yugai)];
+  const tabs = document.getElementById("tabs");
+  const show = id => {
+    [...tabs.children].forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === id)));
+    const e = all.find(x => x.id === id) || { id };
+    document.getElementById("old").innerHTML = visual[id]
+      ? window.VisualScience.render(visual[id], { ...e, _kind: "yugai" }) : "（図解データなし）";
+    if (v3[id]) window.Ed3.render(document.getElementById("new"), v3[id]);
+    else document.getElementById("new").textContent = "（試作データなし）";
+    location.hash = id;
+  };
+  ids.forEach((id, i) => {
+    const e = all.find(x => x.id === id);
+    const b = document.createElement("button");
+    b.dataset.id = id;
+    b.textContent = (i + 1) + ". " + ((e && (e.title || e.name)) ? String(e.title || e.name).slice(0, 14) : id);
+    b.onclick = () => show(id);
+    tabs.appendChild(b);
+  });
+  show(ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : ids[0]);
+})();
+</script>
+</body>
+</html>
