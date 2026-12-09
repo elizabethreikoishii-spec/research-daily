@@ -40,7 +40,7 @@
 <script src="ed3.js"></script>
 <script>
 (async () => {
-  const ids = ["28e7544983", "0ff679d6f4", "dce946de9a", "9bb4fb12b8", "b1e0031e93", "85a7e09322", "7d847bf484", "a526dcd205", "5deb9c2869"];
+  const ids = ["28e7544983", "0ff679d6f4", "dce946de9a", "9bb4fb12b8", "b1e0031e93", "85a7e09322", "7d847bf484", "a526dcd205", "5deb9c2869", "4da3c2e98f", "47eab47e92", "bb91e133c7"];
   const v = Date.now().toString().slice(0, -5);
   const [visual, assets, v3, seiyu, yugai] = await Promise.all([
     fetch("data/visual.json?v=" + v).then(r => r.json()),
