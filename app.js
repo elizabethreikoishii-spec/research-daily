@@ -57,20 +57,33 @@
   let CONN = null;
   const kindOf = id => state.data.seiyu.some(x => x.id === id) ? "seiyu" : "yugai";
   const connHTML = id => {
-    const L = CONN && CONN.links[id]; if (!L || !L.length) return "";
-    const other = kindOf(id) === "seiyu" ? "yugai" : "seiyu";
-    const rows = L.map(l => {
-      const e = state.data[other].find(x => x.id === l.id); if (!e) return "";
-      const m = CONN.mechanisms[l.mech[0]] || {};
-      return `<button class="conn-item" data-conn="${e.id}" data-kind="${other}">
-        <img src="${e.image}" alt="" loading="lazy"><span class="conn-txt"><em>${esc(m.name || "")}</em><b>${esc(e.title || e.topic)}</b></span><i aria-hidden="true">›</i></button>`;
-    }).join("");
-    if (!rows) return "";
-    const mechs = [...new Set(L.map(l => l.mech[0]))].map(k => CONN.mechanisms[k]).filter(Boolean);
-    return `<div class="box conn"><h3>つながる研究<small>${other === "yugai" ? "身近な化学物質" : "エッセンシャルオイル"}の研究から</small></h3>
-      <p class="conn-lead">同じ体の仕組みを調べた研究です。${mechs.map(m => `<span title="${esc(m.desc)}">${esc(m.name)}</span>`).join("・")}</p>
-      <div class="conn-list">${rows}</div>
-      <p class="conn-note">同じ仕組みを調べた研究を並べたもので、精油が化学物質の影響を打ち消すといった関係を示すものではありません。</p></div>`;
+    if (!CONN) return "";
+    const me = kindOf(id), other = me === "seiyu" ? "yugai" : "seiyu";
+    const row = (eid, kind, label) => {
+      const e = state.data[kind].find(x => x.id === eid); if (!e) return "";
+      return `<button class="conn-item" data-conn="${e.id}" data-kind="${kind}">
+        <img src="${e.image}" alt="" loading="lazy"><span class="conn-txt"><em>${esc(label)}</em><b>${esc(e.title || e.topic)}</b></span><i aria-hidden="true">›</i></button>`;
+    };
+    let out = "";
+    // ① 同じ場面の研究（同じ側）
+    const S = CONN.similar && CONN.similar[id];
+    if (S && S.length) {
+      const rows = S.map(l => row(l.id, me, (CONN.settings[l.set[0]] || {}).name || "")).join("");
+      if (rows) out += `<div class="box conn"><h3>似たテーマの研究<small>${me === "seiyu" ? "エッセンシャルオイル" : "身近な化学物質"}の研究から</small></h3>
+        <p class="conn-lead">同じような場面を調べた研究です。良い結果のものも、そうでないものも並べています。</p>
+        <div class="conn-list">${rows}</div></div>`;
+    }
+    // ② 同じ体の仕組みを調べた、反対側の研究
+    const L = CONN.links[id];
+    if (L && L.length) {
+      const rows = L.map(l => row(l.id, other, (CONN.mechanisms[l.mech[0]] || {}).name || "")).join("");
+      const mechs = [...new Set(L.map(l => l.mech[0]))].map(k => CONN.mechanisms[k]).filter(Boolean);
+      if (rows) out += `<div class="box conn"><h3>つながる研究<small>${other === "yugai" ? "身近な化学物質" : "エッセンシャルオイル"}の研究から</small></h3>
+        <p class="conn-lead">同じ体の仕組みを調べた研究です。${mechs.map(m => `<span title="${esc(m.desc)}">${esc(m.name)}</span>`).join("・")}</p>
+        <div class="conn-list">${rows}</div>
+        <p class="conn-note">同じ仕組みを調べた研究を並べたもので、精油が化学物質の影響を打ち消すといった関係を示すものではありません。</p></div>`;
+    }
+    return out;
   };
 
   const items = e => e[KIND[state.kind].item] || [];

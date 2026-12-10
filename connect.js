@@ -6,7 +6,28 @@
   // 病原体などの名前に含まれる言葉で、仕組みを取り違えないように先に消しておく
   const NOISE = ["肺炎桿菌", "肺炎球菌", "肺炎", "腸球菌", "大腸菌", "腸チフス", "腸管出血性", "皮膚糸状菌", "増殖を抑", "菌の増殖", "菌が増", "カビの増殖"];
   const count = (s, w) => s.split(w).length - 1;
+
   const clean = s => NOISE.reduce((t, w) => t.split(w).join(""), String(s || ""));
+  // 研究の「場面」。体の仕組みが違っても、同じ場面の研究は並べて読む値打ちがある（魚の餌、傷のケア、など）
+  const SET = {
+    fishfeed: { name: "えさに混ぜる研究", words: ["魚の餌", "魚のえさ", "餌に混ぜ", "えさに混ぜ", "飼料", "養殖", "ティラピア", "ニジマス", "コイ", "魚の成長"] },
+    fishmodel: { name: "魚を使った実験", words: ["ゼブラフィッシュ", "稚魚", "メダカ", "魚の子"] },
+    livestock: { name: "鶏・家畜", words: ["鶏", "ニワトリ", "豚", "牛の", "家畜", "ブロイラー"] },
+    wound: { name: "傷のケア", words: ["傷の治り", "創傷", "傷口", "やけど", "褥瘡", "傷が閉じ"] },
+    oral: { name: "口の中", words: ["歯", "口腔", "むし歯", "虫歯", "歯周", "口臭", "うがい"] },
+    amr: { name: "薬の効きにくい菌", words: ["多剤耐性", "耐性菌", "MRSA", "薬が効きにく", "抗生物質が効き"] },
+    biofilm: { name: "菌のぬめりの膜", words: ["バイオフィルム", "ぬめりの膜", "膜づくり"] },
+    food: { name: "食品の保存・包装", words: ["食品の保存", "包装", "日持ち", "保存料として", "鮮度"] },
+    inhale: { name: "吸って使う", words: ["吸入", "芳香浴", "ディフューザー", "香りをかが", "吸って"] },
+    pregnancy: { name: "妊娠・赤ちゃん", words: ["妊娠中", "妊婦", "胎児", "母乳", "新生児"] },
+  };
+  function setsOf(e) {
+    const hay = [e.title, e.topic, e.summary, e.detail].join(" ");
+    const t = {};
+    for (const k in SET) { const n = SET[k].words.reduce((a, w) => a + count(hay, w), 0); if (n) t[k] = Math.min(n, 3); }
+    return t;
+  }
+
   function tagsOf(e) {
     const head = clean([e.title, e.topic, e.summary].join(" ")), body = clean(e.detail);
     const t = {};
@@ -46,9 +67,39 @@
       }
       return out;
     };
+    // 同じ側どうし（精油⇔精油、化学物質⇔化学物質）は「場面」が同じものを並べる
+    const SS = new Map(seiyu.map(e => [e.id, setsOf(e)])), SY = new Map(yugai.map(e => [e.id, setsOf(e)]));
+    const dfs = {}; for (const t of [...SS.values(), ...SY.values()]) for (const k in t) dfs[k] = (dfs[k] || 0) + 1;
+    const idfs = {}; for (const k in SET) idfs[k] = Math.log(N / (1 + (dfs[k] || 0))) + .3;
+    const same = (S, T) => {
+      const out = {};
+      for (const [a, sa] of S) {
+        const ka = Object.keys(sa); if (!ka.length) continue;
+        const cands = [];
+        for (const [b, sb] of S) {
+          if (b === a) continue;
+          const sh = ka.filter(k => sb[k]); if (!sh.length) continue;
+          let sc = sh.reduce((x, k) => x + idfs[k] * Math.sqrt(sa[k] * sb[k]), 0);
+          const ta = T.get(a) || {}, tb = T.get(b) || {};
+          sc += Object.keys(ta).filter(k => tb[k]).length * .3;   // 体の仕組みも重なれば少し足す
+          if (sc >= 1.6) cands.push([sc, b, sh.sort((x, y) => idfs[y] * sb[y] - idfs[x] * sb[x])]);
+        }
+        cands.sort((x, y) => (y[0] - x[0]) || (meta.get(y[1]).date > meta.get(x[1]).date ? 1 : -1));
+        const chosen = [], seenItems = new Set();
+        for (const [, b, sh] of cands) {
+          const it = meta.get(b).items;
+          if (it && seenItems.has(it)) continue;
+          chosen.push({ id: b, set: sh.slice(0, 2) }); seenItems.add(it);
+          if (chosen.length >= 3) break;
+        }
+        if (chosen.length) out[a] = chosen;
+      }
+      return out;
+    };
     const mechanisms = {}; for (const k in MECH) mechanisms[k] = { name: MECH[k].name, desc: MECH[k].desc };
-    return { mechanisms, links: { ...pick(TS, TY), ...pick(TY, TS) } };
+    const settings = {}; for (const k in SET) settings[k] = { name: SET[k].name };
+    return { mechanisms, settings, links: { ...pick(TS, TY), ...pick(TY, TS) }, similar: { ...same(SS, TS), ...same(SY, TY) } };
   }
-  const api = { build, tagsOf, MECH };
+  const api = { build, tagsOf, setsOf, MECH, SET };
   if (typeof module !== "undefined") module.exports = api; else root.ResearchConnection = api;
 })(typeof window !== "undefined" ? window : globalThis);
