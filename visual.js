@@ -128,7 +128,7 @@
 
   // bodymap：人体のシルエットに、測った場所を引き出し線で示す。臓器の素材があれば見出しに小さく添える
   // 人体シルエット（illus.js の body / child / pregnant）上の位置（%）
-  const BODY = { brain: [50, 8.5], head: [50, 12.5], eye: [46.5, 12], mouth: [50, 17], neck: [50, 22], chest: [50, 31], lung: [45, 32], heart: [53.5, 33], liver: [44.5, 40], stomach: [55.5, 40], kidney: [50, 44.5], gut: [50, 47], waist: [50, 47], abdomen: [50, 47], uterus: [50, 50.5], hip: [50, 53.5], arm: [65.5, 34], hand: [68, 54], skin: [35, 38], blood: [36, 35], leg: [54.5, 78], bone: [45.5, 80], whole: [50, 50] };
+  const BODY = { brain: [50, 8.5], head: [50, 12.5], eye: [46.5, 12], mouth: [50, 17], neck: [50, 22], chest: [50, 31], lung: [45, 32], heart: [53.5, 33], liver: [44.5, 40], stomach: [55.5, 40], kidney: [46.5, 43.5], gut: [50, 49.5], waist: [50, 47], abdomen: [50, 47], uterus: [50, 50.5], hip: [50, 53.5], arm: [65.5, 34], hand: [68, 54], skin: [35, 38], blood: [36, 35], leg: [54.5, 78], bone: [45.5, 80], whole: [50, 50] };
   // 子どもの全身（illus.js の childBody / child）：頭が大きく、首から下は縦に縮めてある
   const CHILD = (() => { const o = {}; for (const [k, [x, y]] of Object.entries(BODY)) { const Y = y / 100 * 120; o[k] = [x, (113 - (113 - Y) * .86) / 1.2]; } Object.assign(o, { brain: [50, 11], head: [50, 18], eye: [46, 18], mouth: [50, 24] }); return o; })();
   const ORGAN = { brain: "brain", eye: "eye", mouth: "mouth", lung: "lung", heart: "heart", liver: "liver", stomach: "stomach", kidney: "kidney", gut: "intestine", skin: "skin-layers", blood: "rbc", hand: "hand" };
