@@ -139,6 +139,18 @@
     // 人体の土台は全身の形に統一（子どもは子どもの全身）。点の位置はその形に合わせた表から
     const isChild = /child|baby/.test(m.art || ""), POS = isChild ? CHILD : BODY, fig = isChild ? "childBody" : "body";
     const P = pts.map(p => { const [x, y] = p.at === "whole" ? [50, 30 + (w++) * 8] : (POS[p.at] || POS.whole); return { ...p, X: x, Y: y, _c: c(p), thumb: ORGAN[p.at] && asset(ORGAN[p.at]) ? ORGAN[p.at] : null }; });
+    // 近すぎる番号の点（例：肝臓と腎臓）は、重なる分だけ互いに少し離す（重ならない点は動かさない）
+    const MIN = 11;
+    for (let it = 0; it < 30; it++) {
+      let moved = false;
+      for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
+        const a = P[i], b = P[j]; let dx = b.X - a.X, dy = b.Y - a.Y, d = Math.hypot(dx, dy);
+        if (d >= MIN) continue;
+        if (d < .01) { dx = 0; dy = 1; d = 1; }
+        const s = (MIN - d) / 2 / d; a.X -= dx * s; a.Y -= dy * s; b.X += dx * s; b.Y += dy * s; moved = true;
+      }
+      if (!moved) break;
+    }
     const whole = pts.some(p => p.at === "whole") ? `<span class="vz-bwhole"></span>` : "";
     return `<div class="vz-body2">${callout(fig, m.tint || "slate", P, { ratio: 1, figExtra: whole, caption: m.caption })}${listOf(pts, c)}</div>`;
   };
