@@ -495,7 +495,8 @@ body[data-kind="seiyu"] .m-flip .face{box-shadow:0 20px 40px -20px rgba(30,20,80
 .vz-chip i{font-style:normal;font-weight:900}
 .vz-chip.up i{color:#c8487a}.vz-chip.down i{color:#2f9c8f}
 .vz-path .vz-arts.small.left{float:left;margin:0 10px 4px 0;width:48px}
-.vz-crow{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:12px}
+.vz-crow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.vz-citem{min-width:0}
 .vz-citem{display:flex;flex-direction:column;align-items:flex-start;border-left:3px solid var(--t);padding-left:10px}
 .vz-citem small{font-size:.72rem;color:var(--vm);font-weight:700;line-height:1.4}
 .vz-citem b{font-size:clamp(1.4rem,7vw,1.9rem);font-weight:800;color:var(--t);letter-spacing:-.02em;line-height:1.15}
